@@ -1,1 +1,1 @@
-window.BACKEE_VERSION = '1.1.2';
+window.BACKEE_VERSION = '1.1.3';

@@ -180,50 +180,50 @@
     {
       "id": "backee",
       "name": "Backee",
-      "version": "1.1.2",
-      "measuredUtc": "2026-11-24T23:42:54Z",
+      "version": "1.1.3",
+      "measuredUtc": "2026-11-29T05:25:48Z",
       "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
       "os": "Windows 11 (build 26300)",
       "rows": [
         {
           "row": "S1",
-          "value": "10 MB",
+          "value": "10 MB (10484148 bytes)",
           "target": "10 MB or less",
           "pass": true
         },
         {
           "row": "R1",
-          "value": "UI 2.2 ms (runs: 4, 2.1, 2.2); service 8.1 ms (runs: 11.5, 8.1, 6.6); for information, UI with the service stopped 9.7 ms (runs: 9.4, 10.7, 9.7)",
+          "value": "UI 2.1 ms (runs: 3.7, 2.1, 2); service 4.5 ms (runs: 4.5, 5.2, 3.4); for information, UI with the service stopped 9.3 ms (runs: 9.3, 9.4, 9.3)",
           "target": "10 ms or less",
           "pass": true
         },
         {
           "row": "R3",
-          "value": "UI 43.4 MB (runs: 44.1, 43.2, 43.4); service 14.3 MB (runs: 14.3, 13.8, 14.3)",
+          "value": "UI 43.3 MB (runs: 44.2, 43, 43.3); service 13.9 MB (runs: 14.1, 13.4, 13.9)",
           "target": "80 MB or less",
           "pass": true
         },
         {
           "row": "U1",
-          "value": "127.3 ms (visible 124.9 ms) (runs: 138.5, 127.3, 125.4)",
+          "value": "126.5 ms (visible 124 ms) (runs: 134.4, 126.5, 126.2)",
           "target": "150 ms or less",
           "pass": true
         },
         {
           "row": "U2",
-          "value": "35.9 ms (visible 18.85 ms)",
+          "value": "18.2 ms (visible 17.1 ms)",
           "target": "50 ms or less",
           "pass": true
         },
         {
           "row": "G2",
-          "value": "72.8 MB (at rest before the opens 59.3 MB, diff 13.5 MB)",
+          "value": "74.3 MB (at rest before the opens 59.5 MB, diff 14.8 MB)",
           "target": "110 MB or less",
           "pass": true
         },
         {
           "row": "G3",
-          "value": "0.3 MB (runs: -1.3, 0.8, 0.3)",
+          "value": "0.8 MB (runs: 0.8, 0.2, 1)",
           "target": "2 MB or less",
           "pass": true
         }
