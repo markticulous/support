@@ -121,56 +121,56 @@
     {
       "id": "findee",
       "name": "Findee",
-      "version": "1.1.0",
-      "measuredUtc": "2026-11-25T12:19:51Z",
+      "version": "1.1.1",
+      "measuredUtc": "2026-11-29T23:39:17Z",
       "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
       "os": "Windows 11 (build 26300)",
       "rows": [
         {
           "row": "S1",
-          "value": "4.33 MB",
+          "value": "4.38 MB",
           "target": "10 MB or less",
           "pass": true
         },
         {
           "row": "R1",
-          "value": "app 0.5 ms (runs: 0.7, 0.5, 0.5); service 0.1 ms (runs: 0.2, 0.1, 0.1)",
+          "value": "app 0.7 ms (runs: 0.7, 0.8, 0.5); service 0.1 ms (runs: 0.1, 0.1, 0.1)",
           "target": "10 ms or less",
           "pass": true
         },
         {
           "row": "R3",
-          "value": "app 60.6 MB (runs: 62, 60.1, 60.6); service 9.1 MB (runs: 9.1, 9.2, 8.4)",
+          "value": "app 60.5 MB (runs: 60.5, 60.5, 60.5); service 8.2 MB (runs: 8.2, 8.3, 8.2)",
           "target": "80 MB or less",
           "pass": true
         },
         {
           "row": "U1",
-          "value": "78.2 ms (runs: 73.6, 79.1, 78.2)",
+          "value": "84.1 ms (runs: 72.2, 84.1, 85.5)",
           "target": "100 ms or less",
           "pass": true
         },
         {
           "row": "U2",
-          "value": "28.05 ms (runs: 30.4, 25.3, 30.1, 26)",
+          "value": "34.1 ms (runs: 31.2, 39.6, 29.7, 37)",
           "target": "50 ms or less",
           "pass": true
         },
         {
           "row": "U3",
-          "value": "0.85 ms (worst query 4.928 ms; report 2.511; q3 0.9; annual report 0.85; 2024 tax 0.422; ext:pdf invoice 0.995; kind:image beach 0.664; \"meeting notes\" 0.579; zzzz 0.735; in:projects ext:cs 4.928)",
+          "value": "1.108 ms (worst query 6.51 ms; report 3.24; q3 1.19; annual report 1.108; 2024 tax 0.786; ext:pdf invoice 1.492; kind:image beach 1.018; \"meeting notes\" 0.973; zzzz 0.976; in:projects ext:cs 6.51)",
           "target": "15 ms or less",
           "pass": true
         },
         {
           "row": "G2",
-          "value": "47 MB (at rest before the opens 60.4 MB)",
+          "value": "47.3 MB (at rest before the opens 60.5 MB)",
           "target": "110 MB or less",
           "pass": true
         },
         {
           "row": "G3",
-          "value": "0.6 MB (runs: 0.4, 0.6, 1)",
+          "value": "1 MB (runs: 1.2, 0.2, 1)",
           "target": "2 MB or less",
           "pass": true
         }
