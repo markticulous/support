@@ -1,18 +1,18 @@
 {
   "clipee": {
-    "visitors": 2
+    "visitors": 1
   },
   "backee": {
-    "visitors": 2
+    "visitors": 1
   },
   "peekee": {
-    "visitors": 2
+    "visitors": 0
   },
   "findee": {
     "visitors": null
   },
   "deskside-radio": {
-    "visitors": 0
+    "visitors": 1
   },
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
