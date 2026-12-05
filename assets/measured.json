@@ -231,7 +231,7 @@
         }
       ],
       "rowNotes": {
-        "S1": "Backee's own files. The installer also carries the .NET runtime Backee needs, so that it and its recovery USB work on a PC with nothing else installed; with it, the installed folder is 156 MB."
+        "S1": "Backee's own files. It also ships the .NET runtime, so it and its recovery USB work on any PC. With that, the install folder is 156 MB."
       }
     }
   ]
