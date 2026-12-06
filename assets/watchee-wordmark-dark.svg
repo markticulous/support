@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 15.40 167.90 32.45" width="672" height="130">
+  <!-- Watchee wordmark (approved 2026-12-04): monoline lowercase on the shared grid (stroke 4.2, bowl r 7.5); e from Peekee (Backee's), c from Clipee, the h's arch from Findee's n; a, t and the h's stem drawn new on the grid; the w is a double u with bowls of r 6.5 and a short middle stem, the same w as in the logo's lens; trailing "ee" in brand cyan. For dark backgrounds. -->
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#F8FAFC"><path d="M2.1 30.25 V38.75 A6.5 6.5 0 0 0 15.1 38.75 A6.5 6.5 0 0 0 28.1 38.75 V30.25"/><path d="M15.1 38.75 V34.25"/><circle cx="44.4" cy="37.75" r="7.5"/><path d="M51.9 30.25 V45.25"/><path d="M67.1 22 V37.75 A7.5 7.5 0 0 0 74.6 45.25 H75.6"/><path d="M60.7 30.25 H73.5"/><path d="M95.81 32.45 A7.5 7.5 0 1 0 95.81 43.05"/><path d="M104.6 18 V45.25"/><path d="M104.6 37.75 A7.5 7.5 0 0 1 119.6 37.75 V45.25"/></g>
+    <g stroke="#06B6D4"><path d="M128.4 37.75 H143.4 A7.5 7.5 0 1 0 141.21 43.05"/><path d="M150.8 37.75 H165.8 A7.5 7.5 0 1 0 163.61 43.05"/></g>
+  </g>
+</svg>
