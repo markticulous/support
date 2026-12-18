@@ -473,7 +473,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h3>Size and place</h3>
       <p>The search box opens showing up to 8 whole results. To make it bigger or smaller, drag the small grip of three lines in its lower-right corner. It can be any width and any height, and Findee remembers the size. The edges do not resize it. While you drag the grip, the grip and the line of keys under the results are hidden.</p>
       <p>To move the search box, drag any empty part of it. Findee remembers the place for each monitor, and opens the search box on the monitor where the pointer is.</p>
-      <p>The <strong>Best size</strong> button, at the top right beside the search box, puts things back. <strong>Click</strong> it for the best size and the usual place, centred a quarter of the way down the screen. <strong>Right-click</strong> it to centre the search box only, keeping its size. It is dimmed while the search box already has its best size and place.</p>
+      <p>The <strong>Best size</strong> button, at the top right beside the search box, puts things back. <strong>Click</strong> it for the best size and the usual place, <span data-sp="centered">centred</span> a quarter of the way down the screen. <strong>Right-click</strong> it to <span data-sp="center">centre</span> the search box only, keeping its size. It is dimmed while the search box already has its best size and place.</p>
       <h3>The tray icon</h3>
       <p>The Findee icon sits in the tray, next to the clock. <strong>Left-click</strong> it to open the search box. <strong>Right-click</strong> it to open its menu:</p>
       <dl class="defs">
@@ -634,15 +634,15 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
           <tr><td>Ctrl+O</td><td>Opens the Windows <strong>Open with</strong> list for a file.</td></tr>
           <tr><td>Ctrl+Shift+Enter</td><td>Runs a program as administrator (for apps from the Start menu, and for <span class="path">.exe</span>, <span class="path">.bat</span>, <span class="path">.cmd</span>, and <span class="path">.ps1</span> files). Windows asks for permission first.</td></tr>
           <tr><td>Space</td><td>Previews the file with Peekee, while Peekee is running (see below).</td></tr>
-          <tr><td>Right-click, Shift+F10, or the Menu key</td><td>Opens a small menu with the same actions: <strong>Open</strong>, <strong>Open folder</strong>, <strong>Copy</strong>, <strong>Copy path</strong>, <strong>Open with</strong>, <strong>Run as administrator</strong>, and <strong>Preview with Peekee</strong>. Those that do not fit the result are greyed.</td></tr>
+          <tr><td>Right-click, Shift+F10, or the Menu key</td><td>Opens a small menu with the same actions: <strong>Open</strong>, <strong>Open folder</strong>, <strong>Copy</strong>, <strong>Copy path</strong>, <strong>Open with</strong>, <strong>Run as administrator</strong>, and <strong>Preview with Peekee</strong>. Those that do not fit the result are <span data-sp="grayed">greyed</span>.</td></tr>
         </tbody>
       </table>
       <figure>
         <picture>
           <source srcset="images/popup-menu-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/popup-menu.webp" alt="The search box with results for report and, open over the list, the menu of the selected result: Open, Open folder, Copy, Copy path, Open with, Run as administrator greyed, and Preview with Peekee, each with its key">
+          <img src="images/popup-menu.webp" alt="The search box with results for report and, open over the list, the menu of the selected result: Open, Open folder, Copy, Copy path, Open with, Run as administrator unavailable, and Preview with Peekee, each with its key">
         </picture>
-        <figcaption>The menu of a result. Run as administrator is greyed, because it does not fit a document.</figcaption>
+        <figcaption>The menu of a result. Run as administrator is <span data-sp="grayed">greyed</span>, because it does not fit a document.</figcaption>
       </figure>
       <p>You can also <strong>drag</strong> a file or folder from the list into File Explorer, onto the desktop, or into another program. A drag always makes a <strong>shortcut</strong> to the item there. Findee never moves or changes your files. To copy the file itself, press <kbd>Ctrl</kbd>+<kbd>C</kbd> and paste it. Apps cannot be dragged.</p>
       <figure>
@@ -653,7 +653,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <figcaption>When Peekee is running and you have moved through the results, the line under the results ends with <strong>Space preview</strong>.</figcaption>
       </figure>
       <h3>Previewing with Peekee</h3>
-      <p><strong>Peekee</strong> is a free Markticulous app that shows a quick look at a file without opening it. Findee uses it for previews while Peekee is running. If Peekee is installed but not running, <kbd>Space</kbd> does nothing and <strong>Preview with Peekee</strong> is greyed in the menu. Start Peekee, and previews work.</p>
+      <p><strong>Peekee</strong> is a free Markticulous app that shows a quick look at a file without opening it. Findee uses it for previews while Peekee is running. If Peekee is installed but not running, <kbd>Space</kbd> does nothing and <strong>Preview with Peekee</strong> is <span data-sp="grayed">greyed</span> in the menu. Start Peekee, and previews work.</p>
       <p>Space is also a letter in the search box, so Findee only treats it as &ldquo;preview&rdquo; once you have started moving through the results. The rule is simple:</p>
       <ul>
         <li>After you move the selection with <kbd>&darr;</kbd>, <kbd>&uarr;</kbd>, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, or a click, and have not typed since, <kbd>Space</kbd> previews the selected file.</li>
@@ -908,17 +908,27 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
    decides, with the rule the app uses (Spelling.RegionOf): any -CA is Canada; en-US, plain English, and other languages are the
    US; any other English is the UK. With no script the text stays as written (the UK spelling). */
 (function () {
+  var words = { /* key (the US spelling): US, UK, Canada */
+    color: ['color', 'colour', 'colour'],
+    colors: ['colors', 'colours', 'colours'],
+    colored: ['colored', 'coloured', 'coloured'],
+    neighboring: ['neighboring', 'neighbouring', 'neighbouring'],
+    center: ['center', 'centre', 'centre'],
+    centered: ['centered', 'centred', 'centred'],
+    gray: ['gray', 'grey', 'grey'],
+    grayed: ['grayed', 'greyed', 'greyed']
+  };
   var m = /[?&]region=(CA|UK|US)/i.exec(location.search);
   var region = m ? m[1].toUpperCase() : null;
   if (!region) {
     var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
     region = /-ca$/.test(lang) ? 'CA' : (/^en-/.test(lang) && !/-us$/.test(lang)) ? 'UK' : 'US';
   }
-  if (region === 'UK' || region === 'CA') return; /* the page is written in the UK spelling, which Canada shares for these words */
-  var swaps = { color: 'color', colors: 'colors', colored: 'colored', neighboring: 'neighboring' };
+  var col = region === 'UK' ? 1 : region === 'CA' ? 2 : 0;
   Array.prototype.forEach.call(document.querySelectorAll('[data-sp]'), function (el) {
-    var w = swaps[el.getAttribute('data-sp')];
-    if (!w) return;
+    var row = words[el.getAttribute('data-sp')];
+    if (!row) return;
+    var w = row[col];
     el.textContent = /^[A-Z]/.test(el.textContent) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
   });
 })();
