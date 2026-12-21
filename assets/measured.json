@@ -233,6 +233,74 @@
       "rowNotes": {
         "S1": "Backee's own files. It also ships the .NET runtime, so it and its recovery USB work on any PC. With that, the install folder is 156 MB."
       }
+    },
+    {
+      "id": "watchee",
+      "name": "Watchee",
+      "version": "0.9.0",
+      "measuredUtc": "2026-12-20T22:37:45Z",
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "os": "Windows 11 (build 26300)",
+      "rows": [
+        {
+          "row": "S1",
+          "value": "3.48 MB",
+          "target": "10 MB or less",
+          "pass": true
+        },
+        {
+          "row": "R1",
+          "value": "0.58 ms (runs: 0.85, 0.53, 0.58)",
+          "target": "10 ms or less",
+          "pass": true
+        },
+        {
+          "row": "R3",
+          "value": "52 MB",
+          "target": "80 MB or less",
+          "pass": true
+        },
+        {
+          "row": "U1",
+          "value": "28.9 ms (visible 23.1 ms) (runs: 28.9, 30.2, 22.8)",
+          "target": "150 ms or less (large window)",
+          "pass": true
+        },
+        {
+          "row": "U2",
+          "value": "39.75 ms (visible 23.35 ms)",
+          "target": "50 ms or less",
+          "pass": true
+        },
+        {
+          "row": "U3",
+          "value": "1.04 s, 77.2 MB (runs: 1.08, 1.04, 1.03)",
+          "target": "3 s and 100 MB or less (provisional)",
+          "pass": true
+        },
+        {
+          "row": "G2",
+          "value": "78.7 MB (at rest before the opens 81 MB, diff -2.3 MB)",
+          "target": "110 MB or less",
+          "pass": true
+        },
+        {
+          "row": "G3",
+          "value": "1 MB (runs: 1, -0.7, 2.4)",
+          "target": "2 MB or less",
+          "pass": true
+        },
+        {
+          "row": "T1",
+          "value": "5.03 s, peak 151.6 MB (runs: 5.03, 5.25, 4.86)",
+          "target": "60 s and 300 MB or less",
+          "pass": true
+        }
+      ],
+      "rowNotes": {
+        "U3": "Watchee watching the camera with its windows closed: processor time per minute, and memory reserved.",
+        "T1": "Once a day Watchee makes a timelapse of the day from 1,440 pictures: processor time and peak memory."
+      }
     }
   ]
 }
