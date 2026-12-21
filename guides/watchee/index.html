@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchee — User Guide</title>
+<link rel="icon" href="images/watchee-64.png">
+<meta name="color-scheme" content="light dark">
+<style>
+/* One file plus its pictures. No fonts to fetch, nothing that needs a
+   connection: it opens from the Watchee install folder. Layout and behaviour
+   follow the Backee guide (itself after the Deskside Radio guide); the colours are Midnight to Cyan. */
+
+:root {
+  --paper:  #f4f6f8;
+  --card:   #ffffff;
+  --ink:    #1f2328;
+  --mute:   #5d6570;
+  --line:   #dde1e6;
+  --rule:   #c5cbd3;
+  --accent: #0e7490;
+  --mark:   #06b6d4;
+  --code-bg:#eaedf1;
+  --bar-h: 46px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:  #121417;
+    --card:   #1a1d21;
+    --ink:    #e6e8eb;
+    --mute:   #9aa1ab;
+    --line:   #2c3036;
+    --rule:   #3d434b;
+    --accent: #22d3ee;
+    --mark:   #67e8f9;
+    --code-bg:#22262b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.62;
+  font-variant-numeric: oldstyle-num;
+}
+
+/* ---- the bar that stays --------------------------------------------- */
+
+.wordmark {
+  position: sticky; top: 0; z-index: 10;
+  margin: 0;
+  min-height: var(--bar-h);
+  padding: 0 max(32px, calc((100% - 1180px) / 2));
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--mute);
+}
+.wordmark .logo { flex: none; width: 28px; height: 28px; margin-right: -2px; }
+.wordmark-mark { flex: none; height: 24px; width: auto; color: var(--ink); overflow: visible; }
+
+/* The Markticulous byline plate: hollow, hairline edge, two corners cropped square. */
+.byline {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 8px;
+  border-radius: 1px 6px 1px 6px;
+  box-shadow: inset 0 0 0 var(--hair) var(--rule);
+  font-family: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 9px; font-weight: 500; letter-spacing: .12em; line-height: 1;
+  white-space: nowrap; text-transform: uppercase;
+}
+.byline-by, .byline-suffix { opacity: .6; }
+/* The plate's edge is one screen pixel at every display scale (rule 20). */
+:root { --hair: 1px; }
+@media (min-resolution: 1.25dppx) { :root { --hair: .8px; } }
+@media (min-resolution: 1.5dppx) { :root { --hair: calc(2px / 3); } }
+@media (min-resolution: 1.75dppx) { :root { --hair: calc(4px / 7); } }
+@media (min-resolution: 2dppx) { :root { --hair: .5px; } }
+
+.ver {
+  flex: none;
+  margin-left: 14px;
+  font-size: 11px; font-weight: 500; letter-spacing: .04em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: color-mix(in srgb, var(--mute) 72%, transparent);
+}
+
+/* ---- the plate at the top ------------------------------------------ */
+
+.masthead { border-bottom: 1px solid var(--rule); background: var(--card); }
+.masthead-in { max-width: 1180px; margin: 0 auto; padding: 34px 32px 30px; }
+.masthead h1 {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(30px, 5vw, 44px); font-weight: 300;
+  letter-spacing: -.015em; line-height: 1.1;
+}
+.standfirst { max-width: 32em; margin: 16px 0 0; font-size: 19px; line-height: 1.55; }
+.standfirst + .standfirst { margin-top: 12px; font-size: 17px; color: var(--mute); }
+
+/* ---- the two columns ------------------------------------------------ */
+
+.shell {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 32px 96px;
+  display: grid; gap: 56px;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-items: start;
+}
+
+.toc {
+  position: sticky; top: var(--bar-h);
+  padding: 44px 0 40px;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+  max-height: calc(100vh - var(--bar-h));
+  overflow: auto;
+}
+.toc h2 {
+  margin: 0 0 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--mute);
+}
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px;
+  padding: 5px 0 5px 10px; margin-left: -12px;
+  color: var(--mute); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 11px; color: var(--rule); padding-top: 2px;
+}
+.toc a:hover { color: var(--ink); }
+.toc a.is-here { color: var(--ink); font-weight: 600; border-left-color: var(--mark); }
+.toc a.is-here::before { color: var(--mark); }
+
+main { padding: 40px 0 0; max-width: 40em; }
+
+/* ---- sections ------------------------------------------------------- */
+
+section { padding-top: 26px; scroll-margin-top: calc(var(--bar-h) + 14px); }
+h3[id] { scroll-margin-top: calc(var(--bar-h) + 14px); }
+section + section { margin-top: 44px; border-top: 1px solid var(--line); }
+
+h2.sec {
+  margin: 0 0 22px;
+  font-family: var(--sans); font-size: 25px; font-weight: 500;
+  letter-spacing: -.01em; line-height: 1.2;
+}
+h2.sec .n {
+  display: block; margin-bottom: 7px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mark);
+}
+
+h3 {
+  margin: 34px 0 10px;
+  font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -.005em;
+}
+h3:first-of-type { margin-top: 26px; }
+
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+strong { font-weight: 700; }
+
+/* ---- the manual furniture ------------------------------------------- */
+
+code, .path, kbd { font-family: var(--mono); font-size: .86em; font-variant-numeric: normal; }
+code, .path { padding: 1px 5px; border-radius: 3px; background: var(--code-bg); word-break: break-word; }
+kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--card); font-size: .82em; white-space: nowrap;
+}
+
+ol.steps { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 18px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 2px;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--mark); color: #fff;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; font-variant-numeric: lining-nums;
+}
+
+ul { margin: 0 0 16px; padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+
+dl.defs { margin: 0 0 18px; }
+dl.defs dt { margin-top: 16px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; }
+dl.defs dt:first-child { margin-top: 0; }
+dl.defs dd { margin: 3px 0 0; color: var(--mute); }
+
+.note {
+  margin: 0 0 20px; padding: 14px 18px;
+  border-left: 3px solid var(--mark);
+  background: var(--card);
+  border-radius: 0 5px 5px 0;
+}
+.note p { margin-bottom: 10px; }
+.note p:last-child { margin-bottom: 0; }
+.note .lede {
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--mark); margin-bottom: 6px;
+}
+
+table.ref { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; }
+table.ref th {
+  text-align: left;
+  font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mute);
+  padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+table.ref td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.ref td:first-child { font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+table.ref td:last-child { color: var(--mute); padding-right: 0; }
+table.types td:first-child { width: 22%; white-space: normal; }
+table.types td:nth-child(2) { width: 38%; }
+table.cells td { padding: 5px 14px 5px 0; }
+table.cells td:last-child { color: inherit; padding-right: 0; }
+
+/* Screenshots: taken at 150% scaling, shown at their real on-screen size. */
+figure { margin: 6px 0 24px; }
+figure img {
+  display: block; max-width: 100%; height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.10);
+}
+figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color: var(--mute); }
+
+.mute { color: var(--mute); }
+
+/* ---- the colophon --------------------------------------------------- */
+
+.colophon { border-top: 1px solid var(--rule); background: var(--card); font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+.colophon-in {
+  max-width: 1180px; margin: 0 auto; padding: 26px 32px 34px;
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline;
+}
+.colophon a { color: var(--accent); }
+.colophon .tm { flex-basis: 100%; font-size: 12px; }
+.totop { margin-left: auto; text-decoration: none; color: var(--mute); }
+.totop:hover { color: var(--ink); }
+
+/* ---- narrow ---------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  body { font-size: 16.5px; }
+  .wordmark { padding: 0 20px; gap: 10px; letter-spacing: .2em; font-size: 12px; }
+  .masthead-in { padding: 26px 20px 24px; }
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px 64px; }
+  .toc { position: static; max-height: none; padding: 28px 0 8px; border-bottom: 1px solid var(--line); }
+  .toc ol { columns: 2; column-gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .toc ol { columns: 1; }
+  .wordmark { letter-spacing: .1em; gap: 8px; }
+  .find-input { padding-right: 24px; }
+  .byline { display: none; }
+  .toc a { margin-left: 0; padding-left: 0; border-left: 0; }
+  .toc a.is-here { border-left: 0; }
+  main { padding-top: 12px; }
+  .colophon-in { padding: 22px 20px 28px; }
+  .totop { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --mute: #333; --line: #ccc; --rule: #999; --code-bg: #f0f0f0; }
+  .toc, .totop, .uptop, .find { display: none; }
+  .wordmark { position: static; padding: 0 0 10px; }
+  section, h3[id] { scroll-margin-top: 0; }
+  .shell { display: block; padding: 0; max-width: none; }
+  main { max-width: none; }
+  h2.sec, h3 { break-after: avoid; }
+  .note, ol.steps > li, table.ref tr, figure { break-inside: avoid; }
+  a { color: #000; }
+}
+
+/* ---- back to the top ------------------------------------------------- */
+
+.uptop {
+  position: fixed; right: 16px; bottom: 100px; z-index: 25;
+  width: 42px; height: 42px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  border-radius: 50%;
+  background: var(--card); color: var(--mark);
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  cursor: pointer;
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.uptop svg { width: 20px; height: 20px; }
+.uptop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.uptop:hover { background: color-mix(in srgb, var(--mark) 12%, var(--card)); }
+.uptop:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+@media (max-width: 480px) { .uptop { right: 12px; bottom: 78px; } }
+
+/* ---- search the guide ----------------------------------------------- */
+
+.find { position: relative; margin-left: auto; display: inline-flex; align-items: center; min-width: 0; }
+.find-input {
+  width: clamp(116px, 32vw, 260px);
+  font-family: var(--sans); font-size: 13px; color: var(--ink);
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+  padding: 5px 26px 5px 10px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); -webkit-appearance: none; appearance: none;
+}
+.find-input::-webkit-search-cancel-button { display: none; }
+.find-input:focus { outline: 2px solid var(--mark); outline-offset: 1px; border-color: var(--mark); }
+.find-input::placeholder { color: var(--mute); }
+.find-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; padding: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--mark) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  color: var(--mark); cursor: pointer;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-size: 10px; font-weight: 700; line-height: 1;
+}
+.find-clear[hidden] { display: none; }
+.find-clear:hover { background: color-mix(in srgb, var(--mark) 30%, transparent); }
+.find-list {
+  position: fixed; z-index: 30;
+  max-width: 360px;
+  margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+  max-height: 60vh; overflow-y: auto; text-align: left;
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+}
+.find-list[hidden] { display: none; }
+.find-list li { margin: 0; }
+.find-list button {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+  padding: 7px 10px; border: 0; border-radius: 5px; background: none;
+}
+.find-list button:hover, .find-list button:focus,
+.find-list li.is-on button { background: color-mix(in srgb, var(--mark) 9%, transparent); outline: none; }
+.find-list .hits { float: right; margin-left: 10px; font-size: 11.5px; color: var(--mute); }
+.find-none { padding: 8px 10px; font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+
+::highlight(watchee-find) { background: #ffe08a; color: #1f2328; }
+</style>
+</head>
+<body id="top">
+
+<p class="wordmark">
+  <img class="logo" src="images/watchee-64.png" alt="">
+  <!-- The drawn Watchee wordmark (assets/logo/watchee-wordmark-*.svg), inline so "watch" follows the page's light or dark ink;
+       "ee" keeps the brand cyan. The viewBox is the letters' body (tops to baseline, as Backee's), so they come out at the family
+       scale and centre on the icon. -->
+  <svg class="wordmark-mark" viewBox="0 15.9 167.9 31.45" role="img" aria-label="Watchee">
+    <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="currentColor"><path d="M2.1,30.25 V38.75 A6.5,6.5 0 0 0 15.1,38.75 A6.5,6.5 0 0 0 28.1,38.75 V30.25 M15.1,38.75 V34.25"/><circle cx="44.4" cy="37.75" r="7.5"/><path d="M51.9,30.25 V45.25"/><path d="M67.1,22 V37.75 A7.5,7.5 0 0 0 74.6,45.25 H75.6 M60.7,30.25 H73.5"/><path d="M95.81,32.45 A7.5,7.5 0 1 0 95.81,43.05"/><path d="M104.6,18 V45.25 M104.6,37.75 A7.5,7.5 0 0 1 119.6,37.75 V45.25"/></g>
+      <g stroke="#06B6D4"><path d="M128.4 37.75 H143.4 A7.5 7.5 0 1 0 141.21 43.05"/><path d="M150.8 37.75 H165.8 A7.5 7.5 0 1 0 163.61 43.05"/></g>
+    </g>
+  </svg>
+  <span class="byline">
+    <span class="byline-by">A</span><span class="byline-name">Markticulous</span><span class="byline-suffix">build</span>
+  </span>
+  <span class="ver" id="verChip"></span>
+  <span class="find">
+    <input type="search" id="findInput" class="find-input" autocomplete="off" spellcheck="false"
+           placeholder="Search the guide…" aria-label="Search the guide"
+           aria-controls="findList" aria-expanded="false">
+    <button type="button" class="find-clear" id="findClear" aria-label="Clear the search" hidden>&#10005;</button>
+    <ul class="find-list" id="findList" role="listbox" hidden></ul>
+  </span>
+</p>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <h1>User Guide</h1>
+    <p class="standfirst">Watchee turns a USB webcam into a security camera. It shows the live picture, records a short clip whenever something moves in the places you choose, tells you about it, and keeps the clips so you can find them by day and hour.</p>
+    <p class="standfirst">To find something in here, use the search box in the bar at the top: four letters or more. It lists the sections your word appears in and marks each place on the page; the &#10005; clears it. Once you are well down the page, an arrow at the bottom right takes you back to the top.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#hurry">In a hurry to get started?</a></li>
+      <li><a href="#tray">The tray icon</a></li>
+      <li><a href="#window">The main window</a></li>
+      <li><a href="#live">Live</a></li>
+      <li><a href="#zones">Zones</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#timelapse">Timelapse</a></li>
+      <li><a href="#recording">Recording settings</a></li>
+      <li><a href="#camera">Camera settings</a></li>
+      <li><a href="#arming">Arming</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#problems">Problem alerts</a></li>
+      <li><a href="#settings">General and Appearance</a></li>
+      <li><a href="#privacy">Your privacy</a></li>
+      <li><a href="#support">Support Markticulous</a></li>
+      <li><a href="#install">Installing and updating</a></li>
+      <li><a href="#wrong">If something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="hurry">
+      <h2 class="sec"><span class="n">01</span>In a hurry to get started?</h2>
+      <ol class="steps">
+        <li>Install Watchee and start it. Its icon appears in the tray, next to the clock. If you cannot see it, look under the <strong>^</strong> arrow with the other hidden tray icons. Watchee starts watching at once.</li>
+        <li>Click the icon, or right-click it and choose <strong>Open Watchee</strong>. The <strong>Live</strong> page shows the picture from your camera. Close any other camera program first: a camera can be used by one program at a time.</li>
+        <li>If the picture is upside down, open <strong>Settings</strong>, choose <strong>Camera</strong>, and change <strong>Rotation</strong>.</li>
+        <li>Open <strong>Settings</strong>, choose <strong>Zones</strong>, and paint the parts of the picture where movement matters. Leave out a busy street or a flag in the wind.</li>
+        <li>Wave at the camera. A moment later a clip appears on the <strong>Events</strong> page, and a Windows notification tells you. That is the whole idea; everything else in this guide is a way to fine-tune it.</li>
+      </ol>
+      <figure>
+        <picture>
+          <source srcset="images/live-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/live.webp" alt="The Watchee Live page: the camera picture of a parking area with two zone outlines, a cyan one over the cars and a violet one over the road, and under it the line Watching for motion with the buttons Pause, Camera view, Record now, and Snapshot">
+        </picture>
+        <figcaption>The Live page. The zones show as thin outlines on the picture, and the status line says what Watchee is doing.</figcaption>
+      </figure>
+    </section>
+
+    <section id="tray">
+      <h2 class="sec"><span class="n">02</span>The tray icon</h2>
+      <p>Watchee lives in the notification area, next to the clock. <strong>Click</strong> its icon to open the main window, or <strong>right-click</strong> it to open the menu. A small dot on the icon shows what Watchee is doing: green while it is watching, an amber pause mark while it is paused, a red blinking dot while it records, and an orange dot at the top right when an update is on its way. When something needs your attention, such as a camera that has gone, the whole icon turns to an amber tile. Hover over the icon for a line saying what is happening, for example <em>Watchee: watching, motion at 14:05</em>.</p>
+      <dl class="defs">
+        <dt>Restart to update</dt>
+        <dd>Appears at the top once an update has been downloaded.</dd>
+        <dt>Open Watchee</dt>
+        <dd>Opens the main window on the Live page.</dd>
+        <dt>Open camera view</dt>
+        <dd>Opens the camera view, a small window with the picture only (see <a href="#live">Live</a>).</dd>
+        <dt>Record now / Stop recording</dt>
+        <dd>Starts a recording by hand. While it runs, the item reads <strong>Stop recording</strong>.</dd>
+        <dt>Pause watching / Resume watching</dt>
+        <dd>Stops or starts watching for motion. While watching is paused, the camera is turned off, so its light goes out.</dd>
+        <dt>Pause for</dt>
+        <dd>Pauses for <strong>15 minutes</strong>, <strong>30 minutes</strong>, <strong>1 hour</strong>, <strong>2 hours</strong>, or <strong>4 hours</strong>, or <strong>Until the next change</strong> with the time that is (see <a href="#arming">Arming</a>). It shows only while Watchee is watching.</dd>
+        <dt>Settings&hellip;</dt>
+        <dd>Opens the Settings window.</dd>
+        <dt>&hearts; Support Markticulous</dt>
+        <dd>Appears only after you have used Watchee for a while (see <a href="#support">Support Markticulous</a>).</dd>
+        <dt>Quit</dt>
+        <dd>Closes Watchee. Nothing is watched or recorded until you start it again. The version number is shown under <strong>Quit</strong> in small <span data-sp="gray">gray</span> text.</dd>
+      </dl>
+      <p>Watchee follows the Windows light or dark setting.</p>
+    </section>
+
+    <section id="window">
+      <h2 class="sec"><span class="n">03</span>The main window</h2>
+      <p>The main window has a list of pages on the left: <strong>Live</strong> and <strong>Events</strong>. Under them, <strong>Settings</strong> opens the Settings window, and <strong>User Guide</strong> opens this guide in your web browser. Clicking <strong>Watchee</strong> and the Markticulous plate at the bottom opens Settings on its <strong>About</strong> page. Drag an edge to resize the window; Watchee remembers its size and position. Closing the window leaves Watchee running in the tray, still watching.</p>
+      <p>The main window is built when you open it and let go when you close it, so Watchee uses very little of your PC when you are not looking at it.</p>
+    </section>
+
+    <section id="live">
+      <h2 class="sec"><span class="n">04</span>Live</h2>
+      <p>The picture from your camera, as it is now. Watchee uses the camera for Live only while the page is showing. When you choose another page, <span data-sp="minimize">minimize</span> the window, or close it, Live lets go of the camera. If watching is on, Watchee keeps the camera for itself, so the light stays on.</p>
+      <p>The line under the picture names the camera and says what Watchee is doing, for example <em>Watching for motion.</em>, then <em>Watching for motion. Motion now.</em> while something moves, and <em>Watching for motion. Last motion at 14:05.</em> afterwards. While watching is paused it reads <em>Paused. Motion is not watched.</em> in amber. Each zone has a faint cyan outline on the picture, and the cells where motion is seen light up in cyan.</p>
+      <h3>The buttons</h3>
+      <dl class="defs">
+        <dt>Pause button and its arrow</dt>
+        <dd>The pause button stops watching. While watching is paused it shows blinking amber bars; click it to start watching again. The arrow beside it opens a menu: <strong>Pause for 15 minutes</strong>, <strong>30 minutes</strong>, <strong>1 hour</strong>, <strong>2 hours</strong>, <strong>4 hours</strong>, or <strong>Pause until the next change</strong>. While watching is paused, the arrow is <span data-sp="grayed">grayed</span> and its tooltip says <em>Watching is paused</em>. A blinking amber line, <em>Recording paused</em>, also shows on the picture, with <strong>Resume watching</strong> beside it.</dd>
+        <dt>Record now</dt>
+        <dd>Starts a recording at once, without waiting for motion. The button turns red and counts the time. Click it again to stop; the clip ends within a second. A hand recording also stops by itself after 30 minutes. It shows on the Events page as <strong>Recorded manually</strong>. If motion is already being recorded, Record now joins it: you still get one clip, and it does not stop when the motion does. It works while watching is paused too: the camera turns on for the recording and off again afterwards. The key <kbd>R</kbd> does the same in the camera view.</dd>
+        <dt>Snapshot</dt>
+        <dd>Saves the picture as it is now, at full size, as a JPEG file in the <code>Snapshots</code> folder inside Watchee's data folder (<strong>Settings</strong>, <strong>About</strong>, <strong>Open data folder</strong>). The line under the picture shows where it went.</dd>
+        <dt>Camera view</dt>
+        <dd>Opens the picture in a small window of its own (next section). While it is open, Live says <em>The picture is in the camera view.</em> with <strong>Show live camera view here</strong>, which closes the camera view and brings the picture back.</dd>
+      </dl>
+      <p>While a clip is being recorded, the bottom row also shows a red <strong>Recording</strong> with the time, and a small microphone and level meter when sound is on.</p>
+      <h3>The camera view</h3>
+      <p>A small window, 480 wide, with the picture only, in the bottom right corner of the screen. Move it by dragging the picture, and resize it from any edge or corner; Watchee remembers where you put it. Move the pointer over it and the controls fade in; they fade out again about a second and a half after the pointer leaves. Each control has a key:</p>
+      <table class="ref">
+        <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>S</kbd></td><td>Snapshot. The chip says <em>Snapshot saved.</em></td></tr>
+          <tr><td><kbd>R</kbd></td><td>Record now, and stop. The chip reads <em>Recording now</em> with the time.</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Pause or resume watching. While watching is paused, the button shows blinking amber bars. Right-click the pause button, or press <kbd>Shift</kbd>+<kbd>F10</kbd> on it, for the same list of times as on Live.</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Pin: the window stays on top of other windows.</td></tr>
+          <tr><td><kbd>M</kbd></td><td>Pop on top during motion: the window comes in front of other windows when motion starts a recording, and goes back behind them when the recording ends.</td></tr>
+          <tr><td><kbd>Z</kbd></td><td>Show or hide the zone outlines.</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close the camera view. <strong>Open Watchee</strong> opens the main window.</td></tr>
+        </tbody>
+      </table>
+      <p>Use Pin or Pop on top during motion, or neither: turning one on turns the other off. When the window pops on top, the keyboard stays with the program you are using. If you click the window while it is in front, it stays there when the recording ends. If it was <span data-sp="minimized">minimized</span>, it opens and then <span data-sp="minimizes">minimizes</span> again. It also comes in front of a full-screen video or presentation, so turn this off before you present. Record now does not bring the window to the front, and nothing opens while the camera view is closed.</p>
+      <p>With the controls hidden, a small amber dot at the top right shows that motion is being seen.</p>
+      <p>Scroll the mouse wheel over the picture to zoom in on the spot under the pointer, up to 8 times; scroll back to zoom out. While zoomed in, drag to look around, and double-click to see the whole picture again. Opening the camera view closes the main window and Settings, so only the picture is left on screen. If the camera view is open when Watchee closes, or when Windows restarts, it opens again when Watchee starts.</p>
+      <figure>
+        <picture>
+          <source srcset="images/live-paused-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/live-paused.webp" alt="The Watchee Live page with watching paused: an amber line reading Recording paused at the bottom left, and the pause button showing a play mark">
+        </picture>
+        <figcaption>Watching paused. The amber line and the play mark on the button say so.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/camera-view-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/camera-view.webp" alt="The camera view: a small window with the camera picture, the zones drawn on it, a status chip at the top left, and a bar of buttons at the bottom for stay on top, pop on top during motion, snapshot, record now, pause, and zones">
+        </picture>
+        <figcaption>The camera view with its controls showing. They fade out when the pointer leaves.</figcaption>
+      </figure>
+    </section>
+
+    <section id="zones">
+      <h2 class="sec"><span class="n">05</span>Zones</h2>
+      <p>Watchee watches for motion inside zones only, so a busy street or a flag does not set it off. Open <strong>Settings</strong> and choose <strong>Zones</strong>. The page shows the live picture with a grid of cells over it. Every change applies at once; there is no Done and no Cancel, and <kbd>Esc</kbd> does not undo. While the camera view is open, the page says <em>The picture is in the camera view.</em>; <strong>Show live camera view here</strong> closes the camera view and brings the picture to the page.</p>
+      <h3>Painting</h3>
+      <ul>
+        <li><strong>Left-drag</strong> paints cells for the selected zone. <strong>Right-drag</strong> clears them.</li>
+        <li>Hold <kbd>Ctrl</kbd> and left-drag to fill a rectangle with the selected zone. Hold <kbd>Ctrl</kbd> and right-drag to clear a rectangle (a dashed outline shows it).</li>
+        <li>From the keyboard: the arrow keys move the white cell cursor, <kbd>Space</kbd> paints, and <kbd>Delete</kbd> clears.</li>
+      </ul>
+      <h3>The zones</h3>
+      <p>There can be up to four zones, each with its own <span data-sp="color">color</span>. The list beside the picture shows them, with the number of cells each covers. The selected zone is the amber row.</p>
+      <p>Paint where people and cars show in the picture, not only the ground they stand on. Someone behind a parked car shows only a head and shoulders, so the zone must reach above the car's roof. A small zone over the place that matters also notices smaller things than one zone over the whole view at the same sensitivity.</p>
+      <dl class="defs">
+        <dt>Add zone</dt>
+        <dd>Adds a zone with a new <span data-sp="color">color</span>. At four zones, <em>Watchee has four zones at most.</em> shows and the button is <span data-sp="grayed">grayed</span>.</dd>
+        <dt>Delete</dt>
+        <dd>Deletes the selected zone. It is <span data-sp="grayed">grayed</span> while only one zone is left.</dd>
+        <dt>Fill</dt>
+        <dd>Paints every cell with the selected zone.</dd>
+        <dt>Clear</dt>
+        <dd>Clears every cell of the selected zone.</dd>
+        <dt><span data-sp="color">Color</span></dt>
+        <dd>Click the <span data-sp="color">color</span> square beside a zone's name and choose one of 16 <span data-sp="colors">colors</span>. It is only how the zone is drawn here, on Live, and in the camera view; alerts and Events still know the zone by its name.</dd>
+        <dt>Renaming</dt>
+        <dd>Double-click a zone, or press <kbd>F2</kbd>, and type a name. <kbd>Enter</kbd> keeps it and <kbd>Esc</kbd> puts the old one back. Zone names are used on Events, in alerts, and in the overlay.</dd>
+        <dt>Sensitivity</dt>
+        <dd>A slider for the selected zone, from 1, <strong>Large things only</strong> (a car or a person), to 15, <strong>Small things too</strong> (a cat, or leaves moving). A new zone starts at 8, the small mark in the middle. The line under the slider says how many of the zone's cells must show motion to start an event at that setting, and the filled part of the slider shows the same in <span data-sp="color">color</span>: green where many cells are needed, through amber, to red where one cell is enough and false events are most likely. Something smaller also starts an event when it keeps moving across the picture for a second or two, like a person partly hidden behind a parked car; at 1 to 6 it does not. The lit cells react at once, so you can test it with your hand.</dd>
+      </dl>
+      <p>How many cells must show motion to start an event depends on the sensitivity and on the size of the zone:</p>
+      <table class="ref cells">
+        <thead><tr><th>Sensitivity</th><th>Zone of 56 cells</th><th>147 cells</th><th>400 cells</th><th>Whole picture (1296 cells)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>6</td><td>18</td><td>50</td><td>171</td></tr>
+          <tr><td>2</td><td>4</td><td>12</td><td>33</td><td>112</td></tr>
+          <tr><td>3</td><td>2</td><td>8</td><td>22</td><td>74</td></tr>
+          <tr><td>4</td><td>2</td><td>6</td><td>14</td><td>48</td></tr>
+          <tr><td>5</td><td>2</td><td>4</td><td>10</td><td>31</td></tr>
+          <tr><td>6</td><td>2</td><td>2</td><td>6</td><td>20</td></tr>
+          <tr><td>7</td><td>2</td><td>2</td><td>4</td><td>14</td></tr>
+          <tr><td>8, where a new zone starts</td><td>2</td><td>2</td><td>2</td><td>8</td></tr>
+          <tr><td>9</td><td>2</td><td>2</td><td>2</td><td>6</td></tr>
+          <tr><td>10</td><td>2</td><td>2</td><td>2</td><td>4</td></tr>
+          <tr><td>11 to 13</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td>14 and 15</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p>Where the number of cells stays the same, a higher sensitivity still notices more, because a smaller change in the picture counts. At 14 and 15 one cell is enough, so expect more false events there.</p>
+      <p>Every event records which zones saw the motion. If no zone covers any cell, Live says <em>No zone covers the picture, so nothing is watched.</em></p>
+      <figure>
+        <picture>
+          <source srcset="images/settings-zones-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-zones.webp" alt="Settings, Zones page: the camera picture with a grid, a cyan zone named Parking and a violet zone named Road painted on it, a list of the two zones with their cell counts, the buttons Add zone, Delete, Fill, and Clear, and the Sensitivity slider">
+        </picture>
+        <figcaption>The Zones page with two zones painted. The list shows each zone with its <span data-sp="color">color</span> and its cell count.</figcaption>
+      </figure>
+    </section>
+
+    <section id="events">
+      <h2 class="sec"><span class="n">06</span>Events</h2>
+      <p>Every recording Watchee makes is an event. The Events page lists one day at a time, with the player beside it.</p>
+      <h3>Finding an event</h3>
+      <ul>
+        <li><strong>The day.</strong> The <strong>&#9664;</strong> and <strong>&#9654;</strong> buttons at the top move a day back or forward (<em>The day before</em>, <em>The day after</em>). The calendar picks any day; days with recordings are bold, and days after today cannot be chosen. A line gives the totals, for example <em>64 of 487 events, 820 MB</em>.</li>
+        <li><strong>The hour strip.</strong> Twenty-four cells, one per hour, each with its number of events inside; the busier the hour, the deeper the <span data-sp="color">color</span>. Hover over a cell for <em>17:00 to 18:00, 64 events</em>. Click a cell and the list shows only that hour, with a chip such as <strong>17:00 to 18:00</strong> and an &#10005;. Click the cell again, or the chip, to <em>Show every hour</em>.</li>
+        <li><strong>Filters.</strong> A zone list (<strong>All zones</strong> or one of your zones), <strong>Locked only</strong>, and <strong>Sound only</strong>.</li>
+      </ul>
+      <p>The list is grouped by hour, with a header such as <em>19:00 &middot; 7 events</em>. Each row shows a still picture, the start time and length, the zones that saw motion, the size, a microphone when the clip has sound, and a lock when it is locked. A row that reads <strong>Recorded manually</strong> was started with Record now. A <strong>Cut short</strong> chip means the recording stopped early (for example the recording program was ended); the clip keeps what was recorded, and its tooltip says so. After a power cut or a crash during a recording, the clip shows the next time Watchee starts, as <strong>Cut short</strong>, with no still picture and no zones. <em>This event has no video.</em> shows for an event kept without a clip (see <a href="#problems">Problem alerts</a>).</p>
+      <h3>The player</h3>
+      <p>Choose an event to play it. If it was recorded in several parts, one scrub bar runs across all of them and the next part plays on by itself. <kbd>Space</kbd> plays and pauses, <kbd>&larr;</kbd> and <kbd>&rarr;</kbd> go back and forward 5 seconds, and <kbd>,</kbd> and <kbd>.</kbd> step one frame back and forward. These keys work while the player has the focus. A chip on the picture says what you did, for example <em>+5 s</em>. The speed is <strong>&frac12;&times;</strong>, <strong>1&times;</strong>, <strong>2&times;</strong>, or <strong>4&times;</strong>; sound is muted above 1&times;. Leaving the page, <span data-sp="minimizing">minimizing</span>, or closing the window stops the sound at once.</p>
+      <h3>Ticking, locking, deleting, and exporting</h3>
+      <p>Tick the box on any rows. In the list, <kbd>Right</kbd> ticks the current row, <kbd>Left</kbd> unticks it, and <kbd>Space</kbd> toggles it. The bar at the bottom reads <em>None ticked</em>, then <em>3 ticked</em>, and acts on the ticked rows only. Choosing a row to play never selects it for these buttons.</p>
+      <dl class="defs">
+        <dt>Lock and Unlock</dt>
+        <dd>A locked event is never removed by cleanup (see <a href="#recording">Recording settings</a>) and cannot be deleted until it is unlocked. A lock shows on its row.</dd>
+        <dt>Delete</dt>
+        <dd>Asks <em>Delete this event?</em> (or <em>Delete 3 events?</em>) with <em>Its recording is removed from the drive.</em> The buttons are <strong>Delete</strong> and <strong>Cancel</strong>. Locked events are kept, and the page says so, for example <em>2 deleted. 1 locked event was kept.</em> An event whose file is open in another program is kept too.</dd>
+        <dt>Export</dt>
+        <dd>Makes a copy of the ticked events to keep, send, or edit. The dialog offers <strong>H.264 (fast, plays everywhere)</strong> and <strong>H.265 (smaller, needs the HEVC extension on Windows)</strong>. H.265 is <span data-sp="grayed">grayed</span> on a PC with no encoder for it, with a note saying so. Choose a file name (one event) or a folder (several), and a progress line counts the percentage. <strong>Cancel</strong> stops the export and leaves no half file; <strong>Show in folder</strong> opens the result. An export runs in its own process, so it carries on if you close the window, and quitting Watchee stops it.</dd>
+      </dl>
+      <p>New events join today's list when their recording ends, without moving what you have chosen or interrupting playback.</p>
+      <figure>
+        <picture>
+          <source srcset="images/events-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/events.webp" alt="The Watchee Events page: a date picker, a strip of 24 hour cells with event counts, a list of events grouped by hour with small pictures, a player with the chosen clip, and tick bar buttons Lock, Unlock, Export, and Delete">
+        </picture>
+        <figcaption>The Events page. The hour strip, the list of the day, and the player.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/events-export-dark.webp" media="(prefers-color-scheme: dark)">
+          <img style="width: 67%" src="images/events-export.webp" alt="The Export dialog: a choice between H.264, fast and plays everywhere, and H.265, smaller and needs the HEVC extension on Windows, with the buttons Export and Cancel">
+        </picture>
+        <figcaption>The Export dialog asks for the format first, then where to save.</figcaption>
+      </figure>
+    </section>
+
+    <section id="timelapse">
+      <h2 class="sec"><span class="n">07</span>Timelapse</h2>
+      <p>Watchee can make a short film of each day. While it is watching, it saves one picture a minute. After midnight (or at the next start, if the PC was off) it turns the day's pictures into a clip of about a minute, and the pictures are deleted. The setting is under <strong>Settings</strong>, <strong>Recording</strong>: <strong>Make a timelapse of each day</strong>, on by default. Its note reads <em>One picture a minute while watching, made into a one-minute clip after midnight.</em></p>
+      <p>The clip shows on the Events page as the first row of its day, above the hour groups, with an accent <strong>Timelapse</strong> chip in place of zones and the times it covers, for example <em>08:00 to 08:39</em>. It plays, exports, locks, and is deleted like any event. It is not counted in the totals, the hour strip, or the hour headers, and an hour or zone filter hides it. A day with fewer than 10 pictures makes no clip. No pictures are saved while watching is paused.</p>
+      <figure>
+        <picture>
+          <source srcset="images/events-timelapse-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/events-timelapse.webp" alt="The Events page for a day with a Timelapse row at the top of the list, and a clip marked Cut short further down">
+        </picture>
+        <figcaption>A day with its Timelapse row at the top. A clip that stopped early carries a Cut short chip.</figcaption>
+      </figure>
+    </section>
+
+    <section id="recording">
+      <h2 class="sec"><span class="n">08</span>Recording settings</h2>
+      <p>Settings, <strong>Recording</strong>. A clip starts about 3 seconds before the motion began and ends about 5 seconds after it stops. Motion in that time carries the same event on, so you get one clip, not two. Clips are saved as <code>.mp4</code> files with a still picture beside each, in the recordings folder in a folder for each day. A very long event is saved in parts that play as one.</p>
+      <dl class="defs">
+        <dt>Recordings: Folder</dt>
+        <dd>Where clips are kept. <strong>Change&hellip;</strong> chooses another folder or drive, and <strong>Open</strong> shows it in Explorer. Older recordings stay where they are.</dd>
+        <dt>Keep recordings for / Use at most</dt>
+        <dd>Clips older than this many days are removed. When the recordings take more than this many gigabytes, the oldest are removed first; today's timelapse pictures count too. Watchee always leaves 5 GB free on the drive. Locked events are never removed. Both boxes apply when you press <kbd>Enter</kbd> or leave the box.</dd>
+        <dt>Quality</dt>
+        <dd><strong>Low (4 Mbit/s)</strong>, <strong>Standard (8 Mbit/s)</strong>, or <strong>High (12 Mbit/s)</strong> at 1920 by 1080; other picture sizes scale. A higher quality makes bigger files. A line under the list says whether Watchee encodes on the graphics card or on the processor.</dd>
+        <dt>Audio: Record sound with events</dt>
+        <dd>Records from the microphone you choose, from the moment motion starts. The first moments of an event have no sound. A microphone icon shows in the Windows taskbar only while an event records. Recording conversations can need everyone's consent where you live.</dd>
+        <dt>Overlay</dt>
+        <dd>Burns text into the picture: <strong>Camera name</strong>, <strong>Date</strong>, <strong>Time</strong>, and <strong>Zone</strong>, in the <strong>Position</strong> corner you choose. <strong>Show on Live and the camera view</strong> adds it to what you see as well. Clips and stills always carry what is ticked.</dd>
+        <dt>Timelapse</dt>
+        <dd>See <a href="#timelapse">Timelapse</a>.</dd>
+      </dl>
+      <figure>
+        <picture>
+          <source srcset="images/settings-recording-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-recording.webp" alt="Settings, Recordings page: the recordings folder, how long to keep recordings and the most space to use, then Quality, Audio, Overlay with Camera name, Date, Time, and Zone ticks, and Timelapse">
+        </picture>
+        <figcaption>The Recording page.</figcaption>
+      </figure>
+    </section>
+
+    <section id="camera">
+      <h2 class="sec"><span class="n">09</span>Camera settings</h2>
+      <p>Settings, <strong>Camera</strong>. Changes apply the next time the camera opens.</p>
+      <dl class="defs">
+        <dt>Device</dt>
+        <dd>Lists the cameras Windows has; Watchee uses the first one until you choose. A camera can be used by one program at a time, so close other camera programs.</dd>
+        <dt>Name</dt>
+        <dd>A name of your own, such as Driveway. It shows on Live, in the overlay, in file names, and in alerts. Leave it empty to use the camera's own name. The name follows the camera if you move it to another USB port; if a camera has no serial number, the name follows the port instead, and a note says so. Press <kbd>Enter</kbd> to finish.</dd>
+        <dt>Details line</dt>
+        <dd>Under the Name box, a line such as <code>USB VID 046D, PID 0843, revision 0013, serial BD6ED5EE</code> says which camera this is. It helps when you have two cameras of one model.</dd>
+        <dt>Resolution and Frame rate</dt>
+        <dd>List what the chosen camera offers. Watchee starts at 1920 by 1080 and 20 frames a second, or the nearest the camera has. A larger picture or a higher rate uses more of your PC and more disk space. Only cameras that send a compressed (MJPEG) picture are supported.</dd>
+        <dt>Rotation</dt>
+        <dd><strong>None</strong>, <strong>90&deg; clockwise</strong>, <strong>180&deg;</strong>, or <strong>270&deg; clockwise</strong>, for a camera mounted upside down or on its side. It starts at 180&deg;, so choose <strong>None</strong> if your picture is upside down.</dd>
+        <dt>Adjustments</dt>
+        <dd><strong><span data-sp="gray">Gray</span>scale</strong>, and sliders for <strong>Brightness</strong>, <strong>Contrast</strong>, <strong>Highlights</strong>, and <strong>Shadows</strong>. They apply to Live, recordings, and snapshots at once. Double-click a slider's handle to put it back to zero; <strong>Reset</strong> puts everything back.</dd>
+      </dl>
+      <figure>
+        <picture>
+          <source srcset="images/settings-camera-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-camera.webp" alt="Settings, Camera page: the Device list, the Name box with the camera details line under it, the Resolution, Frame rate, and Rotation lists, and the Adjustments sliders">
+        </picture>
+        <figcaption>The Camera page.</figcaption>
+      </figure>
+    </section>
+
+    <section id="arming">
+      <h2 class="sec"><span class="n">10</span>Arming</h2>
+      <p>Arming decides when Watchee watches. Settings, <strong>Arming</strong>, has <strong>Watch</strong>: <strong>Always</strong> (the default), or <strong>On a schedule</strong>.</p>
+      <h3>The schedule</h3>
+      <p>On a schedule, a week grid slides in: Monday to Sunday down the left, the hours 0 to 21 every 3 across the top, and a cell for every half hour. Painted cells are watched. Paint with the left button, clear with the right, or use the keyboard: the arrow keys move, <kbd>Space</kbd> paints, <kbd>Delete</kbd> clears. A line under the grid reads out the cell under the pointer, such as <em>Monday 08:00 to 08:30, watched</em>.</p>
+      <p>Four buttons fill it quickly: <strong>Nights</strong>, <strong>Work hours</strong> (Monday to Friday), <strong>Weekends</strong> (Saturday and Sunday, all day), and <strong>Clear</strong>. The first three add to what is painted, so Nights, then Weekends gives both. A status line says <em>Watching now, until 18:00.</em> or <em>Paused now, until 22:00.</em>, and follows the clock. If nothing is painted, <em>The schedule has no watched times.</em> shows and Watchee never watches.</p>
+      <h3>Watch while the PC is locked</h3>
+      <p>Tick <strong>Also watch while the PC is locked</strong> and Watchee watches whenever you lock Windows (<kbd>Win</kbd>+<kbd>L</kbd>), until you unlock it, whatever the schedule says. Live shows <em>Watching while the PC is locked.</em> This is handy with a schedule of Nights or work hours that has nothing to do with when you step away.</p>
+      <h3>Pausing by hand</h3>
+      <p>You can always pause by hand: the tray (<strong>Pause watching</strong>, <strong>Pause for</strong>), Live, the camera view, or the shortcut <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>, which pauses and resumes from any program. A hand change holds until the next change. With a schedule, that is the end of the current run, and then the schedule takes over; with <strong>Always</strong> and the lock box off, it holds until you resume, even across a restart. A timed pause reads <em>Paused until 14:35:20</em> and watching starts again by itself, even if the PC slept meanwhile. Editing the Arming page ends a hand change at once.</p>
+      <p>The shortcut lives under <strong>Settings</strong>, <strong>General</strong>, <strong>Shortcut</strong>, <span data-sp="labeled">labeled</span> <strong>Pause or resume watching</strong>. Click the box and press the keys you want. Watchee refuses keys another Markticulous app already uses, and tells you which. The notices are <em>Watching paused until 14:35.</em>, <em>Watching paused.</em>, and <em>Watching again.</em></p>
+      <figure>
+        <picture>
+          <source srcset="images/arming-schedule-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/arming-schedule.webp" alt="Settings, Arming page with On a schedule chosen: a week grid of half-hour cells painted for the nights, work hours, and weekends, the buttons Nights, Work hours, Weekends, and Clear, and the tick Also watch while the PC is locked">
+        </picture>
+        <figcaption>The Arming page with a schedule. Painted cells are watched.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/arming-always-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/arming-always.webp" alt="Settings, Arming page with Always chosen and the tick Also watch while the PC is locked ticked">
+        </picture>
+        <figcaption>The Arming page with Always chosen.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/live-pause-menu-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/live-pause-menu.webp" alt="The Live page with the menu of the pause arrow open above the buttons: Pause for 15 minutes, 30 minutes, 1 hour, 2 hours, and 4 hours">
+        </picture>
+        <figcaption>The menu of the pause arrow.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/general-shortcut-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/general-shortcut.webp" alt="Settings, General page: Start with Windows ticked, the Shortcut section with the keys Ctrl+Alt+W for pause or resume watching, and the Updates section">
+        </picture>
+        <figcaption>The General page with the Shortcut section.</figcaption>
+      </figure>
+    </section>
+
+    <section id="alerts">
+      <h2 class="sec"><span class="n">11</span>Alerts</h2>
+      <p>Settings, <strong>Alerts</strong>. Watchee can tell you when motion starts, when something goes wrong, and once a day how the day went. It sends them by four channels, each a card: <strong>Windows notification</strong>, <strong>ntfy</strong>, <strong>Telegram</strong>, and <strong>Email</strong>. Click a card to open it; one is open at a time. Each card shows its state on the right: <strong>Off</strong>, <strong>On &middot; 5 minutes</strong>, <strong>Motion only</strong>, <strong>Problems only</strong>, or a red <strong>&#9888; Last alert not sent</strong>.</p>
+      <h3>What each card sends</h3>
+      <p>Every card has three ticks:</p>
+      <ul>
+        <li><strong>Motion alerts</strong>, sent when motion starts while Watchee is watching. The text reads <em>Motion detected at 14:05.</em>, or <em>Motion detected in Driveway and Porch at 14:05.</em> when zones are named. Motion alerts are not sent while watching is paused, for Record now, or for motion during an event that is already recording.</li>
+        <li><strong>Problems with the camera or recording</strong>, sent when a problem starts and again when it is fixed (see <a href="#problems">Problem alerts</a>).</li>
+        <li><strong>Daily summary</strong>, a short report once a day. Above the cards, <strong>Send the daily summary at</strong> picks the hour (<code>08:00</code> by default, shown in your Windows time format). The text reads, for example, <em>Yesterday: 3 events, busiest hour 17:00 to 18:00.</em>, then <em>Problems: camera lost twice, picture went black once.</em> when there were any, then <em>Watching: 22 h 10 min of 24 h.</em> A day with no events reads <em>No events yesterday.</em> The summary is sent once, even if Watchee was off at that hour: it arrives the next time Watchee starts. The first one comes the day after Watchee is installed and covers its first day. It ignores quiet time and the zone ticks, and arrives even while watching is paused. Timelapse clips are not counted as events. Only the Windows notification has it ticked on a new install.</li>
+      </ul>
+      <p>Under the ticks, every card has the same block:</p>
+      <dl class="defs">
+        <dt>Include a picture</dt>
+        <dd>Adds a still from the camera to the alert, where the channel can carry one. It is <span data-sp="grayed">grayed</span> while <strong>Motion alerts</strong> is off; a daily summary carries the still of the busiest event.</dd>
+        <dt>Zones</dt>
+        <dd>With more than one zone, a tick for each. Motion only in an unticked zone sends nothing on this channel. With none ticked, <em>&#9888; No zones are ticked, so this channel sends nothing.</em> shows.</dd>
+        <dt>Quiet time</dt>
+        <dd>None, or a wait from 1 minute to 1 hour. After an alert, this channel sends no second motion alert until the time passes. Events are still recorded. Problems are always sent, and do not start quiet time.</dd>
+        <dt>Send test</dt>
+        <dd>Sends a test alert now (<em>Test alert from Watchee at 14:05.</em>) and says <em>&#10003; Test sent at 14:05.</em> in cyan, or why not, for example <em>&#9888; Test not sent: the password was refused.</em> It is <span data-sp="grayed">grayed</span> until the channel is set up.</dd>
+      </dl>
+      <h3>Windows notification</h3>
+      <p>Ticked from the start; nothing to set up. Windows hides notifications while <strong>Do not disturb</strong> is on or the PC is locked. Clicking a motion notice opens the main window on that event.</p>
+      <h3>ntfy</h3>
+      <p>A free service that sends a push message to a phone with no account. Tick <strong>Send to a phone with ntfy</strong>, then: <strong>1.</strong> install the ntfy app on the phone; <strong>2.</strong> on Android, scan the QR code with the phone's camera; on an iPhone, use <strong>Copy</strong> to copy the topic, then add a subscription in the ntfy app and paste it. Watchee made the topic for you: a long random name nobody else knows. Alerts pass through ntfy.sh, and anyone who knows the topic can read them, so keep it private. <strong>New topic</strong> makes another (it asks <em>Make a new topic?</em>; the phone gets nothing until it subscribes to the new one).</p>
+      <h3>Telegram</h3>
+      <p>Messages from a bot of your own. <strong>1.</strong> In Telegram, search for BotFather (it has a blue tick), choose Start, and send <code>/newbot</code>. Copy the token it gives. <strong>2.</strong> Paste the token here. <strong>3.</strong> Send any message to your new bot, then choose <strong>Connect</strong>. Watchee says <em>&#10003; Connected to</em> and the bot's name. If it says <em>&#9888; No message found.</em>, write to the bot and try again. <strong>Connect</strong> is <span data-sp="grayed">grayed</span> until a token is typed. Changing the token disconnects it.</p>
+      <h3>Email</h3>
+      <p>From your own mail account. Choose a <strong>Provider</strong>:</p>
+      <ul>
+        <li><strong>Gmail:</strong> type your <strong>Gmail address</strong> and an <strong>App password</strong>. Google makes an app password only when 2-Step Verification is on; the normal Gmail password does not work here. <strong>Open Google app passwords</strong> takes you to the page that makes one.</li>
+        <li><strong>Other:</strong> fill in <strong>Server</strong>, <strong>Port</strong> (587 by default), <strong>User name</strong>, <strong>Password</strong>, and <strong>From address</strong>. The server must accept STARTTLS on port 587.</li>
+      </ul>
+      <p><strong>Send to</strong> is the address that receives the alerts; it follows your Gmail address until you type another. The password is stored encrypted for this Windows account and is never written to the log or the settings file.</p>
+      <h3>When an alert is not sent</h3>
+      <p>Watchee tries again after 5 seconds, 30 seconds, and 2 minutes. If it still fails, the card shows a red <em>&#9888; Last alert not sent at 14:05: no connection.</em> (or <em>the password was refused</em>, <em>the token was refused</em>, <em>the server refused the alert</em>, or <em>the server did not answer</em>), the tray icon turns to Attention, and its tooltip says <em>Watchee: an alert was not sent by ntfy. Open Settings, Alerts.</em> Opening the Alerts page clears the tray, and the red line goes when the next alert is sent. A refused alert (a wrong password or token) is not tried again. Quitting Watchee drops anything still waiting.</p>
+      <figure>
+        <picture>
+          <source srcset="images/alerts-closed-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/alerts-closed.webp" alt="Settings, Alerts page with four cards closed: Windows notification, ntfy, Telegram, and Email, each with its state on the right">
+        </picture>
+        <figcaption>The Alerts page with all four cards closed.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/alerts-windows-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/alerts-windows.webp" alt="The Windows notification card open, with the ticks Motion alerts, Problems with the camera or recording, and Daily summary, and the Quiet time list">
+        </picture>
+        <figcaption>The Windows notification card.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/alerts-ntfy-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/alerts-ntfy.webp" alt="The ntfy card open: the ticks, the numbered steps, a QR code, the topic box with Copy and New topic, Include a picture, the Zones ticks, and Quiet time">
+        </picture>
+        <figcaption>The ntfy card with its QR code and topic.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/alerts-telegram-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/alerts-telegram.webp" alt="The Telegram card open: the ticks, the three numbered steps, the token box, the Connect button with the line Connected to Home alerts, and the Zones ticks">
+        </picture>
+        <figcaption>The Telegram card after Connect.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/alerts-email-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/alerts-email.webp" alt="The Email card open with Gmail chosen: the ticks, the Provider list, the Gmail address, the App password box, Send to, and Quiet time">
+        </picture>
+        <figcaption>The Email card with Gmail.</figcaption>
+      </figure>
+    </section>
+
+    <section id="problems">
+      <h2 class="sec"><span class="n">12</span>Problem alerts</h2>
+      <p>With <strong>Problems with the camera or recording</strong> ticked on a card, Watchee sends a message when something stops it watching or recording, and another when it is fixed. Each message names the time and what Watchee will do. A click on a Windows notice opens Live, or Settings on Recording for a drive problem. The tray icon shows Attention for the camera and recording problems below, as before.</p>
+      <table class="ref types">
+        <thead><tr><th>Problem</th><th>What Watchee says</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>Camera lost</td><td><em>Watchee stopped watching at 14:05. The camera was disconnected. It will try again every minute.</em> Then <em>The camera is back.</em></td><td>About three minutes after the camera went, if it is still gone. Watchee keeps trying meanwhile, so a camera that comes back within those minutes sends nothing.</td></tr>
+          <tr><td>Camera in use</td><td><em>Watchee stopped watching at 14:05.</em> and which program is using the camera, when Windows tells Watchee; otherwise <em>The camera is in use by another program.</em></td><td>As above. Closing the other program sends <em>The camera is back.</em></td></tr>
+          <tr><td>Covered</td><td><em>The picture went black at 14:05. The camera is covered or the lights are off.</em> Then <em>The picture is back.</em></td><td>After 10 seconds of a black picture.</td></tr>
+          <tr><td>Too dark</td><td><em>Watchee cannot see motion since 14:05. The picture is too dark.</em></td><td>After 10 minutes of a picture too dark to see motion in.</td></tr>
+          <tr><td>Washed out</td><td><em>Watchee may miss motion since 09:53. The picture is washed out by bright light.</em> Then <em>The picture is clear again.</em></td><td>After 2 minutes of a picture that is brighter than usual and has lost at least half its detail, usually from the sun on the window. See <a href="#sun">Sun and windows</a>. Watchee first learns what is usual for about a minute after watching starts, so a picture that is already washed out then is not reported.</td></tr>
+          <tr><td>Drive out of reach</td><td><em>Watchee cannot save recordings.</em> and the folder that cannot be reached, then <em>Motion is still watched, and events are kept without video.</em> Then <em>Recording works again.</em></td><td>At the next event, or within 10 minutes. Plugging the drive in again sends the fixed message within a minute.</td></tr>
+          <tr><td>Low space</td><td><em>Watchee stopped recording. The recordings drive has less than 5 GB free. Motion is still watched.</em> (or that the drive is full and every recording left on it is locked)</td><td>When watching starts, and checked every 10 minutes. Cleaning up, or choosing another drive, sends <em>Recording works again.</em></td></tr>
+          <tr><td>Recording failed</td><td><em>Watchee stopped recording an event early. The clip keeps what was recorded.</em> Then <em>Recording works again.</em></td><td>When the recording program stops during an event. The clip shows on Events with a <strong>Cut short</strong> chip.</td></tr>
+        </tbody>
+      </table>
+      <p>A problem that comes and goes is not sent over and over: one that comes back soon after being fixed is held, and sent only if it is still there after a quarter of an hour. Paused watching sends no problem alerts; a camera that is still gone when you resume is reported about three minutes later. Problem alerts ignore quiet time and the zone ticks.</p>
+      <h3 id="sun">Sun and windows</h3>
+      <p>A camera that looks out through a window can be blinded when the sun reaches the glass: the whole picture turns hazy, and people and cars hardly show. No setting can bring back what the haze hides, but you can keep the light off the glass:</p>
+      <ul>
+        <li>Put the lens right against the glass, with a dark ring of foam or rubber around it, so light from the room cannot reflect into it.</li>
+        <li>Clean the window where the lens looks through, on both sides. Dust and marks light up in the sun.</li>
+        <li>Put a small hood or shade above the camera.</li>
+        <li>Tilt the camera down, so less of the sky is in the picture.</li>
+      </ul>
+    </section>
+
+    <section id="settings">
+      <h2 class="sec"><span class="n">13</span>General and Appearance</h2>
+      <p>Settings is a window of its own. Its pages are <strong>General</strong>, <strong>Appearance</strong>, <strong>Camera</strong>, <strong>Zones</strong>, <strong>Recording</strong>, <strong>Arming</strong>, <strong>Alerts</strong>, and <strong>About</strong>. Changes apply at once. There is no Save button.</p>
+      <dl class="defs">
+        <dt>General</dt>
+        <dd><strong>Start with Windows</strong> opens Watchee in the tray when you sign in. It is on from the first run, and Watchee says so once in a Windows notification. <strong>Shortcut</strong> sets the keys that pause and resume watching (see <a href="#arming">Arming</a>). <strong>Update automatically</strong> lets Watchee look for a newer version and download it (see <a href="#install">Installing and updating</a>). One button sits under it: <strong>Check now</strong> looks straight away, and once an update has been downloaded the same button reads <strong>Restart to update</strong>. <strong>Last checked</strong> says when Watchee last reached the update server.</dd>
+        <dt>Appearance</dt>
+        <dd><strong>Theme</strong> is <strong>Follow Windows</strong> (the default), <strong>Light</strong>, or <strong>Dark</strong>. It applies at once, and Follow Windows changes with Windows while Watchee runs.</dd>
+        <dt>About</dt>
+        <dd>The Watchee name drawn as a wordmark beside the app icon, the version, <strong>Releases on GitHub</strong>, <strong>Open data folder</strong> (where Watchee keeps its settings, <code>%APPDATA%\Watchee</code>), the support section (see <a href="#support">Support Markticulous</a>) and the credits.</dd>
+      </dl>
+    </section>
+
+    <section id="privacy">
+      <h2 class="sec"><span class="n">14</span>Your privacy</h2>
+      <p>Watchee works on your PC. The picture, the recordings, and the events stay on it, and nothing about what the camera sees is sent anywhere unless you set up an alert. It has no ads and no tracking.</p>
+      <p>The only things that use the internet are ones you start or turn on:</p>
+      <ul>
+        <li><strong>Alerts.</strong> A channel sends only when you set it up and tick it. ntfy sends the alert text, and the picture if you ticked <strong>Include a picture</strong>, through ntfy.sh to your phone. Telegram sends them to your bot through Telegram. Email sends them through the mail server you named. The Windows notification stays on the PC. Tokens and passwords are stored encrypted for your Windows account and never appear in the log.</li>
+        <li><strong>The update check</strong>, which asks GitHub whether a newer version exists when <strong>Update automatically</strong> is on.</li>
+        <li><strong>The links</strong> to Ko-fi and the support page, which open in your browser only when you click them.</li>
+      </ul>
+      <p>If you tell Watchee you have supported Markticulous and use the check, it sends a scrambled version of your email (a hash), and nothing else (see <a href="#support">Support Markticulous</a>). When the check finds your email, Watchee also writes a small shared file, <code>%LocalAppData%\Markticulous\supporter.json</code>, that holds only that you are a supporter, the date of the check, and the supporter mark you chose (never your email), so that the other Markticulous apps on your PC can thank you without asking again.</p>
+      <p>Recording sound can need everyone's consent where you live. It is off until you turn it on under <strong>Recording</strong>.</p>
+    </section>
+
+    <section id="support">
+      <h2 class="sec"><span class="n">15</span>Support Markticulous</h2>
+      <p>Watchee is made by one person who cares about the details. It will always be free. It has no ads and no tracking. If it gives you peace of mind, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>.</p>
+      <p>You will always find the support button on the <strong>About</strong> page, next to a link that explains <a href="https://markticulous.github.io/support/?app=watchee">why these apps are made</a>. After you have used Watchee for a while, an extra item also appears in the tray menu.</p>
+      <p>Watchee may ask you for support once in a while, after it has recorded many events. It asks at most a few times, a long time apart, and never while you are busy with it. If you ask it not to ask again, that is final. It will never ask again, and the tray item goes away.</p>
+      <p>If you have supported Markticulous, you can tell Watchee on the About page. You then get a small thank-you picture of your choice, called an adornment, shown beside the version number.</p>
+      <p>When you tell Watchee you have supported, it asks for the email you used on Ko-fi. Watchee sends only a scrambled version of that email (a hash) to check it, and only when you click Check. Nothing else is sent. If you would rather not, click <em>Skip the check</em>: Watchee takes your word for it.</p>
+    </section>
+
+    <section id="install">
+      <h2 class="sec"><span class="n">16</span>Installing and updating</h2>
+      <h3>Installing</h3>
+      <p>Run the Watchee setup. It installs for your own account and does not need an administrator. Watchee then starts and puts its icon in the tray. It also starts with Windows from then on, and a Windows notification says so once; you can turn <strong>Start with Windows</strong> off in Settings. Recordings do not happen while you are signed out, because Watchee runs in your account.</p>
+      <h3>Updates</h3>
+      <p>When <strong>Update automatically</strong> is on, Watchee checks about half a minute after it starts, and then once a day. A newer version downloads in the background, and <strong>Restart to update</strong> appears in the tray menu and as the button in Settings. The first time Watchee starts as a newer version, it says so once in a Windows notification. An orange dot shows on the tray icon, beside the button, and beside <strong>General</strong> in the Settings list: it breathes while the update downloads and blinks once it is ready. A ready update installs by itself when Watchee is not in use, and Watchee restarts in the tray. With <strong>Update automatically</strong> off, nothing is checked or installed until you press <strong>Check now</strong>, and a downloaded update then waits for <strong>Restart to update</strong>. Your settings, events, and recordings are kept. The version you have is on the About page.</p>
+      <h3>Uninstalling</h3>
+      <p>Remove Watchee under <strong>Settings &rarr; Apps &rarr; Installed apps</strong> in Windows, the same as any other program. Your settings stay in <code>%APPDATA%\Watchee</code>, so a later install picks them up again; delete that folder if you want them gone. Your recordings stay in their folder too; delete them yourself if you want the space back.</p>
+    </section>
+
+    <section id="wrong">
+      <h2 class="sec"><span class="n">17</span>If something goes wrong</h2>
+      <dl class="defs">
+        <dt>I cannot find the tray icon</dt>
+        <dd>Look under the <strong>^</strong> arrow next to the clock. If it is not there, start Watchee again from the Start menu.</dd>
+        <dt>Live says "Camera in use by another program"</dt>
+        <dd>A camera can be used by one program at a time. Close the other program (a video call, the Windows Camera app, another camera program). Watchee tries again by itself, after 5, 15, and 30 seconds, then every minute, and the line says when the next try is; choose <strong>Try again</strong> to try at once. When Windows knows which program it is, Watchee names it. Some cameras also answer this way, or open and send no picture, for a while after Windows starts; Watchee keeps trying until the picture comes, with nothing for you to do.</dd>
+        <dt>Live says "Camera not found" or "Camera disconnected"</dt>
+        <dd>Check the cable. When the camera is plugged in again, Watchee finds it by itself within a few seconds, or choose <strong>Try again</strong>. If you have more than one camera, check which one is chosen under <strong>Camera</strong> in Settings.</dd>
+        <dt>The picture is upside down or sideways</dt>
+        <dd>Change <strong>Rotation</strong> in Settings, under Camera.</dd>
+        <dt>Windows is not letting Watchee use the camera</dt>
+        <dd>In Windows, open <strong>Settings &rarr; Privacy and security &rarr; Camera</strong> and turn on <strong>Let desktop apps access your camera</strong>.</dd>
+        <dt>Nothing is recorded</dt>
+        <dd>Check that the tray icon shows the green dot (not paused), that a zone covers the part of the picture where the motion is, and that <strong>Sensitivity</strong> is not at <strong>Large things only</strong> for something small. Under <strong>Arming</strong>, check that the schedule is not blank.</dd>
+        <dt>There are too many events</dt>
+        <dd>Leave out busy parts of the picture in Zones, or lower the zone's <strong>Sensitivity</strong>. Wind, rain on the window, and a flickering light all move the picture. Cars on a distant street count too, even small ones, because they keep moving across; leave the street out of the zone.</dd>
+        <dt>The picture is pale and hazy at certain hours</dt>
+        <dd>The sun is on the window. See <a href="#sun">Sun and windows</a>.</dd>
+        <dt>No alert arrives</dt>
+        <dd>Use <strong>Send test</strong> on the card. If the test works, check <strong>Motion alerts</strong>, the <strong>Zones</strong> ticks, and <strong>Quiet time</strong>. Windows hides notifications under Do not disturb. A red line on the card says an earlier alert failed, and why.</dd>
+        <dt>The recordings drive is full or missing</dt>
+        <dd>Watchee keeps watching and keeps events without video until the drive is back (see <a href="#problems">Problem alerts</a>). Under <strong>Recording</strong>, choose another folder, or lower <strong>Keep recordings for</strong> and <strong>Use at most</strong>.</dd>
+        <dt>H.265 export does not play</dt>
+        <dd>Windows plays H.265 only with the HEVC Video Extension from the Microsoft Store. Export as H.264, which plays everywhere.</dd>
+        <dt>The main window opens off screen</dt>
+        <dd>Watchee forgets a remembered position that is no longer on any screen, for example after you unplug a monitor, and opens the window on the main screen instead.</dd>
+        <dt>Something else</dt>
+        <dd>Quit Watchee from the tray menu and start it again. If the problem stays, tell Mark through the support page linked above. Watchee writes problems it meets to <code>error.log</code> in <code>%APPDATA%\Watchee</code>; attaching that file helps.</dd>
+      </dl>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="colophon">
+  <div class="colophon-in">
+    <span>Watchee, a webcam security camera for Windows.</span>
+    <span class="tm">Microsoft and Windows are trademarks of the Microsoft group of companies. Other names are trademarks of their owners. Watchee is not made, endorsed, or supported by Microsoft.</span>
+    <a href="https://markticulous.github.io/support/?app=watchee" target="_blank" rel="noopener">Support Markticulous</a>
+    <a class="totop" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<button type="button" class="uptop" id="upTop" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V6"/><path d="M5.5 12.5 12 6l6.5 6.5"/>
+  </svg>
+</button>
+
+<script>
+/* Regional spelling (brand bible rule 17). Watchee opens this page with ?region=CA, UK or US; the words marked data-sp are
+   swapped to that region's spelling. Opened without a region (the copy on the web), the browser language chooses with the
+   same rule as the app's Spelling.RegionOf: -CA is Canada, any other en- except en-US is UK, anything else is US. */
+(function () {
+  var words = { /* key (the US spelling): US, UK, Canada */
+    color: ['color', 'colour', 'colour'],
+    colors: ['colors', 'colours', 'colours'],
+    centered: ['centered', 'centred', 'centred'],
+    center: ['center', 'centre', 'centre'],
+    license: ['license', 'licence', 'licence'],
+    gray: ['gray', 'grey', 'grey'],
+    grayed: ['grayed', 'greyed', 'greyed'],
+    behavior: ['behavior', 'behaviour', 'behaviour'],
+    organize: ['organize', 'organise', 'organize'],
+    customize: ['customize', 'customise', 'customize'],
+    favorite: ['favorite', 'favourite', 'favourite'],
+    recognizes: ['recognizes', 'recognises', 'recognizes'],
+    minimize: ['minimize', 'minimise', 'minimize'],
+    minimized: ['minimized', 'minimised', 'minimized'],
+    minimizes: ['minimizes', 'minimises', 'minimizes'],
+    minimizing: ['minimizing', 'minimising', 'minimizing'],
+    labeled: ['labeled', 'labelled', 'labelled']
+  };
+  var m = /[?&]region=(CA|UK|US)/i.exec(location.search), region;
+  if (m) region = m[1].toUpperCase();
+  else {
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    region = /-CA$/i.test(lang) ? 'CA' : (/^en-/i.test(lang) && !/-US$/i.test(lang)) ? 'UK' : 'US';
+  }
+  var col = region === 'UK' ? 1 : region === 'CA' ? 2 : 0;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sp]'), function (el) {
+    var row = words[el.getAttribute('data-sp')];
+    if (!row) return;
+    var w = row[col];
+    el.textContent = /^[A-Z]/.test(el.textContent) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  });
+})();
+</script>
+<script src="version.js"></script>
+<script>
+/* The version chip. The app build writes version.js beside this page (it is committed, so the
+   source copy shows it too); if it is missing, the chip stays empty. */
+(function () {
+  var v = window.WATCHEE_VERSION;
+  if (v) document.getElementById('verChip').textContent = 'v' + v + (v.indexOf('0.') === 0 ? ' beta' : '');
+})();
+</script>
+
+<script>
+/* Keep the contents list showing where you are. */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    map[el.id] = a;
+    targets.push(el);
+  });
+  if (!targets.length || !window.IntersectionObserver) return;
+
+  var here = null;
+  function mark(el) {
+    if (here === el) return;
+    if (here) map[here.id].classList.remove('is-here');
+    here = el;
+    if (here) map[here.id].classList.add('is-here');
+  }
+
+  var seen = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var at = seen.indexOf(e.target);
+      if (e.isIntersecting && at === -1) seen.push(e.target);
+      else if (!e.isIntersecting && at !== -1) seen.splice(at, 1);
+    });
+    if (!seen.length) {
+      if ((window.scrollY || document.documentElement.scrollTop) < 8) mark(targets[0]);
+      return;
+    }
+    mark(seen.slice().sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    })[0]);
+  }, { rootMargin: '-10% 0px -70% 0px' });
+
+  mark(targets[0]);
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+<script>
+/* Search the guide: the whole text, four characters or more. Every match is
+   marked in place with the Custom Highlight API; where that is missing the
+   search still lists sections and simply does not mark. */
+(function () {
+  var box = document.getElementById('findInput');
+  var list = document.getElementById('findList');
+  var clear = document.getElementById('findClear');
+  if (!box || !list) return;
+
+  var MIN = 4, MAX = 14;
+  var canMark = typeof Highlight === 'function' && window.CSS && CSS.highlights;
+
+  var parts = [];
+  Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function (sec) {
+    var h = sec.querySelector('h2.sec');
+    if (!h) return;
+    var n = h.querySelector('.n');
+    var name = (n ? h.textContent.slice(n.textContent.length) : h.textContent).trim();
+    parts.push({ el: sec, head: h, name: name, hay: sec.textContent.toLowerCase() });
+  });
+
+  var shown = [], at = -1;
+
+  function unmark() {
+    if (!canMark) return;
+    try { CSS.highlights.delete('watchee-find'); } catch (e) { /* nothing to clear */ }
+  }
+
+  function mark(q) {
+    if (!canMark) return;
+    var root = document.querySelector('.shell') || document.body;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest('script, style, .find')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var ranges = [], node;
+    while ((node = walk.nextNode())) {
+      var hay = node.nodeValue.toLowerCase();
+      var from = 0, hit;
+      while ((hit = hay.indexOf(q, from)) !== -1) {
+        var r = document.createRange();
+        r.setStart(node, hit);
+        r.setEnd(node, hit + q.length);
+        ranges.push(r);
+        from = hit + q.length;
+      }
+    }
+    if (!ranges.length) { unmark(); return; }
+    var hl = new Highlight();
+    ranges.forEach(function (r) { hl.add(r); });
+    CSS.highlights.set('watchee-find', hl);
+  }
+
+  /* Under the box, wherever the sticky bar has put it. */
+  function placeList() {
+    if (list.hidden) return;
+    var r = box.getBoundingClientRect();
+    var w = Math.max(200, Math.min(360, window.innerWidth - 16));
+    var left = Math.min(r.right - w, window.innerWidth - w - 8);
+    list.style.left = Math.round(Math.max(8, left)) + 'px';
+    list.style.top = Math.round(r.bottom + 6) + 'px';
+    list.style.width = w + 'px';
+    list.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 20) + 'px';
+  }
+
+  function close() {
+    list.hidden = true;
+    list.innerHTML = '';
+    box.setAttribute('aria-expanded', 'false');
+    shown = []; at = -1;
+  }
+
+  function go(part) {
+    close();
+    box.blur();
+    part.head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + part.el.id);
+  }
+
+  function pick(i) {
+    var was = list.querySelector('li.is-on');
+    if (was) was.className = '';
+    at = i;
+    if (at < 0) return;
+    var li = list.children[at];
+    if (li) { li.className = 'is-on'; li.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  function count(hay, q) {
+    var n = 0, from = 0, hit;
+    while ((hit = hay.indexOf(q, from)) !== -1) { n++; from = hit + q.length; }
+    return n;
+  }
+
+  function draw() {
+    var raw = box.value.trim();
+    if (clear) clear.hidden = raw.length === 0;
+
+    var q = raw.toLowerCase();
+    if (q.length < MIN) { close(); unmark(); return; }
+
+    mark(q);
+
+    shown = [];
+    parts.forEach(function (p) {
+      var n = count(p.hay, q);
+      if (n) shown.push({ part: p, n: n });
+    });
+    shown.sort(function (a, b) { return b.n - a.n; });
+    shown = shown.slice(0, MAX);
+
+    list.innerHTML = '';
+    if (!shown.length) {
+      var none = document.createElement('li');
+      none.className = 'find-none';
+      none.textContent = 'Nothing in the guide says ' + raw;
+      list.appendChild(none);
+      list.hidden = false;
+      box.setAttribute('aria-expanded', 'true');
+      placeList();
+      at = -1;
+      return;
+    }
+
+    shown.forEach(function (row) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var hits = document.createElement('span');
+      hits.className = 'hits';
+      hits.textContent = row.n === 1 ? 'once' : row.n + ' times';
+      b.appendChild(hits);
+      b.appendChild(document.createTextNode(row.part.name));
+      b.addEventListener('click', function () { go(row.part); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    box.setAttribute('aria-expanded', 'true');
+    placeList();
+    pick(0);
+  }
+
+  function wipe() {
+    box.value = '';
+    if (clear) clear.hidden = true;
+    close();
+    unmark();
+    box.focus();
+  }
+
+  box.addEventListener('input', draw);
+  box.addEventListener('focus', draw);
+  if (clear) clear.addEventListener('click', wipe);
+
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { wipe(); return; }
+    if (!shown.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); pick((at + 1) % shown.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pick((at - 1 + shown.length) % shown.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[at]) go(shown[at].part); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.find')) close();
+  });
+
+  window.addEventListener('scroll', placeList, { passive: true });
+  window.addEventListener('resize', placeList);
+}());
+</script>
+
+<script>
+/* Back to the top: a fixed, eased-out trip however far down you are.
+   Reduced-motion users get the jump. */
+(function () {
+  var btn = document.getElementById('upTop');
+  if (!btn) return;
+
+  // The trip takes longer the further it goes (700 ms to 1.4 s), so the slow-down into the top is always seen (Mark, 2026-10-27).
+  var duration = function (from) { return Math.min(1400, Math.max(700, 500 + from / 10)); };
+  var SHOW_AT = function () { return window.innerHeight * 1.5; };
+  var still = function () {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  // The button never enters the footer: once the footer scrolls into view it rides 24px above it (Mark, 2026-10-27).
+  var footer = document.querySelector('footer.colophon');
+  var GAP = 24, base = null;
+  function measure() { btn.style.bottom = ''; base = parseFloat(getComputedStyle(btn).bottom) || 0; }
+  function sync() {
+    btn.classList.toggle('is-on', window.scrollY > SHOW_AT());
+    if (!footer) return;
+    if (base === null) measure();
+    var above = window.innerHeight - footer.getBoundingClientRect().top + GAP;
+    btn.style.bottom = Math.max(base, above) + 'px';
+  }
+
+  var run = null;
+  function toTop() {
+    if (run) cancelAnimationFrame(run);
+    var from = window.scrollY, MS = duration(from);
+    if (from <= 0) return;
+    if (still()) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    var t0 = (window.performance && performance.now) ? performance.now() : null;
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / MS);
+      var e = 1 - Math.pow(1 - k, 5);   // quintic ease-out: fast away, a long soft glide to a stop at the top
+      window.scrollTo({ top: Math.round(from * (1 - e)), behavior: 'instant' });
+      if (k < 1) { run = requestAnimationFrame(step); return; }
+      run = null;
+      if (history.replaceState) history.replaceState(null, '', '#top');
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  btn.addEventListener('click', toTop);
+  var foot = document.querySelector('.totop');
+  if (foot) foot.addEventListener('click', function (e) { e.preventDefault(); toTop(); });
+
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', function () { measure(); sync(); });
+  sync();
+}());
+</script>
+</body>
+</html>
