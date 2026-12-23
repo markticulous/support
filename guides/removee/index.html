@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removee — User Guide</title>
+<link rel="icon" href="images/removee-64.png">
+<meta name="color-scheme" content="light dark">
+<style>
+/* One file plus its pictures. No fonts to fetch, nothing that needs a
+   connection: it opens from the Removee install folder. Layout and behaviour
+   follow the Backee guide; the colours are the Markticulous cyan. */
+
+:root {
+  --paper:  #f4f6f8;
+  --card:   #ffffff;
+  --ink:    #1f2328;
+  --mute:   #5d6570;
+  --line:   #dde1e6;
+  --rule:   #c5cbd3;
+  --accent: #0e7490;
+  --mark:   #06b6d4;
+  --code-bg:#eaedf1;
+  --bar-h: 46px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:  #121417;
+    --card:   #1a1d21;
+    --ink:    #e6e8eb;
+    --mute:   #9aa1ab;
+    --line:   #2c3036;
+    --rule:   #3d434b;
+    --accent: #22d3ee;
+    --mark:   #67e8f9;
+    --code-bg:#22262b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.62;
+  font-variant-numeric: oldstyle-num;
+}
+
+/* ---- the bar that stays --------------------------------------------- */
+
+.wordmark {
+  position: sticky; top: 0; z-index: 10;
+  margin: 0;
+  min-height: var(--bar-h);
+  padding: 0 max(32px, calc((100% - 1180px) / 2));
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--mute);
+}
+.wordmark .logo { flex: none; width: 28px; height: 28px; margin-right: -2px; }
+/* Findee's 31.45-unit box is 24 px; Removee's 44.7-unit box in proportion, so the letters are the same size (B2.6). */
+.wordmark-mark { flex: none; height: 34.1px; width: auto; color: var(--ink); overflow: visible; }
+
+/* The Markticulous byline plate: hollow, hairline edge, two corners cropped square. */
+.byline {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 8px;
+  border-radius: 1px 6px 1px 6px;
+  box-shadow: inset 0 0 0 var(--hair) var(--rule);
+  font-family: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 9px; font-weight: 500; letter-spacing: .12em; line-height: 1;
+  white-space: nowrap; text-transform: uppercase;
+}
+.byline-by, .byline-suffix { opacity: .6; }
+/* The plate's edge is one screen pixel at every display scale (rule 20). */
+:root { --hair: 1px; }
+@media (min-resolution: 1.25dppx) { :root { --hair: .8px; } }
+@media (min-resolution: 1.5dppx) { :root { --hair: calc(2px / 3); } }
+@media (min-resolution: 1.75dppx) { :root { --hair: calc(4px / 7); } }
+@media (min-resolution: 2dppx) { :root { --hair: .5px; } }
+
+.ver {
+  flex: none;
+  margin-left: 14px;
+  font-size: 11px; font-weight: 500; letter-spacing: .04em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: color-mix(in srgb, var(--mute) 72%, transparent);
+}
+
+/* ---- the plate at the top ------------------------------------------ */
+
+.masthead { border-bottom: 1px solid var(--rule); background: var(--card); }
+.masthead-in { max-width: 1180px; margin: 0 auto; padding: 34px 32px 30px; }
+.masthead h1 {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(30px, 5vw, 44px); font-weight: 300;
+  letter-spacing: -.015em; line-height: 1.1;
+}
+.standfirst { max-width: 32em; margin: 16px 0 0; font-size: 19px; line-height: 1.55; }
+.standfirst + .standfirst { margin-top: 12px; font-size: 17px; color: var(--mute); }
+
+/* ---- the two columns ------------------------------------------------ */
+
+.shell {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 32px 96px;
+  display: grid; gap: 56px;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-items: start;
+}
+
+.toc {
+  position: sticky; top: var(--bar-h);
+  padding: 44px 0 40px;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+  max-height: calc(100vh - var(--bar-h));
+  overflow: auto;
+}
+.toc h2 {
+  margin: 0 0 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--mute);
+}
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px;
+  padding: 5px 0 5px 10px; margin-left: -12px;
+  color: var(--mute); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 11px; color: var(--rule); padding-top: 2px;
+}
+.toc a:hover { color: var(--ink); }
+.toc a.is-here { color: var(--ink); font-weight: 600; border-left-color: var(--mark); }
+.toc a.is-here::before { color: var(--mark); }
+
+main { padding: 40px 0 0; max-width: 40em; }
+
+/* ---- sections ------------------------------------------------------- */
+
+section { padding-top: 26px; scroll-margin-top: calc(var(--bar-h) + 14px); }
+h3[id] { scroll-margin-top: calc(var(--bar-h) + 14px); }
+section + section { margin-top: 44px; border-top: 1px solid var(--line); }
+
+h2.sec {
+  margin: 0 0 22px;
+  font-family: var(--sans); font-size: 25px; font-weight: 500;
+  letter-spacing: -.01em; line-height: 1.2;
+}
+h2.sec .n {
+  display: block; margin-bottom: 7px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mark);
+}
+
+h3 {
+  margin: 34px 0 10px;
+  font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -.005em;
+}
+h3:first-of-type { margin-top: 26px; }
+
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+strong { font-weight: 700; }
+
+/* ---- the manual furniture ------------------------------------------- */
+
+code, .path, kbd { font-family: var(--mono); font-size: .86em; font-variant-numeric: normal; }
+code, .path { padding: 1px 5px; border-radius: 3px; background: var(--code-bg); word-break: break-word; }
+kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--card); font-size: .82em; white-space: nowrap;
+}
+
+ol.steps { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 18px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 2px;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--mark); color: #fff;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; font-variant-numeric: lining-nums;
+}
+
+ul { margin: 0 0 16px; padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+
+dl.defs { margin: 0 0 18px; }
+dl.defs dt { margin-top: 16px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; }
+dl.defs dt:first-child { margin-top: 0; }
+dl.defs dd { margin: 3px 0 0; color: var(--mute); }
+
+.note {
+  margin: 0 0 20px; padding: 14px 18px;
+  border-left: 3px solid var(--mark);
+  background: var(--card);
+  border-radius: 0 5px 5px 0;
+}
+.note p { margin-bottom: 10px; }
+.note p:last-child { margin-bottom: 0; }
+.note .lede {
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--mark); margin-bottom: 6px;
+}
+
+table.ref { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; }
+table.ref th {
+  text-align: left;
+  font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mute);
+  padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+table.ref td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.ref td:first-child { font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+table.ref td:last-child { color: var(--mute); padding-right: 0; }
+
+/* Screenshots: taken at 150% scaling, shown at their real on-screen size. */
+figure { margin: 6px 0 24px; }
+figure img {
+  display: block; max-width: 100%; height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.10);
+}
+figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color: var(--mute); }
+
+.mute { color: var(--mute); }
+
+/* ---- the colophon --------------------------------------------------- */
+
+.colophon { border-top: 1px solid var(--rule); background: var(--card); font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+.colophon-in {
+  max-width: 1180px; margin: 0 auto; padding: 26px 32px 34px;
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline;
+}
+.colophon a { color: var(--accent); }
+.colophon .tm { flex-basis: 100%; font-size: 12px; }
+.totop { margin-left: auto; text-decoration: none; color: var(--mute); }
+.totop:hover { color: var(--ink); }
+
+/* ---- narrow ---------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  body { font-size: 16.5px; }
+  .wordmark { padding: 0 20px; gap: 10px; letter-spacing: .2em; font-size: 12px; }
+  .masthead-in { padding: 26px 20px 24px; }
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px 64px; }
+  .toc { position: static; max-height: none; padding: 28px 0 8px; border-bottom: 1px solid var(--line); }
+  .toc ol { columns: 2; column-gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  .toc ol { columns: 1; }
+  .wordmark { letter-spacing: .1em; gap: 8px; }
+  .find-input { padding-right: 24px; }
+  .byline { display: none; }
+  .toc a { margin-left: 0; padding-left: 0; border-left: 0; }
+  .toc a.is-here { border-left: 0; }
+  main { padding-top: 12px; }
+  .colophon-in { padding: 22px 20px 28px; }
+  .totop { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --mute: #333; --line: #ccc; --rule: #999; --code-bg: #f0f0f0; }
+  .toc, .totop, .uptop, .find { display: none; }
+  .wordmark { position: static; padding: 0 0 10px; }
+  section, h3[id] { scroll-margin-top: 0; }
+  .shell { display: block; padding: 0; max-width: none; }
+  main { max-width: none; }
+  h2.sec, h3 { break-after: avoid; }
+  .note, ol.steps > li, table.ref tr, figure { break-inside: avoid; }
+  a { color: #000; }
+}
+
+/* ---- back to the top ------------------------------------------------- */
+
+.uptop {
+  position: fixed; right: 16px; bottom: 100px; z-index: 25;
+  width: 42px; height: 42px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  border-radius: 50%;
+  background: var(--card); color: var(--mark);
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  cursor: pointer;
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.uptop svg { width: 20px; height: 20px; }
+.uptop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.uptop:hover { background: color-mix(in srgb, var(--mark) 12%, var(--card)); }
+.uptop:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+@media (max-width: 480px) { .uptop { right: 12px; bottom: 78px; } }
+
+/* ---- search the guide ----------------------------------------------- */
+
+.find { position: relative; margin-left: auto; display: inline-flex; align-items: center; min-width: 0; }
+.find-input {
+  width: clamp(116px, 32vw, 260px);
+  font-family: var(--sans); font-size: 13px; color: var(--ink);
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+  padding: 5px 26px 5px 10px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); -webkit-appearance: none; appearance: none;
+}
+.find-input::-webkit-search-cancel-button { display: none; }
+.find-input:focus { outline: 2px solid var(--mark); outline-offset: 1px; border-color: var(--mark); }
+.find-input::placeholder { color: var(--mute); }
+.find-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; padding: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--mark) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  color: var(--mark); cursor: pointer;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-size: 10px; font-weight: 700; line-height: 1;
+}
+.find-clear[hidden] { display: none; }
+.find-clear:hover { background: color-mix(in srgb, var(--mark) 30%, transparent); }
+.find-list {
+  position: fixed; z-index: 30;
+  max-width: 360px;
+  margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+  max-height: 60vh; overflow-y: auto; text-align: left;
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+}
+.find-list[hidden] { display: none; }
+.find-list li { margin: 0; }
+.find-list button {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+  padding: 7px 10px; border: 0; border-radius: 5px; background: none;
+}
+.find-list button:hover, .find-list button:focus,
+.find-list li.is-on button { background: color-mix(in srgb, var(--mark) 9%, transparent); outline: none; }
+.find-list .hits { float: right; margin-left: 10px; font-size: 11.5px; color: var(--mute); }
+.find-none { padding: 8px 10px; font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+
+::highlight(removee-find) { background: #ffe08a; color: #1f2328; }
+
+/* A figure still to come from the release-candidate bench: unmistakable, so it cannot ship unnoticed. */
+.ph { padding: 1px 6px; border-radius: 3px; background: #ffe08a; color: #1f2328; font-family: var(--mono); font-size: .86em; }
+</style>
+</head>
+<body id="top">
+
+<p class="wordmark">
+  <img class="logo" src="images/removee-64.png" alt="">
+  <!-- The drawn Removee wordmark, take C (the hub's removee-wordmark-light.svg and -dark.svg geometry, viewBox 0 15.4 157.9 44.7), inline so
+       "remov" follows the page's light or dark ink; "ee" keeps the brand cyan. The letters have no ascenders or descenders, so the box is
+       centred on their x-height and the flex row centres them on the icon. -->
+  <svg class="wordmark-mark" viewBox="0 15.4 157.9 44.7" role="img" aria-label="Removee">
+    <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="currentColor"><path d="M2.1,45.25 V37.75 A7.5,7.5 0 0 1 9.6,30.25 H11.6"/><path d="M18.2,37.75 H33.2 A7.5,7.5 0 1 0 31.01,43.05"/><path d="M42,45.25 V36.25 A6,6 0 0 1 54,36.25 V45.25 M54,36.25 A6,6 0 0 1 66,36.25 V45.25"/><circle cx="82.3" cy="37.75" r="7.5"/><path d="M96.6,30.25 L104.1,45.25 L111.6,30.25"/></g>
+      <g stroke="#06B6D4"><path d="M118.4,37.75 H133.4 A7.5,7.5 0 1 0 131.21,43.05"/><path d="M140.8,37.75 H155.8 A7.5,7.5 0 1 0 153.61,43.05"/></g>
+    </g>
+  </svg>
+  <span class="byline">
+    <span class="byline-by">A</span><span class="byline-name">Markticulous</span><span class="byline-suffix">build</span>
+  </span>
+  <span class="ver" id="verChip"></span>
+  <span class="find">
+    <input type="search" id="findInput" class="find-input" autocomplete="off" spellcheck="false"
+           placeholder="Search the guide…" aria-label="Search the guide"
+           aria-controls="findList" aria-expanded="false">
+    <button type="button" class="find-clear" id="findClear" aria-label="Clear the search" hidden>&#10005;</button>
+    <ul class="find-list" id="findList" role="listbox" hidden></ul>
+  </span>
+</p>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <h1>User Guide</h1>
+    <p class="standfirst">Removee removes apps from Windows completely. It runs the app&rsquo;s own uninstaller, then looks everywhere Windows keeps traces and removes what is left, and checks again that nothing remains. Everything it removes is kept for 30 days, so you can put it back.</p>
+    <p class="standfirst">To find something in here, use the search box in the bar at the top: four letters or more. It lists the sections your word appears in and marks each place on the page; the &#10005; clears it. Once you are well down the page, an arrow at the bottom right takes you back to the top.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#hurry">In a hurry to get started?</a></li>
+      <li><a href="#glance">Removee at a glance</a></li>
+      <li><a href="#apps">The Apps page</a></li>
+      <li><a href="#removing">Removing an app</a></li>
+      <li><a href="#removed">The Removed page</a></li>
+      <li><a href="#orphans">The Orphans page</a></li>
+      <li><a href="#installs">The Installs page</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#privacy">Privacy: what Removee keeps</a></li>
+      <li><a href="#install">Installing and uninstalling Removee</a></li>
+      <li><a href="#fast">Fast and small</a></li>
+      <li><a href="#support">Support Markticulous</a></li>
+      <li><a href="#wrong">If something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="hurry">
+      <h2 class="sec"><span class="n">01</span>In a hurry to get started?</h2>
+      <ol class="steps">
+        <li>Run the Removee setup. At the end, click <strong>Launch</strong>. The Removee window opens on the <strong>Apps</strong> page, with every app on your PC.</li>
+        <li>When you close the window, Removee waits in the tray, next to the clock. Click its icon to open the window again. If you cannot see the icon, look under the <strong>^</strong> arrow with the other hidden tray icons.</li>
+        <li>Tick the app you want to remove and click <strong>Uninstall</strong>. Windows asks for an administrator&rsquo;s permission once. Choose <strong>Yes</strong>.</li>
+        <li>The app&rsquo;s own uninstaller runs first. Then Removee shows what it left behind. Read the list, and click <strong>Remove</strong>.</li>
+      </ol>
+      <p>That is all. Removee checks once more that nothing of the app remains, and says so. Everything it removed is kept for 30 days: if you change your mind, open the <strong>Removed</strong> page and click <strong>Restore</strong> (see <a href="#removed">The Removed page</a>).</p>
+      <figure>
+        <picture>
+          <source srcset="images/apps-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/apps.webp" alt="The Removee window on the Apps page: a search box, a Sort box, and a Show box above a list of apps, each with a tick box, its name and publisher, what Removee knows about it, its size, and when it was installed, with Details and Uninstall at the bottom">
+        </picture>
+        <figcaption>The Apps page. Details and Uninstall wait until you pick an app.</figcaption>
+      </figure>
+    </section>
+
+    <section id="glance">
+      <h2 class="sec"><span class="n">02</span>Removee at a glance</h2>
+      <p>Removee has three parts.</p>
+      <dl class="defs">
+        <dt>The Removee app</dt>
+        <dd>The tray icon and the Removee window you use. It lists your apps and shows what Removee finds. It reads, and never deletes anything itself.</dd>
+        <dt>The removal helper</dt>
+        <dd>When you remove or restore something, Removee starts a copy of itself with an administrator&rsquo;s permission, once for each removal. That copy runs the uninstaller, moves what is removed into Removee&rsquo;s keeping, and puts things back. It checks every item against Removee&rsquo;s safety rules itself, and closes when the job is done.</dd>
+        <dt>The Removee service</dt>
+        <dd>Runs quietly in the background and starts with Windows. It <strong>watches installers and records what each one adds</strong>, so that Removee can later remove an app from evidence instead of guesses (see <a href="#installs">The Installs page</a>). <strong>It only records. It never deletes anything</strong>, so no other program can use it to remove files.</dd>
+      </dl>
+      <h3>The purge standard</h3>
+      <p>Every removal aims at <strong>zero traces</strong>, and Removee checks it instead of trusting it. After the app&rsquo;s own uninstaller has run, Removee looks for the app in every place Windows keeps traces: its folders, the settings of every account, the registry, services, scheduled tasks, startup entries, shortcuts, firewall rules, and Windows&rsquo; own records. After the removal it looks once more, and says either <strong>No traces of {App} remain.</strong> or what is still there, and why.</p>
+      <p>Apps installed before Removee get the same care. For them Removee works out what each one has from Windows Installer, the app&rsquo;s uninstall log, its folders, its programs, and its name.</p>
+      <h3>The window</h3>
+      <p>The list on the left of the window holds the pages: <strong>Apps</strong>, <strong>Installs</strong>, <strong>Orphans</strong>, and <strong>Removed</strong>. At the bottom are <strong>Settings</strong>, which opens the Settings window, and <strong>User Guide</strong>, which opens this guide. Under them are <strong>Removee</strong> with the Markticulous plate and the version; click them to open <strong>About</strong>.</p>
+      <p>The <strong>Best size</strong> button at the top right gives the window its best size and puts it in the middle of the screen. <strong>Right-click</strong> it to <span data-sp="center">centre</span> the window only, keeping its size. It is dimmed while the window already has its best size and place. Removee remembers the size and place you choose.</p>
+      <h3>The tray icon</h3>
+      <p>The Removee icon sits in the tray, next to the clock. <strong>Left-click</strong> it to open the Removee window. <strong>Right-click</strong> it to open its menu:</p>
+      <dl class="defs">
+        <dt>Restart to update</dt>
+        <dd>Shown only while an update is ready, with an orange dot (see <a href="#install">Installing and uninstalling Removee</a>).</dd>
+        <dt>Open Removee</dt>
+        <dd>Opens the Removee window, like a left-click.</dd>
+        <dt>Settings&hellip;</dt>
+        <dd>Opens the Settings window.</dd>
+        <dt>&hearts; Support Markticulous</dt>
+        <dd>Appears only after Removee has removed 10 apps (see <a href="#support">Support Markticulous</a>).</dd>
+        <dt>Quit</dt>
+        <dd>Closes the window and the tray icon. The Removee service keeps recording installations while the app is closed. If a removal is under way, Removee asks first, because quitting stops it where it is.</dd>
+      </dl>
+      <p>The tray icon also shows what Removee is doing. It pulses <strong>green</strong> while Removee is working (a scan, a removal, or a restore), and <strong>violet</strong> while the service records an installation. A recording that has been quiet for 2 minutes, such as an installer left waiting, shows violet without pulsing. While an update is on its way, a small orange dot sits at the top right of the icon: it breathes while the update downloads and blinks once it is ready. If you turned off animation effects in Windows, the icon and the dot stay still.</p>
+    </section>
+
+    <section id="apps">
+      <h2 class="sec"><span class="n">03</span>The Apps page</h2>
+      <p>The Apps page lists every app installed on your PC: desktop programs, Windows Installer products, and Microsoft Store apps. The line at the top right counts them and adds up their sizes. Type in <strong>Search apps</strong> to find one by its name or its publisher.</p>
+      <h3>What Removee knows</h3>
+      <p>Each row says how much Removee knows about the app, with a small mark:</p>
+      <table class="ref">
+        <thead><tr><th>Mark</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Recorded</td><td>Removee recorded its installation, so it knows every file and setting it added. A cyan dot.</td></tr>
+          <tr><td>Windows Installer</td><td>Windows Installer lists its files and settings. Removee adds what it finds by its folders and name. A blue dot.</td></tr>
+          <tr><td>Store package</td><td>A Microsoft Store app. Windows removes it and its data; Removee then looks for anything left. A filled <span data-sp="grayed">greyed</span> dot.</td></tr>
+          <tr><td>Estimated</td><td>Installed before Removee was watching. Removee works out what it has from its folders, its programs, and its name. A hollow dot.</td></tr>
+          <tr><td>Kept by Removee</td><td>Removee lists it but does not remove it: a runtime other apps need, a driver package a device may need, a compatibility fix Windows uses, or an app its maker marked as not removable.</td></tr>
+        </tbody>
+      </table>
+      <h3>Sorting and showing</h3>
+      <p>Click a column heading to sort by it: <strong>Name</strong> (A to Z), <strong>What Removee knows</strong> (strongest first), <strong>Size</strong> (largest first), or <strong>Installed</strong> (newest first). Click it again to reverse the order. The <strong>Sort</strong> box does the same, and also sorts by <strong>Last used</strong> and <strong>Publisher</strong>. Sorting by last used shows the <strong>Last used</strong> column in place of Installed; it comes from what Windows records when you start a program, and is empty when Windows has no record.</p>
+      <p>The <strong>Show</strong> box limits the list to <strong>Desktop programs</strong>, <strong>Store apps</strong>, or <strong>Windows Installer</strong> products; <strong>All apps</strong> shows everything again.</p>
+      <h3>Picking and ticking</h3>
+      <ul>
+        <li><strong>Click a row</strong> to pick it. The picked row has an amber band. <strong>Details</strong> shows that app.</li>
+        <li><strong>Tick</strong> the box of each app you want to remove. You can tick up to 20 and remove them together, with one permission prompt (see <a href="#removing">Removing an app</a>). <strong>Uninstall</strong> is dimmed until something is ticked, and says why when it cannot remove what is ticked.</li>
+        <li>From the keyboard, <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> move through the list, <kbd>&rarr;</kbd> ticks the current row, <kbd>&larr;</kbd> unticks it, and <kbd>Space</kbd> switches its tick.</li>
+      </ul>
+      <h3>Details</h3>
+      <p><strong>Details</strong> opens a page about the picked app: its publisher and version, what Removee knows about it and what that means, when it was installed, its size, when you last used it, its folder, its uninstaller, whether it can be uninstalled quietly, and its Windows Installer product or Store package. Under <strong>On this PC</strong> is everything Removee finds of it now, in groups, each item with its evidence (see <a href="#removing">Removing an app</a>). Nothing is changed. <strong>Back</strong> returns to the list as you left it, and <strong>Uninstall</strong> starts the removal.</p>
+      <figure>
+        <picture>
+          <source srcset="images/details-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/details.webp" alt="The Details page of Photon Editor, marked Estimated, with the Record a reinstall link, the facts about the app in two columns, and under On this PC a list of its program files with the evidence for each">
+        </picture>
+        <figcaption>Details of an app installed before Removee. <strong>Record a reinstall&hellip;</strong> is under the line that says what Removee knows (see <a href="#installs">The Installs page</a>).</figcaption>
+      </figure>
+    </section>
+
+    <section id="removing">
+      <h2 class="sec"><span class="n">04</span>Removing an app</h2>
+      <p>Tick an app on the Apps page and click <strong>Uninstall</strong>. Windows asks for an administrator&rsquo;s permission once. A row of steps at the top of the page shows where the removal is:</p>
+      <ol class="steps">
+        <li><strong>Look.</strong> Removee finds what the app has on your PC.</li>
+        <li><strong>Keep a copy.</strong> Before anything changes, Removee keeps a copy of what it found, so the whole app can be put back later.</li>
+        <li><strong>Uninstall.</strong> The app&rsquo;s own uninstaller runs, as it would from Windows Settings, and the Removee service watches what it does. Answer its questions as usual.</li>
+        <li><strong>Find leftovers.</strong> Removee looks again for everything the uninstaller left.</li>
+        <li><strong>Review.</strong> You see what is left, and choose.</li>
+        <li><strong>Remove.</strong> Removee moves what you ticked into its keeping and deletes it from where it was.</li>
+        <li><strong>Check.</strong> Removee looks once more, to be sure nothing is left.</li>
+      </ol>
+      <p>The own uninstaller runs first because it does what Removee cannot see or should not copy: Windows Installer keeps its own records, services and drivers are stopped in the right order, shared parts are counted down, and a <span data-sp="license">licence</span> may be released. If the app is running, Removee closes it when you remove it; if it is still open, Removee asks first, because unsaved work in it would be lost.</p>
+      <h3>The review</h3>
+      <p>The card at the top says how well the uninstaller did, for example <strong>Its own uninstaller left 6 items behind.</strong>, with a bar for how much of the app it removed. Below it is everything still on your PC, in groups: <strong>Program files</strong>, <strong>Settings and data</strong>, <strong>Registry</strong>, <strong>Startup and services</strong>, <strong>Shortcuts</strong>, and <strong>Your files</strong>. Click a group to open it. Each item says why Removee thinks it belongs to the app:</p>
+      <dl class="defs">
+        <dt>Recorded</dt>
+        <dd>In Removee&rsquo;s recording of the install, in Windows Installer&rsquo;s records, or in the app&rsquo;s own uninstall log.</dd>
+        <dt>Linked</dt>
+        <dd>It carries something of the app, such as its folder or its program&rsquo;s name, or it points at a program of the app that is no longer there.</dd>
+        <dt>Likely</dt>
+        <dd>Matched by the app&rsquo;s name, its publisher, or when it was installed.</dd>
+      </dl>
+      <figure>
+        <picture>
+          <source srcset="images/review-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/review.webp" alt="The review of Tempo Player: the card says its own uninstaller left 6 items behind and 99 percent of the recorded install was removed, and below it the groups Settings and data and Registry, ticked, with each item marked Recorded">
+        </picture>
+        <figcaption>The review after the uninstaller ran. Everything ticked is removed when you click <strong>Remove</strong>.</figcaption>
+      </figure>
+      <h3>What is ticked</h3>
+      <p><strong>Everything is ticked</strong>, because a wrong removal is one click to undo. These are left unticked, each with the reason beside it:</p>
+      <ul>
+        <li><strong>Your files</strong>: anything in your Documents, Desktop, Pictures, Music, Videos, or Downloads folders. They are listed in their own group, closed.</li>
+        <li>Something another installed app could also own, for example a folder of the same publisher: <strong>Not ticked: {app} has the same publisher.</strong></li>
+        <li>Something found only because it was made while the app was being installed: <strong>Made while it was being installed</strong>. It may belong to another app, so Removee does not count it as something the app left behind. When nothing else is left, the button reads <strong>Finish</strong>.</li>
+      </ul>
+      <p>Untick anything you want to keep, or tick something left unticked. The line at the bottom counts what is ticked, and the button says how many items it removes. Some items are never removed and are listed under <strong>Kept</strong> with the reason, for example <strong>Kept: part of Windows.</strong> or <strong>Kept: {app} uses it too.</strong> A file shared with another installed app stays until its last app goes.</p>
+      <h3>Removing and the check</h3>
+      <figure>
+        <picture>
+          <source srcset="images/removing-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/removing.webp" alt="Photon Editor being removed: the Remove step is current, the card says Removing 12 of 23 and shows the folder being removed, with a progress bar under it">
+        </picture>
+        <figcaption>While it removes, the card counts the items and names the one in hand.</figcaption>
+      </figure>
+      <p>If a step has not moved for 15 seconds, an amber line under it says what it is waiting for, for example a file another program is using. When the removal is done, the check runs, and the card says how it went:</p>
+      <figure>
+        <picture>
+          <source srcset="images/result-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/result.webp" alt="The end of the removal of Photon Editor: every step has a check mark, and the card says, with a green check, Photon Editor has been fully uninstalled. No traces remain.">
+        </picture>
+        <figcaption>Nothing left: the green check. <strong>Done</strong> returns to the Apps page.</figcaption>
+      </figure>
+      <p>A file in use cannot be deleted while Windows runs. It is removed when Windows restarts, and the card says <strong>Restart Windows to finish removing {App}.</strong> At the next start Removee checks those items, and one notification says how it went.</p>
+      <p>Once Removee has started removing, the removal cannot be <span data-sp="canceled">cancelled</span>, so that nothing is left half done.</p>
+      <h3>Several apps at once</h3>
+      <p>Tick 2 to 20 apps and click <strong>Uninstall</strong>. Removee asks once, then runs their uninstallers one after another, without their own questions where they allow that. Then it looks for what all of them left and shows one review, with a group for each app. Each app is kept as its own removal on the Removed page, so you can put back one without the others. A place two apps both left is listed under each of them, and counted once in the totals.</p>
+      <figure>
+        <picture>
+          <source srcset="images/batch-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/batch.webp" alt="The review of 3 apps: the card says the uninstallers of 3 apps left 212 items behind, and below it Photon Editor with its groups open and Quill Notes closed, all ticked">
+        </picture>
+        <figcaption>Three apps removed together: one review, a group for each app.</figcaption>
+      </figure>
+      <h3>Microsoft Store apps</h3>
+      <p>Windows itself removes a Store app and its data, then Removee looks for anything left, as for any app. Removee asks first, with a tick box <strong>Remove it for every account on this PC, and for new accounts</strong>; without it, the app goes for your account only. Removee cannot put a Store app back: install it again from the Microsoft Store. Restore puts back only the leftovers Removee removed.</p>
+      <h3>When the uninstaller does not help</h3>
+      <ul>
+        <li><strong>It is missing, or stops with an error.</strong> Removee carries on from what it knows, and says so on the card, for example <strong>It has no uninstaller, so Removee looked for everything it left.</strong></li>
+        <li><strong>It does nothing for 5 minutes.</strong> Removee asks: <strong>{App}&rsquo;s uninstaller has done nothing for 5 minutes. It may be waiting in a window you cannot see.</strong> Choose <strong>Keep waiting</strong>, or <strong>Carry on without it</strong>.</li>
+        <li><strong>You cancel it.</strong> The card says <strong>Its uninstaller was <span data-sp="canceled">cancelled</span>, so Removee removed nothing.</strong></li>
+        <li><strong>It is in a folder other programs can change.</strong> Removee does not run it, for safety, and says so.</li>
+      </ul>
+      <h3>Remove without running its uninstaller</h3>
+      <p>Some uninstallers nag, open a survey, or insist on a restart. For an app whose installation Removee recorded, the Details page offers <strong>Click here to remove without running its uninstaller</strong>. Removee then removes everything it recorded when the app was installed, and keeps a copy for 30 days. It asks first, and warns: <strong>Its <span data-sp="license">licence</span> may stay activated, and anything its uninstaller would do outside this PC will not happen.</strong></p>
+      <p>It is not offered for Windows Installer and Store apps, for an app with a service or a driver of its own (only its own uninstaller can stop and remove those), or for an app recorded only by <strong>Record a reinstall</strong>.</p>
+    </section>
+
+    <section id="removed">
+      <h2 class="sec"><span class="n">05</span>The Removed page</h2>
+      <p>Every removal is kept here for 30 days, ready to put back: the app with its icon, its publisher and version, when it was removed, how many items, how large, and how many days are left. The bar at the bottom says how much space the removals use. They are kept up to 10 GB in all, or a tenth of the drive if that is less; beyond that the oldest go first. A removal past its 30 days is deleted at your next removal.</p>
+      <figure>
+        <picture>
+          <source srcset="images/removed-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/removed.webp" alt="The Removed page with four removals, each with its name, publisher and version, the date it was removed, its items and size, and the days left; the Weather row says it is a Store app, and Photon Editor, on its last day, is picked">
+        </picture>
+        <figcaption>The Removed page. Pick a removal and click <strong>Restore</strong>.</figcaption>
+      </figure>
+      <h3>Restore</h3>
+      <p>Pick a removal and click <strong>Restore</strong>. Windows asks for an administrator&rsquo;s permission once. The card says <strong>Putting {App} back&hellip;</strong>, then <strong>{App} has been restored.</strong> Everything removed goes back where it was, so the app is installed again, with its settings. The removal&rsquo;s row then leaves the page.</p>
+      <p>Each account sees only its own removals. A removal shown with <strong>Can be put back only in part</strong> had something Removee could not keep a copy of, so a restore puts back only what was kept. When an app is too large to keep a copy of, Removee says so before it removes anything, and asks whether to remove it anyway. A Store app&rsquo;s row says <strong>Restore puts back what Removee removed. Install the app again from the Microsoft Store.</strong></p>
+      <h3>Keep it or Replace it</h3>
+      <p>Something may have come back since the removal, for example because you installed the app again. Removee then asks: <strong>1 item has been put back by something else since. Keep it, or replace it with the removed copy?</strong> (or the same for several items).</p>
+      <dl class="defs">
+        <dt>Keep it (or Keep those)</dt>
+        <dd>The newer one stays as it is. If you keep every newer item and the rest is back, the removal is finished: its row leaves the page and its copy is deleted. The one exception is a whole folder made again since: it is kept as it is, and the removal stays on the page so it can still be put back.</dd>
+        <dt>Replace it (or Replace them)</dt>
+        <dd>The removed copy goes back, and the newer one is kept aside with the removal, so its row stays on the page.</dd>
+      </dl>
+      <h3>After a restore</h3>
+      <p>Anything that needs a restart is named on the card, for example <strong>Photon Editor has been restored. Restart Windows to finish: Photon Service starts again then.</strong> Other notes, such as a folder that could not be deleted or what was kept aside, show in a small line under the card. If something could not be put back, the card says how many items, and the removal stays on the page so you can try again.</p>
+    </section>
+
+    <section id="orphans">
+      <h2 class="sec"><span class="n">06</span>The Orphans page</h2>
+      <p>Orphans are leftovers of apps that were removed without Removee: folders, settings, and broken links that no installed app uses. A <strong>broken link</strong> is something that points at a program that is no longer on your PC, such as a startup entry, a service, a scheduled task, or a shortcut.</p>
+      <p>Removee looks only when you click <strong>Scan</strong>. It looks as you, through your app data, Program Files, ProgramData, the registry, startup entries and services, scheduled tasks, shortcuts, and Windows&rsquo; records. Other accounts are looked at when you remove. <strong>Cancel</strong> stops a scan.</p>
+      <ul>
+        <li>What it finds is grouped under the app it most likely belonged to, so one tick takes a whole dead app. Each group shows its places, its size, and its evidence.</li>
+        <li>A folder is offered only when nothing installed claims it: no app, Store package, Windows Installer part, service, driver, running program, or live link. Large publishers&rsquo; folders are never offered.</li>
+        <li>Some groups start unticked, with the reason, for example <strong>Not ticked: only a broken link names it.</strong> or <strong>Not ticked: it is outside the folders where apps are installed and may hold your own files.</strong></li>
+        <li><strong>Remove</strong> takes up to 20 groups at a time, with one permission prompt; it says <strong>Remove 20 of {n}</strong> when more are ticked, and the rest stay ticked for the next time.</li>
+      </ul>
+      <p>The removal itself is the same as for an app: the helper checks everything again for every account, then you see the review, everything removed is kept for 30 days on the Removed page, and Removee checks that nothing is left. If you had scanned, the page then scans again by itself, keeping your ticks. If the scan finds nothing, it says <strong>No leftovers found. Everything Removee looked at belongs to an installed app or to Windows.</strong></p>
+      <h3>A removal you stopped at the review</h3>
+      <p>If you click <strong>Cancel</strong> at the review after the app&rsquo;s own uninstaller has run, the app is gone but its leftovers are still on your PC. Removee keeps that review for 30 days and shows it first on this page, without a scan. This also works if Removee was closed or Windows restarted while the review was open.</p>
+      <ul>
+        <li>It starts unticked. Tick it and click <strong>Remove</strong>: Removee looks at your PC again, then shows the review with the choices you made before. After a restart or a crash, the choices are Removee&rsquo;s own.</li>
+        <li>If you install the app again, the kept review is dropped and nothing of it is removed.</li>
+        <li>It is not kept while another version of the same app is still installed.</li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="images/orphans-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/orphans.webp" alt="The review of the leftovers of 3 apps found by a scan: Tempo Player with its groups Program files, Settings and data, Registry, Startup and services, and Shortcuts, then Orbit Launcher and Kestrel Capture, all ticked, with Linked or Likely beside each group">
+        </picture>
+        <figcaption>The leftovers of three apps, after <strong>Remove</strong>. The review is the same as for an app.</figcaption>
+      </figure>
+    </section>
+
+    <section id="installs">
+      <h2 class="sec"><span class="n">07</span>The Installs page</h2>
+      <p>While <strong>Record installations</strong> is on in Settings (it is on unless you change it), the Removee service watches for installers. When one runs, it records what the installer adds: files, folders, registry keys and values, services, scheduled tasks, startup entries, and the rest. The result is a <strong>receipt</strong>. It is what makes an app <strong>Recorded</strong> on the Apps page, and lets Removee later remove exactly what was added. Updates of an app are recorded too and added to its receipt.</p>
+      <p>The Installs page lists the receipts, newest first: the app (or the installer&rsquo;s name), its publisher, when it was installed, <strong>New</strong> or <strong>Update to {version}</strong>, and how many items and how large. Click <strong>Name</strong>, <strong>Installed</strong>, or <strong>Size</strong> to sort.</p>
+      <ul>
+        <li>An amber chip such as <strong>2 extras</strong> means the installer also added something you may not have asked for: another app, a startup entry, a service, a scheduled task, a browser extension, or a driver.</li>
+        <li><strong>Recorded in part.</strong> means the recording has a gap, and the opened receipt says what it was.</li>
+        <li>While an installer is being recorded, a cyan line says <strong>Recording now: {installer}</strong>.</li>
+        <li>Another account&rsquo;s installs are listed with <strong>Installed by another account.</strong> and no detail. An app that was removed since shows <strong>Removed on {date}.</strong></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="images/installs-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/installs.webp" alt="The Installs page with the line Recording now: TempoSetup-2.4.exe, and below it four receipts with their names, publishers, when they were installed, New or Update to 3.1, their items and sizes, and amber chips for 2 extras and 1 extra">
+        </picture>
+        <figcaption>The Installs page while an installer is being recorded.</figcaption>
+      </figure>
+      <h3>A receipt</h3>
+      <p>Pick a row and click <strong>Open</strong> (or double-click it) to see the receipt. It is a record, so nothing in it can be changed. The items are grouped by kind, with the extras first, each group with its count and its first 100 items. <strong>Back</strong> returns to the list.</p>
+      <figure>
+        <picture>
+          <source srcset="images/receipt-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/receipt.webp" alt="The receipt of Tempo Player 2.4, installed today by an Inno Setup installer, with the groups Startup and Scheduled tasks marked Extra and the group Program files listing the files the installer created">
+        </picture>
+        <figcaption>A receipt. Startup and Scheduled tasks are the extras.</figcaption>
+      </figure>
+      <p>Each receipt is kept while its app is installed, and for 30 days after the app is removed.</p>
+      <h3>Extras notification</h3>
+      <p>When an installer you ran adds extras, one Windows notification says so, for example <strong>Tempo Player added extras: a startup entry and a scheduled task. Select to see what it added.</strong> Select it to open the receipt. To turn these off, untick <strong>Notify me about extras</strong> in Settings.</p>
+      <h3>Record a reinstall</h3>
+      <p>An app installed before Removee is <strong>Estimated</strong>. To make it <strong>Recorded</strong>, open its Details and click <strong>Record a reinstall&hellip;</strong>. Choose its installer (the same version, or its repair) and click <strong>Run it</strong>. The installer runs over the app while the service records it; your settings stay. The page says <strong>Waiting for its installer to finish</strong>, and at the end <strong>Removee recorded its installer: {n} items.</strong> or <strong>Removee did not see its installer change {App}. Nothing was recorded.</strong> You can leave the page while it waits.</p>
+      <div class="note">
+        <p class="lede">A limit of this version</p>
+        <p>Record a reinstall does not work when a standard account approves the installer with an administrator&rsquo;s password: the installer then runs as the administrator. Sign in as that administrator to record the reinstall.</p>
+      </div>
+      <h3>When nothing is recorded</h3>
+      <dl class="defs">
+        <dt>Recording is off. Turn it on in Settings.</dt>
+        <dd><strong>Record installations</strong> is off. It is shared by everyone who uses the PC.</dd>
+        <dt>The Removee service is not running, so installations are not recorded.</dt>
+        <dd>See <a href="#wrong">If something goes wrong</a>.</dd>
+        <dt>Removee cannot record installations right now. Removee tries again in a few minutes, and when Windows restarts.</dt>
+        <dd>The service is running but Windows did not let it start recording. Nothing needs doing.</dd>
+      </dl>
+    </section>
+
+    <section id="settings">
+      <h2 class="sec"><span class="n">08</span>Settings</h2>
+      <p>Open Settings from the tray menu, or from <strong>Settings</strong> at the bottom left of the Removee window. Changes apply at once. There is no Save button. The list on the left also shows <strong>Removee</strong> with the Markticulous plate and the version at the bottom, on every page. Click them to open About.</p>
+      <h3>General</h3>
+      <figure>
+        <picture>
+          <source srcset="images/settings-general-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-general.webp" alt="The General page of Settings with Start with Windows, Record installations, Notify me about extras, and Skip the review when every item is proven, each with its note, and the Updates section with Update automatically and the Check now button">
+        </picture>
+        <figcaption>Settings, General page.</figcaption>
+      </figure>
+      <dl class="defs">
+        <dt>Start with Windows</dt>
+        <dd>Opens the tray icon when you sign in to Windows. The service records installations whether or not the app is open.</dd>
+        <dt>Record installations</dt>
+        <dd>Removee notes what each installer adds, so the app can be removed completely later. This is shared by everyone who uses this PC. It is dimmed, with a red line, while the Removee service is not running.</dd>
+        <dt>Notify me about extras</dt>
+        <dd>A notification when an installer also adds another app, a startup entry, a service, a scheduled task, a browser extension, or a driver. Your own choice; other accounts have theirs.</dd>
+      <dt>Skip the review when every item is proven</dt>
+      <dd>Removee removes what it found without showing the list, but only when every item is Recorded or Linked and none is in Your files. Off unless you turn it on. Several apps at once skip the list only when every app's items are proven; Orphans always show it, and so does a removal whose uninstaller failed or was closed. Removed items are kept for 30 days and can be restored.</dd>
+        <dt>Updates</dt>
+        <dd>The same block in every Markticulous app. See below.</dd>
+      </dl>
+      <h3>The Updates block</h3>
+      <ul>
+        <li><strong>Update automatically</strong> is ticked unless you change it. Removee installs an update when its window is closed and no removal is running. Your settings, receipts, and removed apps are kept.</li>
+        <li>One button, whose words follow the state: <strong>Check now</strong>; <strong>Checking&hellip;</strong>; <strong>Downloading&hellip;</strong> with a breathing orange dot; and <strong>Restart to update</strong> with a blinking dot, which installs the ready update at once. A button that has nothing to do is dimmed; <strong>Restart to update</strong> is also dimmed while a removal or restore runs. The same orange dot shows beside <strong>General</strong> in the list, so you can see there is an update from any page.</li>
+        <li>After an update, one Windows notification says that Removee was updated and is running.</li>
+        <li>Beside the button, the status: <strong>Checking for updates&hellip;</strong>, <strong>Downloading {version}&hellip;</strong>, <strong>Version {version} is ready.</strong> or <strong>Removee is up to date.</strong> (in cyan); <strong>Update check failed.</strong> or <strong>The Removee service is not running, so updates are not checked.</strong> (in red); or <strong>Updates work in the installed app.</strong> in a copy of Removee that was not installed with the setup.</li>
+        <li>Under it, <strong>Last checked</strong> says when the last check was made, for example <strong>Last checked today at</strong> and the time, written the way your Windows clock writes it. It stays hidden until the first check.</li>
+      </ul>
+      <h3>Appearance</h3>
+      <figure>
+        <picture>
+          <source srcset="images/settings-appearance-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-appearance.webp" alt="The Appearance page of Settings with Theme set to Follow Windows, and the choices Light and Dark">
+        </picture>
+        <figcaption>Settings, Appearance page.</figcaption>
+      </figure>
+      <dl class="defs">
+        <dt>Theme</dt>
+        <dd><strong>Follow Windows</strong> (the standard), <strong>Light</strong>, or <strong>Dark</strong>. It applies at once to the Removee window, Settings, the tray menu, and dialogs, and is remembered. With Follow Windows, Removee changes when Windows changes between light and dark.</dd>
+      </dl>
+      <h3>About</h3>
+      <figure>
+        <picture>
+          <source srcset="images/settings-about-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-about.webp" alt="The About page of Settings with the Removee icon and wordmark, the Releases on GitHub link, the Open data folder button, the Support section, and the Credits section">
+        </picture>
+        <figcaption>Settings, About page. The Support section is near the bottom (see <a href="#support">Support Markticulous</a>).</figcaption>
+      </figure>
+      <p>The Removee name drawn as a wordmark beside the app icon, with the version. <strong>Releases on GitHub</strong> opens the list of Removee versions and their release notes in your web browser. <strong>Open data folder</strong> opens <span class="path">%LocalAppData%\Removee</span>, where your settings are kept. Below are <strong>Support</strong> (see <a href="#support">Support Markticulous</a>) and <strong>Credits</strong>: Removee bundles no third-party fonts, icons, or libraries.</p>
+    </section>
+
+    <section id="privacy">
+      <h2 class="sec"><span class="n">09</span>Privacy: what Removee keeps</h2>
+      <p>Removee collects <strong>nothing about you</strong>. It has no telemetry, no ads, and no account. Everything it knows stays on your PC.</p>
+      <h3>Receipts and removals</h3>
+      <p>The receipts of installations and the removed items kept for 30 days are in <span class="path">%ProgramData%\Removee</span>, in folders that only administrators and Windows itself can read. Through Removee, each person sees their own: in another account&rsquo;s receipt, only the name, the publisher, the version, and the date show, and nothing under another person&rsquo;s profile is ever shown to you. Each account&rsquo;s Removed page lists only that account&rsquo;s removals.</p>
+      <h3>What Removee keeps in your account</h3>
+      <p>Your settings and the list of your apps Removee reads at start are in <span class="path">%LocalAppData%\Removee</span>. They are never shared.</p>
+      <p>The one exception is the supporter check. When it finds your email, Removee also writes a small shared file, <span class="path">%LocalAppData%\Markticulous\supporter.json</span>, that holds only that you are a supporter, the date of the check, and the supporter mark you chose (never your email), so that the other Markticulous apps on your PC can thank you without asking again. Uninstalling Removee leaves this file, because the other apps use it.</p>
+      <h3>What goes over the network</h3>
+      <ul>
+        <li><strong>The update check.</strong> Once a day, the Removee service asks GitHub whether a newer Removee is available. It sends nothing about you, your files, or your apps.</li>
+        <li><strong>The supporter check</strong>, only if you choose it (see <a href="#support">Support Markticulous</a>).</li>
+        <li><strong>Links</strong> you click open in your web browser.</li>
+      </ul>
+      <p>Nothing else leaves your PC.</p>
+    </section>
+
+    <section id="install">
+      <h2 class="sec"><span class="n">10</span>Installing and uninstalling Removee</h2>
+      <h3>Installing</h3>
+      <ol class="steps">
+        <li>Download the Removee setup from the <a href="https://markticulous.github.io/#removee">Removee page</a>. Its name ends in the version number.</li>
+        <li>Double-click it. If Windows shows &ldquo;Windows protected your PC&rdquo;, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because Removee is new and not yet signed with a publisher certificate.</li>
+        <li>If double-clicking does nothing, Windows has blocked the downloaded file. Right-click it &rarr; <strong>Properties</strong>, tick <strong>Unblock</strong> at the bottom of the General tab, click <strong>OK</strong>, then double-click it again.</li>
+        <li>Tick <strong>I agree to these terms</strong> and click <strong>Install</strong>. Windows asks for an administrator&rsquo;s permission once. Choose <strong>Yes</strong>.</li>
+        <li>At the end, click <strong>Launch</strong> to start Removee.</li>
+      </ol>
+      <p>Removee installs for everyone on the PC, in <span class="path">Program Files\Removee</span>, together with the Removee service (named <strong>Removee Recorder</strong> in the Windows Services list). If the .NET 10 Desktop Runtime is not on the PC yet, the setup downloads it from Microsoft first; if it is, nothing extra is fetched. You will find Removee in the Start menu, and on the desktop too if you leave <strong>Create a desktop shortcut</strong> ticked on the first page of the setup. An update keeps your choice. Removee does not record its own installation.</p>
+      <h3>Updating</h3>
+      <p>The service checks for a new version once a day, and also when you click <strong>Check now</strong> in <strong>Settings &rarr; General &rarr; Updates</strong>. An update is checked against a signature before anything is installed, so a damaged or tampered file is refused. Then:</p>
+      <ul>
+        <li>With <strong>Update automatically</strong> on, the update installs by itself once Removee is not in use: its window is closed and no removal or restore runs. An update also waits while an installation is being recorded. Removee closes, the update installs, and Removee opens again.</li>
+        <li>With it off, the update waits for you. Click <strong>Restart to update</strong> in Settings, or choose <strong>Restart to update</strong> in the tray menu, whenever you are ready. <strong>An update still installs by itself within 14 days even when this is off</strong>, and only when Removee is not in use, so nobody stays on an old version for ever.</li>
+      </ul>
+      <p>Your settings, your receipts, and your removed apps are kept. You see the orange dot on the tray icon while an update is on its way (see <a href="#glance">Removee at a glance</a>).</p>
+      <h3>Uninstalling Removee</h3>
+      <p>Open Windows <strong>Settings &rarr; Apps &rarr; Installed apps</strong>, find Removee, and choose <strong>Uninstall</strong>. If Removee is open, the uninstall asks it to close first; if a removal or restore is under way, Removee asks you whether to quit. Uninstalling:</p>
+      <ul>
+        <li>removes the program, the Removee service, and the Start menu and desktop shortcuts;</li>
+        <li>removes <span class="path">%ProgramData%\Removee</span>, with every receipt and <strong>every removal kept for 30 days</strong>. <strong>Apps you removed with Removee can then no longer be restored</strong>, so restore anything you want back first;</li>
+        <li>for <strong>the account that uninstalls</strong>, removes the Start with Windows entry and <span class="path">%LocalAppData%\Removee</span> (settings).</li>
+      </ul>
+      <p>It does not remove files of other accounts. <strong>Another person&rsquo;s settings stay</strong> in their own <span class="path">%LocalAppData%\Removee</span> folder, because Windows lets only that person remove them. They are small, and they can delete the folder by hand. The .NET runtime stays, since other programs may use it.</p>
+    </section>
+
+    <section id="fast">
+      <h2 class="sec"><span class="n">11</span>Fast and small</h2>
+      <p>Removee is built to the Markticulous Modest and Mighty standard: small on disk, quick to open, and quiet when you are not using it.</p>
+      <ul>
+        <li><strong>Only the tray icon at rest.</strong> The window is built when you open it, and its memory is given back when it closes.</li>
+        <li><strong>Nothing polls.</strong> The app waits for Windows and the service to tell it something changed. The service waits for programs to start, and looks closer only at the ones that turn out to be installers.</li>
+        <li><strong>Work only when you ask.</strong> Removee looks at an app&rsquo;s traces when you open its Details or remove it, and for orphans only when you click Scan.</li>
+        <li><strong>No third-party libraries.</strong> Removee reaches Windows Installer, Store packages, and event tracing through Windows itself.</li>
+      </ul>
+      <p>The limits Removee is measured against, on one PC, with the finished release:</p>
+      <table class="ref">
+        <thead><tr><th>What</th><th>Limit</th><th>Measured</th></tr></thead>
+        <tbody>
+          <tr><td>Size on disk</td><td>10 MB for the app, the service, and this guide</td><td>6.98 MB</td></tr>
+          <tr><td>Window on screen after a click on the tray icon, first time</td><td>150 ms</td><td>67.5 ms</td></tr>
+          <tr><td>Window on screen after a click on the tray icon, later times</td><td>50 ms</td><td>42.9 ms</td></tr>
+          <tr><td>Memory at rest</td><td>80 MB each for the app and the service (the service aims for 15 MB)</td><td>App 63.7 MB; service 12.5 MB</td></tr>
+          <tr><td>Processor time at rest</td><td>10 ms in each quiet minute, for the app and the service each</td><td>App 0.7 ms; service 8.5 ms</td></tr>
+          <tr><td>Service time for each program that starts</td><td>1 ms for a program seen before; 2.5 ms for one seen for the first time</td><td>0.14 ms seen before; 2.14 ms first time</td></tr>
+          <tr><td>Memory after the window closes</td><td>110 MB</td><td>49.1 MB</td></tr>
+          <tr><td>Memory growth over 20 times opening and closing the window</td><td>2 MB</td><td>0.6 MB</td></tr>
+        </tbody>
+      </table>
+      <p class="mute">Test PC and date: AMD Ryzen 9 5950X (16 cores), Windows 11, 23 December 2026.</p>
+    </section>
+
+    <section id="support">
+      <h2 class="sec"><span class="n">12</span>Support Markticulous</h2>
+      <p>Removee is made by one person who cares about the details. It will always be free. It has no ads and no tracking. If it saves you time, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>.</p>
+      <p>You will always find the support button under <strong>Settings &rarr; About</strong>, next to a link that explains <a href="https://markticulous.github.io/support/?app=removee">why these apps are made</a>.</p>
+      <figure>
+        <picture>
+          <source srcset="images/support-card-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/support-card.webp" alt="The support card with the Removee icon, a line thanking you for removing 10 apps with Removee, the Support button, Later, and the link for those who have already supported">
+        </picture>
+        <figcaption>The support card, after the tenth app removed.</figcaption>
+      </figure>
+      <p>Removee may ask for support once in a while, on the Apps page when nothing is running. The first time comes after you have removed 10 apps with Removee, and then again at each further 10. It never asks in the first two weeks, never more than once in 45 days, and never more than six times. The card has <strong>Support</strong> and <strong>Later</strong>; from the third card on it also has <strong>Don&rsquo;t ask again</strong>, and that is final: Removee never asks again, and the tray item goes away. After the first 10, an item <strong>&hearts; Support Markticulous</strong> also appears in the tray menu.</p>
+      <p>If you have supported Markticulous, click <strong>I&rsquo;ve already supported</strong> on the card or on the About page. You can then choose a small thank-you picture, called an adornment, that is shown beside the version number. Until then, no adornment shows. Removee can also check your support: it asks for the email you used on Ko-fi, and sends only a scrambled version of that email (a hash) to Markticulous to check it, and only when you click <strong>Check</strong>. Nothing else is sent. When the check passes, the other Markticulous apps on your PC know it too, so they do not ask again. If you would rather not, click <strong>Skip the check</strong>: Removee takes your word for it, in Removee only.</p>
+    </section>
+
+    <section id="wrong">
+      <h2 class="sec"><span class="n">13</span>If something goes wrong</h2>
+      <dl class="defs">
+        <dt>The tray icon is not there</dt>
+        <dd>Look under the <strong>^</strong> arrow too. If it is not there, start Removee from the Start menu. Starting it a second time while it runs simply opens the Removee window.</dd>
+        <dt>&ldquo;The Removee service is not running, so installations are not recorded.&rdquo;</dt>
+        <dd>The service that records installations and checks for updates is not running. Removing and restoring still work. Restart the PC, or open the Windows Services list and start the service named <strong>Removee Recorder</strong> (its short name is <span class="path">RemoveeService</span>).</dd>
+        <dt>&ldquo;Removee cannot record installations right now. Removee tries again in a few minutes, and when Windows restarts.&rdquo;</dt>
+        <dd>The service runs, but Windows did not let it start recording. It tries again by itself; nothing needs repairing. An installation made meanwhile is not recorded, and its app is <strong>Estimated</strong>.</dd>
+        <dt>&ldquo;Restart Windows to finish removing {App}.&rdquo;</dt>
+        <dd>Some items were in use and are removed when Windows restarts. At the next start one notification says how it went. If it says some items <strong>could not be removed when Windows restarted</strong>, remove the app again to finish.</dd>
+        <dt>&ldquo;{App}&rsquo;s uninstaller has done nothing for 5 minutes.&rdquo;</dt>
+        <dd>The uninstaller may be asking something in a window behind others. Look for it on the taskbar. If there is none, choose <strong>Carry on without it</strong>: Removee closes it and looks for what is left.</dd>
+        <dt>An app was removed by mistake</dt>
+        <dd>Open the Removed page, pick the removal, and click <strong>Restore</strong> within 30 days (see <a href="#removed">The Removed page</a>).</dd>
+        <dt>&ldquo;Removee stopped part way through putting it back.&rdquo;</dt>
+        <dd>What it did not put back is still kept, so pick the removal and click <strong>Restore</strong> again.</dd>
+        <dt>&ldquo;Update check failed.&rdquo;</dt>
+        <dd>The service could not reach GitHub, usually because the PC is offline. It tries again by itself, a little later each time, and you can click <strong>Check now</strong> when you are back online.</dd>
+        <dt>&ldquo;The update could not be verified, so it was not installed.&rdquo; or &ldquo;The update did not install. Removee kept the version it has.&rdquo;</dt>
+        <dd>Removee refused a damaged update, or the installer could not finish. Your current Removee keeps working as it was. The next check tries again. If it keeps happening, download the newest setup from the <a href="https://markticulous.github.io/#removee">Removee page</a> and run it over your copy: your settings, receipts, and removed apps are kept.</dd>
+        <dt>Looking for more detail</dt>
+        <dd>Go to <strong>Settings &rarr; About</strong> and click <strong>Open data folder</strong>. It opens <span class="path">%LocalAppData%\Removee</span>. The service and the removal helper write what they do to log files in <span class="path">%ProgramData%\Removee\logs</span>.</dd>
+        <dt>Asking for help</dt>
+        <dd>Write to Markticulous through the <a href="https://markticulous.github.io/support/?app=removee">support page</a> and say which version of Removee you have (it is shown at the bottom of the Settings list) and what you were doing.</dd>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer class="colophon">
+  <div class="colophon-in">
+    <span>Removee, an app remover for Windows.</span>
+    <span class="tm">Microsoft and Windows are trademarks of the Microsoft group of companies. Other names are trademarks of their owners. Removee is not made, endorsed, or supported by Microsoft.</span>
+    <a href="https://markticulous.github.io/support/?app=removee" target="_blank" rel="noopener">Support Markticulous</a>
+    <a class="totop" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<button type="button" class="uptop" id="upTop" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V6"/><path d="M5.5 12.5 12 6l6.5 6.5"/>
+  </svg>
+</button>
+
+<script>
+/* Regional spelling (brand bible rule 17), Backee's way. Removee opens this page with ?region=CA, UK or US; the words marked
+   data-sp are swapped to that region's spelling. With no region in the address (the copy on the web), the browser's language
+   decides, with the rule the app uses (Spelling.RegionOf): any -CA is Canada; en-US, plain English, and other languages are the
+   US; any other English is the UK. With no script the text stays as written (the UK spelling). */
+(function () {
+  var words = { /* key (the US spelling): US, UK, Canada */
+    canceled: ['canceled', 'cancelled', 'cancelled'],
+    center: ['center', 'centre', 'centre'],
+    license: ['license', 'licence', 'licence'],
+    grayed: ['grayed', 'greyed', 'greyed']
+  };
+  var m = /[?&]region=(CA|UK|US)/i.exec(location.search);
+  var region = m ? m[1].toUpperCase() : null;
+  if (!region) {
+    var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    region = /-ca$/.test(lang) ? 'CA' : (/^en-/.test(lang) && !/-us$/.test(lang)) ? 'UK' : 'US';
+  }
+  var col = region === 'UK' ? 1 : region === 'CA' ? 2 : 0;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sp]'), function (el) {
+    var row = words[el.getAttribute('data-sp')];
+    if (!row) return;
+    var w = row[col];
+    el.textContent = /^[A-Z]/.test(el.textContent) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  });
+})();
+</script>
+<script src="version.js"></script>
+<script>
+/* The version chip. The app build writes version.js beside this page (it is committed, so the
+   source copy shows it too); if it is missing, the chip stays blank. */
+(function () {
+  var v = window.REMOVEE_VERSION;
+  if (v) document.getElementById('verChip').textContent = 'v' + v;
+})();
+</script>
+
+
+<script>
+/* Keep the contents list showing where you are. */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    map[el.id] = a;
+    targets.push(el);
+  });
+  if (!targets.length || !window.IntersectionObserver) return;
+
+  var here = null;
+  function mark(el) {
+    if (here === el) return;
+    if (here) map[here.id].classList.remove('is-here');
+    here = el;
+    if (here) map[here.id].classList.add('is-here');
+  }
+
+  var seen = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var at = seen.indexOf(e.target);
+      if (e.isIntersecting && at === -1) seen.push(e.target);
+      else if (!e.isIntersecting && at !== -1) seen.splice(at, 1);
+    });
+    if (!seen.length) {
+      if ((window.scrollY || document.documentElement.scrollTop) < 8) mark(targets[0]);
+      return;
+    }
+    mark(seen.slice().sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    })[0]);
+  }, { rootMargin: '-10% 0px -70% 0px' });
+
+  mark(targets[0]);
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+<script>
+/* Search the guide: the whole text, four characters or more. Every match is
+   marked in place with the Custom Highlight API; where that is missing the
+   search still lists sections and simply does not mark. */
+(function () {
+  var box = document.getElementById('findInput');
+  var list = document.getElementById('findList');
+  var clear = document.getElementById('findClear');
+  if (!box || !list) return;
+
+  var MIN = 4, MAX = 14;
+  var canMark = typeof Highlight === 'function' && window.CSS && CSS.highlights;
+
+  var parts = [];
+  Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function (sec) {
+    var h = sec.querySelector('h2.sec');
+    if (!h) return;
+    var n = h.querySelector('.n');
+    var name = (n ? h.textContent.slice(n.textContent.length) : h.textContent).trim();
+    parts.push({ el: sec, head: h, name: name, hay: sec.textContent.toLowerCase() });
+  });
+
+  var shown = [], at = -1;
+
+  function unmark() {
+    if (!canMark) return;
+    try { CSS.highlights.delete('removee-find'); } catch (e) { /* nothing to clear */ }
+  }
+
+  function mark(q) {
+    if (!canMark) return;
+    var root = document.querySelector('.shell') || document.body;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest('script, style, .find')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var ranges = [], node;
+    while ((node = walk.nextNode())) {
+      var hay = node.nodeValue.toLowerCase();
+      var from = 0, hit;
+      while ((hit = hay.indexOf(q, from)) !== -1) {
+        var r = document.createRange();
+        r.setStart(node, hit);
+        r.setEnd(node, hit + q.length);
+        ranges.push(r);
+        from = hit + q.length;
+      }
+    }
+    if (!ranges.length) { unmark(); return; }
+    var hl = new Highlight();
+    ranges.forEach(function (r) { hl.add(r); });
+    CSS.highlights.set('removee-find', hl);
+  }
+
+  /* Under the box, wherever the sticky bar has put it. */
+  function placeList() {
+    if (list.hidden) return;
+    var r = box.getBoundingClientRect();
+    var w = Math.max(200, Math.min(360, window.innerWidth - 16));
+    var left = Math.min(r.right - w, window.innerWidth - w - 8);
+    list.style.left = Math.round(Math.max(8, left)) + 'px';
+    list.style.top = Math.round(r.bottom + 6) + 'px';
+    list.style.width = w + 'px';
+    list.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 20) + 'px';
+  }
+
+  function close() {
+    list.hidden = true;
+    list.innerHTML = '';
+    box.setAttribute('aria-expanded', 'false');
+    shown = []; at = -1;
+  }
+
+  function go(part) {
+    close();
+    box.blur();
+    part.head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + part.el.id);
+  }
+
+  function pick(i) {
+    var was = list.querySelector('li.is-on');
+    if (was) was.className = '';
+    at = i;
+    if (at < 0) return;
+    var li = list.children[at];
+    if (li) { li.className = 'is-on'; li.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  function count(hay, q) {
+    var n = 0, from = 0, hit;
+    while ((hit = hay.indexOf(q, from)) !== -1) { n++; from = hit + q.length; }
+    return n;
+  }
+
+  function draw() {
+    var raw = box.value.trim();
+    if (clear) clear.hidden = raw.length === 0;
+
+    var q = raw.toLowerCase();
+    if (q.length < MIN) { close(); unmark(); return; }
+
+    mark(q);
+
+    shown = [];
+    parts.forEach(function (p) {
+      var n = count(p.hay, q);
+      if (n) shown.push({ part: p, n: n });
+    });
+    shown.sort(function (a, b) { return b.n - a.n; });
+    shown = shown.slice(0, MAX);
+
+    list.innerHTML = '';
+    if (!shown.length) {
+      var none = document.createElement('li');
+      none.className = 'find-none';
+      none.textContent = 'Nothing in the guide says ' + raw;
+      list.appendChild(none);
+      list.hidden = false;
+      box.setAttribute('aria-expanded', 'true');
+      placeList();
+      at = -1;
+      return;
+    }
+
+    shown.forEach(function (row) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var hits = document.createElement('span');
+      hits.className = 'hits';
+      hits.textContent = row.n === 1 ? 'once' : row.n + ' times';
+      b.appendChild(hits);
+      b.appendChild(document.createTextNode(row.part.name));
+      b.addEventListener('click', function () { go(row.part); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    box.setAttribute('aria-expanded', 'true');
+    placeList();
+    pick(0);
+  }
+
+  function wipe() {
+    box.value = '';
+    if (clear) clear.hidden = true;
+    close();
+    unmark();
+    box.focus();
+  }
+
+  box.addEventListener('input', draw);
+  box.addEventListener('focus', draw);
+  if (clear) clear.addEventListener('click', wipe);
+
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { wipe(); return; }
+    if (!shown.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); pick((at + 1) % shown.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pick((at - 1 + shown.length) % shown.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[at]) go(shown[at].part); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.find')) close();
+  });
+
+  window.addEventListener('scroll', placeList, { passive: true });
+  window.addEventListener('resize', placeList);
+}());
+</script>
+
+<script>
+/* Back to the top: a fixed, eased-out trip however far down you are.
+   Reduced-motion users get the jump. */
+(function () {
+  var btn = document.getElementById('upTop');
+  if (!btn) return;
+
+  // The trip takes longer the further it goes (700 ms to 1.4 s), so the slow-down into the top is always seen (Mark, 2026-10-27).
+  var duration = function (from) { return Math.min(1400, Math.max(700, 500 + from / 10)); };
+  var SHOW_AT = function () { return window.innerHeight * 1.5; };
+  var still = function () {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  // The button never enters the footer: once the footer scrolls into view it rides 24px above it (Mark, 2026-10-27).
+  var footer = document.querySelector('footer.colophon');
+  var GAP = 24, base = null;
+  function measure() { btn.style.bottom = ''; base = parseFloat(getComputedStyle(btn).bottom) || 0; }
+  function sync() {
+    btn.classList.toggle('is-on', window.scrollY > SHOW_AT());
+    if (!footer) return;
+    if (base === null) measure();
+    var above = window.innerHeight - footer.getBoundingClientRect().top + GAP;
+    btn.style.bottom = Math.max(base, above) + 'px';
+  }
+
+  var run = null;
+  function toTop() {
+    if (run) cancelAnimationFrame(run);
+    var from = window.scrollY, MS = duration(from);
+    if (from <= 0) return;
+    if (still()) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    var t0 = (window.performance && performance.now) ? performance.now() : null;
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / MS);
+      var e = 1 - Math.pow(1 - k, 5);   // quintic ease-out: fast away, a long soft glide to a stop at the top
+      window.scrollTo({ top: Math.round(from * (1 - e)), behavior: 'instant' });
+      if (k < 1) { run = requestAnimationFrame(step); return; }
+      run = null;
+      if (history.replaceState) history.replaceState(null, '', '#top');
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  btn.addEventListener('click', toTop);
+  var foot = document.querySelector('.totop');
+  if (foot) foot.addEventListener('click', function (e) { e.preventDefault(); toTop(); });
+
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', function () { measure(); sync(); });
+  sync();
+}());
+</script>
+</body>
+</html>

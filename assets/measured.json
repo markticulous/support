@@ -239,6 +239,90 @@
       }
     },
     {
+      "id": "removee",
+      "name": "Removee",
+      "version": "1.0.0",
+      "measuredUtc": "2026-12-23T16:08:11Z",
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "os": "Windows 11 (build 26300)",
+      "testing": {
+        "automatedHours": 56,
+        "byHandHours": 22,
+        "until": "2026-12-22"
+      },
+      "rows": [
+        {
+          "row": "S1",
+          "value": "6.98 MB (7319111 bytes)",
+          "target": "10 MB or less",
+          "pass": true
+        },
+        {
+          "row": "R1",
+          "value": "app 0.7 ms (runs: 2.7, 0.6, 0.7); service 8.5 ms (runs: 10.1, 8.5, 3.3)",
+          "target": "10 ms or less",
+          "pass": true
+        },
+        {
+          "row": "R3",
+          "value": "app 63.7 MB (runs: 63.8, 63, 63.7); service 12.5 MB (budget 15 MB, spec; runs: 12.9, 12.4, 12.5)",
+          "target": "80 MB or less",
+          "pass": true
+        },
+        {
+          "row": "U1",
+          "value": "67.5 ms (runs: 88.7, 58.4, 67.5)",
+          "target": "150 ms or less",
+          "pass": true
+        },
+        {
+          "row": "U2",
+          "value": "42.9 ms (runs: 53, 38.3, 37.4, 47.5)",
+          "target": "50 ms or less",
+          "pass": true
+        },
+        {
+          "row": "U3",
+          "value": "0.1434 ms (runs: 0.1434, 0.1691, 0.1151)",
+          "target": "1 ms or less",
+          "pass": true
+        },
+        {
+          "row": "U3",
+          "value": "2.143 ms (runs: 2.143, 2.1822, 2.0923)",
+          "target": "2.5 ms or less",
+          "pass": true
+        },
+        {
+          "row": "G2",
+          "value": "49.1 MB (at rest before the opens 63 MB)",
+          "target": "110 MB or less",
+          "pass": true
+        },
+        {
+          "row": "G3",
+          "value": "0.6 MB (runs: 2.6, 0.2, 0.6)",
+          "target": "2 MB or less",
+          "pass": true
+        },
+        {
+          "row": "G3o",
+          "value": "0.1 MB (runs: -0.1, 0.2, 0.1)",
+          "target": "2 MB or less",
+          "pass": true
+        },
+        {
+          "row": "G3i",
+          "value": "0.6 MB (runs: 0.6, 0.6, 0.1)",
+          "target": "2 MB or less",
+          "pass": true
+        }
+      ],
+      "rowNotes": {
+        "U3": "Removee's service looks at each program that starts. First a program it has seen before, then a new one."
+      }
+    },
+    {
       "id": "watchee",
       "name": "Watchee",
       "version": "0.9.0",
