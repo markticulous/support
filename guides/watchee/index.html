@@ -238,6 +238,7 @@ table.ref th {
 }
 table.ref td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.ref td:first-child { font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+#fast table.ref td:first-child { white-space: normal; }
 table.ref td:last-child { color: var(--mute); padding-right: 0; }
 table.types td:first-child { width: 22%; white-space: normal; }
 table.types td:nth-child(2) { width: 38%; }
@@ -428,6 +429,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <li><a href="#problems">Problem alerts</a></li>
       <li><a href="#settings">General and Appearance</a></li>
       <li><a href="#privacy">Your privacy</a></li>
+      <li><a href="#fast">Fast and small</a></li>
       <li><a href="#support">Support Markticulous</a></li>
       <li><a href="#install">Installing and updating</a></li>
       <li><a href="#wrong">If something goes wrong</a></li>
@@ -863,8 +865,29 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <p>Recording sound can need everyone's consent where you live. It is off until you turn it on under <strong>Recording</strong>.</p>
     </section>
 
+    <section id="fast">
+      <h2 class="sec"><span class="n">15</span>Fast and small</h2>
+      <p>Watchee is built to the Markticulous Modest and Mighty standard: small on disk, quick to open, and quiet when you are not using it.</p>
+      <p>The limits Watchee is measured against, on one PC, with a real camera:</p>
+      <table class="ref">
+        <thead><tr><th>What</th><th>Limit</th><th>Measured</th></tr></thead>
+        <tbody>
+          <tr><td>Size on disk</td><td>10&nbsp;MB for the app and this guide</td><td>3.5&nbsp;MB</td></tr>
+          <tr><td>Window opens, first time</td><td>150&nbsp;ms</td><td>35.5&nbsp;ms</td></tr>
+          <tr><td>Window opens, later times</td><td>50&nbsp;ms</td><td>22.8&nbsp;ms</td></tr>
+          <tr><td>Watching, window closed</td><td>3&nbsp;seconds of processor time a minute, and 100&nbsp;MB of memory</td><td>1.2&nbsp;seconds, 81&nbsp;MB</td></tr>
+          <tr><td>Memory while paused</td><td>80&nbsp;MB</td><td>51.8&nbsp;MB</td></tr>
+          <tr><td>Processor time while paused</td><td>10&nbsp;ms a minute</td><td>0.5&nbsp;ms</td></tr>
+          <tr><td>Memory after the window closes</td><td>110&nbsp;MB</td><td>79&nbsp;MB</td></tr>
+          <tr><td>Memory growth over 20 times opening and closing the window</td><td>2&nbsp;MB</td><td>0.1&nbsp;MB</td></tr>
+          <tr><td>Making the timelapse of a day</td><td>60&nbsp;seconds of processor time, and 300&nbsp;MB of memory</td><td>5&nbsp;seconds, 152&nbsp;MB</td></tr>
+        </tbody>
+      </table>
+      <p class="mute">Test PC and date: AMD Ryzen 9 5950X (16 cores), Windows 11, 23 December 2026.</p>
+    </section>
+
     <section id="support">
-      <h2 class="sec"><span class="n">15</span>Support Markticulous</h2>
+      <h2 class="sec"><span class="n">16</span>Support Markticulous</h2>
       <p>Watchee is made by one person who cares about the details. It will always be free. It has no ads and no tracking. If it gives you peace of mind, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>.</p>
       <p>You will always find the support button on the <strong>About</strong> page, next to a link that explains <a href="https://markticulous.github.io/support/?app=watchee">why these apps are made</a>. After you have used Watchee for a while, an extra item also appears in the tray menu.</p>
       <p>Watchee may ask you for support once in a while, after it has recorded many events. It asks at most a few times, a long time apart, and never while you are busy with it. If you ask it not to ask again, that is final. It will never ask again, and the tray item goes away.</p>
@@ -873,7 +896,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
     </section>
 
     <section id="install">
-      <h2 class="sec"><span class="n">16</span>Installing and updating</h2>
+      <h2 class="sec"><span class="n">17</span>Installing and updating</h2>
       <h3>Installing</h3>
       <p>Run the Watchee setup. It installs for your own account and does not need an administrator. Watchee then starts and puts its icon in the tray. It also starts with Windows from then on, and a Windows notification says so once; you can turn <strong>Start with Windows</strong> off in Settings. Recordings do not happen while you are signed out, because Watchee runs in your account.</p>
       <h3>Updates</h3>
@@ -883,7 +906,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
     </section>
 
     <section id="wrong">
-      <h2 class="sec"><span class="n">17</span>If something goes wrong</h2>
+      <h2 class="sec"><span class="n">18</span>If something goes wrong</h2>
       <dl class="defs">
         <dt>I cannot find the tray icon</dt>
         <dd>Look under the <strong>^</strong> arrow next to the clock. If it is not there, start Watchee again from the Start menu.</dd>
