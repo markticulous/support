@@ -325,8 +325,8 @@
     {
       "id": "watchee",
       "name": "Watchee",
-      "version": "0.9.0",
-      "measuredUtc": "2026-12-20T22:37:45Z",
+      "version": "1.0.0",
+      "measuredUtc": "2026-12-24T00:49:06Z",
       "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
       "os": "Windows 11 (build 26300)",
       "testing": {
@@ -337,55 +337,55 @@
       "rows": [
         {
           "row": "S1",
-          "value": "3.48 MB",
+          "value": "3.5 MB",
           "target": "10 MB or less",
           "pass": true
         },
         {
           "row": "R1",
-          "value": "0.58 ms (runs: 0.85, 0.53, 0.58)",
+          "value": "0.5 ms (runs: 0.57, 0.5, 0.45)",
           "target": "10 ms or less",
           "pass": true
         },
         {
           "row": "R3",
-          "value": "52 MB",
+          "value": "51.8 MB",
           "target": "80 MB or less",
           "pass": true
         },
         {
           "row": "U1",
-          "value": "28.9 ms (visible 23.1 ms) (runs: 28.9, 30.2, 22.8)",
+          "value": "33.6 ms (visible 19.4 ms) (runs: 43.8, 33.6, 31.5)",
           "target": "150 ms or less (large window)",
           "pass": true
         },
         {
           "row": "U2",
-          "value": "39.75 ms (visible 23.35 ms)",
+          "value": "24.2 ms (visible 17.7 ms)",
           "target": "50 ms or less",
           "pass": true
         },
         {
           "row": "U3",
-          "value": "1.04 s, 77.2 MB (runs: 1.08, 1.04, 1.03)",
-          "target": "3 s and 100 MB or less (provisional)",
+          "value": "1.2 s, 81 MB (runs: 1.2, 1.22, 1.2)",
+          "target": "3 s and 100 MB or less",
           "pass": true
         },
         {
           "row": "G2",
-          "value": "78.7 MB (at rest before the opens 81 MB, diff -2.3 MB)",
+          "value": "79 MB (at rest before the opens 84.2 MB, diff -5.2 MB)",
           "target": "110 MB or less",
           "pass": true
         },
         {
           "row": "G3",
-          "value": "1 MB (runs: 1, -0.7, 2.4)",
+          "value": "0.1 MB (runs: 0.1, -0.6, 0.5)",
           "target": "2 MB or less",
           "pass": true
         },
         {
           "row": "T1",
-          "value": "5.03 s, peak 151.6 MB (runs: 5.03, 5.25, 4.86)",
+          "value": "4.95 s, peak 151.9 MB (runs: 4.95, 4.88, 5.08)",
           "target": "60 s and 300 MB or less",
           "pass": true
         }
