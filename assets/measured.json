@@ -3,57 +3,57 @@
     {
       "id": "clipee",
       "name": "Clipee",
-      "version": "1.4.0",
-      "measuredUtc": "2026-11-26T03:17:55Z",
+      "version": "1.5.0",
+      "measuredUtc": "2026-12-24T17:28:33Z",
       "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
       "os": "Windows 11 (build 26300)",
       "testing": null,
       "rows": [
         {
           "row": "S1",
-          "value": "6.2 MB",
+          "value": "6.3 MB",
           "target": "10 MB or less",
           "pass": true
         },
         {
           "row": "R1",
-          "value": "0 ms (runs: 0, 0, 8)",
+          "value": "0 ms (runs: 0, 0, 0)",
           "target": "10 ms or less",
           "pass": true
         },
         {
           "row": "R3",
-          "value": "57.7 MB",
+          "value": "71 MB",
           "target": "80 MB or less",
           "pass": true
         },
         {
           "row": "U1",
-          "value": "79.9 ms (visible 55.7 ms) (runs: 84.1, 79.9, 79.2)",
+          "value": "67.6 ms (visible 47 ms) (runs: 68.6, 67.3, 67.6)",
           "target": "100 ms or less",
           "pass": true
         },
         {
           "row": "U2",
-          "value": "26.25 ms (visible 21.1 ms)",
+          "value": "27.4 ms (visible 22.9 ms)",
           "target": "50 ms or less",
           "pass": true
         },
         {
           "row": "U3",
-          "value": "3.3 ms",
+          "value": "2.64 ms",
           "target": "10 ms or less",
           "pass": true
         },
         {
           "row": "G2",
-          "value": "87.5 MB (at rest before the opens 67.7 MB, diff 19.8 MB)",
+          "value": "88.2 MB (at rest before the opens 80.9 MB, diff 7.3 MB)",
           "target": "110 MB or less",
           "pass": true
         },
         {
           "row": "G3",
-          "value": "0.3 MB (runs: 0, 0.3, 1.4)",
+          "value": "0.8 MB (runs: -4.9, 3.1, 0.8)",
           "target": "2 MB or less",
           "pass": true
         }
