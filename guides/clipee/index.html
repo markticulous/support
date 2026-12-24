@@ -70,7 +70,7 @@ body {
   color: var(--mute);
 }
 .wordmark .logo { flex: none; width: 28px; height: 28px; margin-right: -2px; }
-.wordmark-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wordmark-mark { flex: none; height: 24px; width: auto; color: var(--ink); overflow: visible; }
 
 /* The Markticulous byline plate: hollow, hairline edge, two corners cropped square. */
 .byline {
@@ -381,7 +381,16 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
 <body id="top">
 
 <p class="wordmark">
-  <img class="logo" src="images/clipee-64.png" alt=""><span class="wordmark-name">Clipee</span>
+  <img class="logo" src="images/clipee-64.png" alt="">
+  <!-- The drawn Clipee wordmark (assets/logo/clipee-wordmark-*.svg), inline so "clip" follows the page's light or dark ink;
+       "ee" keeps the brand cyan. The viewBox is the letters' body (tops to baseline, as Backee's), so they come out at the family
+       scale and centre on the icon; the tail of the p hangs below it (overflow visible). -->
+  <svg class="wordmark-mark" viewBox="0 15.9 103.2 31.45" role="img" aria-label="Clipee">
+    <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="currentColor"><path d="M14.91 32.45 A7.5 7.5 0 1 0 14.91 43.05"/><path d="M23.70 18 V45.25"/><path d="M32.50 30.25 V45.25"/><path d="M32.50 20.10 V20.10"/><path d="M41.30 30.25 V57.50"/><circle cx="48.80" cy="37.75" r="7.5"/></g>
+      <g stroke="#06B6D4"><path d="M63.70 37.75 H78.70 A7.5 7.5 0 1 0 76.51 43.05"/><path d="M86.10 37.75 H101.10 A7.5 7.5 0 1 0 98.91 43.05"/></g>
+    </g>
+  </svg>
   <span class="byline">
     <span class="byline-by">A</span><span class="byline-name">Markticulous</span><span class="byline-suffix">build</span>
   </span>
@@ -433,7 +442,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <li>Pick a clip with the arrow keys, or start typing to search, then press <kbd>Enter</kbd>. Clipee pastes it into the window you were in.</li>
       </ol>
       <p>That is all. Everything below is detail you can come back for.</p>
-      <p>Clipee lives in the system tray, next to the clock. Click its icon to open the popup; right-click it for <strong>Settings</strong>, <strong>Pause capture</strong>, and <strong>Exit</strong>. If you cannot see the icon, it may be under the <strong>^</strong> arrow with the other hidden tray icons.</p>
+      <p>Clipee lives in the system tray, next to the clock. Click its icon to open the popup; right-click it for <strong>Settings</strong>, <strong>Pause capture</strong>, and <strong>Quit</strong>. If you cannot see the icon, it may be under the <strong>^</strong> arrow with the other hidden tray icons.</p>
     </section>
 
     <section id="popup">
@@ -585,7 +594,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h3>Fill-ins</h3>
       <p>When a snippet has fill-ins, Clipee asks for them before pasting. Press <kbd>Enter</kbd> to paste, or <kbd>Esc</kbd> to cancel without pasting anything. A label used twice is asked once.</p>
       <h3>Snippet shortcuts</h3>
-      <p>Give a snippet its own shortcut and it pastes straight into the app you are using, without opening Clipee. In the snippet editor, click <strong>Shortcut</strong> and press the keys you want, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. A shortcut needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Win</kbd> in it. Clipee&rsquo;s own shortcuts, and ones another snippet already uses, are refused with a short reason. If another Markticulous app already uses the shortcut, a caution line under the box says so, and you can still keep it. Press <strong>Clear</strong> to remove a shortcut. Under <strong>When pressed</strong>, choose <strong>Paste it</strong> to paste the snippet, or <strong>Copy it to the clipboard</strong> to only copy it, ready for you to paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>; Settings &rarr; Snippets shows &ldquo;copies&rdquo; next to those shortcuts. If another app takes a shortcut, Settings &rarr; Snippets marks it &ldquo;unavailable&rdquo; so you can pick a new one.</p>
+      <p>Give a snippet its own shortcut and it pastes straight into the app you are using, without opening Clipee. In the snippet editor, click <strong>Shortcut</strong> and press the keys you want, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. A shortcut needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Win</kbd> in it. Keys that Clipee, another snippet, another app, or Windows already uses are refused with a short reason. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd> are free for snippets when <strong>Quick paste</strong> is off in Settings &rarr; General. Press <strong>Clear</strong> to remove a shortcut. Under <strong>When pressed</strong>, choose <strong>Paste it</strong> to paste the snippet, or <strong>Copy it to the clipboard</strong> to only copy it, ready for you to paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>; Settings &rarr; Snippets shows &ldquo;copies&rdquo; next to those shortcuts. If another app takes a shortcut, Settings &rarr; Snippets marks it &ldquo;unavailable&rdquo; so you can pick a new one.</p>
     </section>
 
     <section id="settings">
@@ -601,9 +610,9 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h3>General</h3>
       <dl class="defs">
         <dt>Open Clipee shortcut</dt>
-        <dd>Click the box and press the keys you want instead of <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. Clipee warns you if another app already uses them. If another Markticulous app, such as Peekee, already uses the keys, a caution line under the box says which app and what it uses them for; you can still keep your choice. <strong>Show all shortcuts&hellip;</strong> below it lists every Clipee shortcut, your snippet shortcuts included (see <a href="#keys">Keyboard shortcuts</a>).</dd>
+        <dd>Click the box and press the keys you want instead of <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. Keys that Windows or another app already uses are not saved, and a &#9888; line beside the box says so; another Markticulous app, such as Findee, is named. <strong>Show all shortcuts&hellip;</strong> below it lists every Clipee shortcut, your snippet shortcuts included (see <a href="#keys">Keyboard shortcuts</a>).</dd>
         <dt>Quick paste</dt>
-        <dd>Turns <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd> on or off. If another app already uses one of those keys, a &#9888; line here says which; the other numbers still work. Clipee also tells you once by the clock, and again only if that changes.</dd>
+        <dd>Turns <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd> on or off. If another app already uses one of those keys, a &#9888; line here says which; the other numbers still work. Clipee also tells you once by the clock, and again only if that changes. While it is off, your snippets can use these keys; if you turn it on again, a &#9888; line names each snippet that then needs another shortcut.</dd>
         <dt>Paste mode</dt>
         <dd><strong>Auto-paste</strong> types the clip in for you; <strong>Copy only</strong> leaves the pasting to you.</dd>
         <dt>Popup position</dt>
@@ -621,7 +630,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         </picture>
         <figcaption>Settings &rarr; Appearance.</figcaption>
       </figure>
-      <p><strong>Theme</strong> follows Windows by default, or stays Light or Dark. <strong>Layout</strong> sets how much each row shows. You can also switch layouts straight from the popup: click the list button next to its close button. Here is the same history in each layout, with a code clip selected; in every layout the selected clip sits on a light amber band.</p>
+      <p><strong>Theme</strong> follows Windows by default, or stays Light or Dark. <strong>Layout</strong> sets how much each row shows. You can also switch layouts straight from the popup: click the list button next to its close button. Here is the same history in each layout, with a code clip selected; in every layout the selected clip sits on a light amber band with a golden bar at its left.</p>
       <div class="layouts">
         <figure>
           <picture>
@@ -652,7 +661,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
           <figcaption><strong>Preview</strong>. One line per clip, with the selected clip shown in a panel at the bottom: up to eight lines of text with its line breaks, or for an image a larger picture that turns sharp a moment after you stop on it. The panel is headed with the type, app, age, and length, and ends with when the clip was copied and used and, for a clip from a web page, the page it came from.</figcaption>
         </figure>
       </div>
-      <p><strong>Show details on hover</strong> turns the detail tooltip on or off: resting the pointer on a clip, in any layout, shows the whole clip with its type, app, time, and length. <strong>Type stripes</strong> turns the <span data-sp="colored">coloured</span> stripe on the left of each row on or off. Compact never shows them. <strong>Month and year section dividers</strong> turns the headings that group the list (This month, Sep 2026, 2025) on or off; off gives one plain list, with only Pinned keeping its heading.</p>
+      <p><strong>Show details on hover</strong> turns the detail tooltip on or off: resting the pointer on a clip, in any layout, shows the whole clip with its type, app, time, and length. <strong>Type stripes</strong> turns the <span data-sp="colored">coloured</span> stripe on the left of each row on or off. Compact never shows them, and on the selected clip the golden bar takes their place. <strong>Month and year section dividers</strong> turns the headings that group the list (This month, Sep 2026, 2025) on or off; off gives one plain list, with only Pinned keeping its heading.</p>
       <h3>Sounds</h3>
       <figure class="window">
         <picture>
@@ -691,7 +700,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <ul>
         <li><strong>Passwords from password managers.</strong> Most password managers (KeePassXC, 1Password, Enpass, and others) mark what they copy as private, and Clipee skips it. If yours does not, add it to the ignored apps. You can turn this off under Settings &rarr; Privacy, but then those passwords are saved in your history. Turning it back on deletes them.</li>
         <li><strong>API keys, access tokens, and private keys</strong> such as GitHub, OpenAI, AWS, or Google keys, which web pages copy as ordinary text. You can still paste them; they just are not saved. Turn this off under Settings &rarr; Privacy if you want them kept.</li>
-        <li><strong>Anything from apps you ignore.</strong> Under Settings &rarr; Privacy, click <strong>Choose apps&hellip;</strong> and tick the apps you do not want saved; the list shows the apps that have copied into your history. You can also type an app&rsquo;s process name (for example <code>mstsc</code> for Remote Desktop), or right-click a clip in the popup and choose <strong>Ignore copies from &hellip;</strong>. Either way, you can delete that app&rsquo;s clips already saved too (pinned clips are kept).</li>
+        <li><strong>Anything from apps you ignore.</strong> Under Settings &rarr; Privacy, click <strong>Choose apps&hellip;</strong> and tick the apps you do not want saved (on the keyboard, <kbd>&rarr;</kbd> ticks the current app and <kbd>&larr;</kbd> unticks it); the list shows the apps that have copied into your history. You can also type an app&rsquo;s process name (for example <code>mstsc</code> for Remote Desktop), or right-click a clip in the popup and choose <strong>Ignore copies from &hellip;</strong>. Either way, you can delete that app&rsquo;s clips already saved too (pinned clips are kept).</li>
         <li><strong>Anything while capture is paused.</strong> Use <strong>Pause capture</strong> in the tray menu or in Settings before copying something sensitive. Remember to turn it back on.</li>
         <li><strong>Very large images</strong> (over 10&nbsp;MB) are skipped.</li>
       </ul>
@@ -793,7 +802,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dd>The app is probably running as administrator. The clip is on the clipboard: press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</dd>
         <dt>&ldquo;Clipee history was reset&rdquo;</dt>
         <dd>The history could not be opened, usually after a Windows password reset or on a new PC. Clipee started a fresh one and kept the old file. Restore your latest backup from Settings &rarr; Backup.</dd>
-        <dt>Updates say &ldquo;Could not reach the update server&rdquo;</dt>
+        <dt>Updates say &ldquo;Update check failed&rdquo;</dt>
         <dd>Check your internet connection and try <strong>Check now</strong> later. Nothing is lost; Clipee keeps working on the version you have.</dd>
         <dt>Anything else</dt>
         <dd>Problems are written to <span class="path">%AppData%\Clipee\error.log</span>. Settings &rarr; About has a button that opens that folder. The log never contains your clips.</dd>
