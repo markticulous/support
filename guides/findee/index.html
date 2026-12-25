@@ -488,6 +488,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Quit</dt>
         <dd>Closes the tray icon and the shortcut. The Findee service keeps the list of files up to date, so searching is quick when you start Findee again. Start Findee from the Start menu whenever you want it back. Starting it a second time while it runs simply opens the search box.</dd>
       </dl>
+      <p>Under <strong>Quit</strong>, the menu shows the version of Findee.</p>
       <p>While an update is on its way, a small orange dot sits at the top right of the tray icon. It breathes while the update downloads and blinks once it is ready. If you turned off animation effects in Windows, it stays lit instead.</p>
     </section>
 
@@ -502,7 +503,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <figure>
         <picture>
           <source srcset="images/popup-report-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/popup-report.webp" alt="The word report typed in the search box, with Files and folders listed first (Quarterly report Q3.docx, Reports, Report 2025.pdf, Sales report October.pdf) and below them a group called Inside files and emails with a document and an email">
+          <img src="images/popup-report.webp" alt="The word report typed in the search box, with Files and folders listed first (Quarterly report Q3.docx, Reports, Report summary.pdf, Sales report October.pdf) and below them a group called Inside files and emails with a document and an email">
         </picture>
         <figcaption>Typing <strong>report</strong>. The part of each name that matches is shown in bold.</figcaption>
       </figure>
@@ -558,6 +559,22 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
           <img src="images/popup-chips-app.webp" alt="The word in typed in the search box, with the Apps button turned on, and only the apps Paint and Snipping Tool listed below it">
         </picture>
         <figcaption>With <strong>Apps</strong> turned on, only the apps are listed.</figcaption>
+      </figure>
+      <h4>Date and size</h4>
+      <p>At the right end of the row, the calendar button limits the results by when they were last changed, and the button beside it, a small square in a larger frame, by file size. Click one to choose from its list: <strong>Today</strong>, <strong>Yesterday</strong>, or the last 7, 30, or 365 days; files under 1 MB, or over 1, 10, or 100 MB, or 1 GB. A chosen button shows its choice, for example <strong>Last 365 days</strong> or <strong>&lt;1 MB</strong>; click the <strong>&times;</strong> on it to clear it. Folders have no size, so a size choice shows files only.</p>
+      <p>These buttons do the same as typing <span class="path">modified:</span> or <span class="path">size:</span>. When you type one of those, it wins: its button shows what you typed, drawn as an outline, and cannot be clicked until you take the typed filter out of the box.</p>
+      <figure>
+        <picture>
+          <source srcset="images/popup-filters-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/popup-filters.webp" alt="The word report typed in the search box, with a calendar button and a size button at the right end of the filter row">
+        </picture>
+        <figcaption>The two buttons at rest: only their icons show.</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source srcset="images/popup-filters-on-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/popup-filters-on.webp" alt="The word report typed in the search box, with the date button showing Last 365 days and the size button showing less than 1 MB at the right end of the filter row">
+        </picture>
       </figure>
       <h3>Small typing mistakes</h3>
       <p>When you type <strong>one word of 4 to 12 letters</strong> and Findee finds <strong>fewer than 5</strong> results, it also tries the word with <strong>one letter missing</strong> or <strong>two <span data-sp="neighboring">neighbouring</span> letters swapped</strong>. So <span class="path">reprot</span> finds <span class="path">report</span>. In other words, it puts right a letter typed twice by mistake (<span class="path">reeport</span>) and two letters typed in the wrong order. The extra matches are shown below the better ones.</p>
@@ -700,7 +717,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dd>Opens the tray icon when you sign in to Windows, so the shortcut is ready. It is on from the first time Findee starts. The index is kept up to date by the service whether or not Findee is open.</dd>
         <dt>Shortcut</dt>
         <dd>The keys that open the search box, under <strong>Open the search</strong>. Click the box and press the keys you want, for example <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>. <kbd>Esc</kbd> stops without a change and keeps the old keys. A shortcut needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Shift</kbd>, or <kbd>Win</kbd> with a letter, a digit, <kbd>Space</kbd>, or a function key. The standard shortcut is <kbd>Alt</kbd>+<kbd>Space</kbd>. Press it again to close the search; <kbd>Esc</kbd> always does.</dd>
-        <dd>A message to the right of the box says what happened. <strong>&#10003; Saved</strong> shows in cyan. These show in red, and the old keys stay: <strong>&#9888; Use Ctrl, Alt, Shift, or Win with a letter, digit, Space, or F-key</strong>; <strong>&#9888; Already used by another app</strong> (Windows refused the keys); and <strong>&#9888; {App} already uses {keys} for {action}. Not saved.</strong> when another Markticulous app has those keys. If another Markticulous app takes the same keys later, the page says <strong>{App} also uses {keys} for {action}.</strong> in amber when you open it, until one of them changes.</dd>
+        <dd>A message to the right of the box says what happened. <strong>&#10003; Saved</strong> shows in cyan. These show in red, and the old keys stay: <strong>&#9888; Use Ctrl, Alt, Shift, or Win with a letter, digit, Space, or F-key</strong>; and <strong>&#9888; {keys} not saved: used by {app}.</strong> when the keys are taken: another Markticulous app is named, keys with <kbd>Win</kbd> belong to Windows, and any other program is called another app. While the box waits for keys, the other program does not react to them. If Windows did not give Findee its shortcut when it started, the page says <strong>&#9888; {keys} does not work: used by {app}.</strong> If another Markticulous app takes the same keys later, the page says <strong>{App} also uses {keys} for {action}.</strong> with an amber &#9888; when you open it, until one of them changes.</dd>
         <dt>Updates</dt>
         <dd>The same block in every Markticulous app. See below.</dd>
       </dl>
@@ -717,7 +734,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <li>One button, whose words follow the state: <strong>Check now</strong>; <strong>Checking&hellip;</strong>; <strong>Downloading&hellip;</strong> with a breathing orange dot; and <strong>Restart to update</strong> with a blinking dot, which installs the ready update at once. A button that has nothing to do is dimmed. The same orange dot shows beside <strong>General</strong> in the sidebar, so you can see there is an update from any page.</li>
         <li>After an update, one Windows notification says that Findee was updated and is running.</li>
         <li>Beside the button, the status: <strong>Checking for updates&hellip;</strong>, <strong>Downloading {version}&hellip;</strong>, <strong>Version {version} is ready.</strong> or <strong>Findee is up to date.</strong> (in cyan); <strong>Update check failed.</strong> or <strong>The Findee service is not running, so updates are not checked.</strong> (in red); or <strong>Updates work in the installed app.</strong> in a copy of Findee that was not installed with the setup.</li>
-        <li>Under it, <strong>Last checked</strong> says when the last check was made, for example <strong>Last checked today at 16:15.</strong> It stays hidden until the first check.</li>
+        <li>Under it, <strong>Last checked</strong> says when the last check was made, for example <strong>Last checked today at 16:15.</strong> Times follow your Windows setting, so yours may read 4:15 PM. It stays hidden until the first check.</li>
       </ul>
       <h3>Appearance</h3>
       <figure>
@@ -831,16 +848,16 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <table class="ref">
         <thead><tr><th>What</th><th>Measured</th></tr></thead>
         <tbody>
-          <tr><td>Search box on screen after the shortcut, first time</td><td>89 ms (limit 100 ms)</td></tr>
-          <tr><td>Search box on screen after the shortcut, later times</td><td>19 ms (limit 50 ms)</td></tr>
-          <tr><td>One search over a million names</td><td>0.8 ms; the slowest of nine test searches 4.6 ms (limit 15 ms)</td></tr>
-          <tr><td>Memory at rest (app and service)</td><td>App 58.7 MB, service 9.2 MB (limit 80 MB each)</td></tr>
-          <tr><td>Processor time at rest</td><td>App 0.5 ms, service 0.1 ms in each quiet minute (limit 10 ms)</td></tr>
-          <tr><td>Size on disk</td><td>3.8 MB for the app and the service; the setup download is 3.1 MB</td></tr>
-          <tr><td>The first index of a drive</td><td>C: in 4.7 seconds (3.4 million file records); all four drives in 8.1 seconds</td></tr>
+          <tr><td>Search box on screen after the shortcut, first time</td><td>80 ms (limit 100 ms)</td></tr>
+          <tr><td>Search box on screen after the shortcut, later times</td><td>35 ms (limit 50 ms)</td></tr>
+          <tr><td>One search over a million names</td><td>1.5 ms; the slowest of nine test searches 6.5 ms (limit 15 ms)</td></tr>
+          <tr><td>Memory at rest (app and service)</td><td>App 60.8 MB, service 9.3 MB (limit 80 MB each)</td></tr>
+          <tr><td>Processor time at rest</td><td>App 0.8 ms, service 0.1 ms in each quiet minute (limit 10 ms)</td></tr>
+          <tr><td>Size on disk</td><td>4.6 MB for the app and the service; the setup download is 3.5 MB</td></tr>
+          <tr><td>The first index of a drive</td><td>C: in 4.9 seconds (3.4 million file records); all four drives in 10.8 seconds</td></tr>
         </tbody>
       </table>
-      <p class="mute">Test PC and date: AMD Ryzen 9 5950X, Windows 11, 21 November 2026.</p>
+      <p class="mute">Test PC and date: AMD Ryzen 9 5950X, Windows 11, 24 December 2026.</p>
     </section>
 
     <section id="support">
@@ -855,7 +872,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h2 class="sec"><span class="n">14</span>If something goes wrong</h2>
       <dl class="defs">
         <dt>The shortcut does nothing</dt>
-        <dd>Look for the Findee icon in the tray (under the <strong>^</strong> arrow too). If it is not there, start Findee from the Start menu. If it is there, another program may be using the same shortcut. Open <strong>Settings &rarr; General</strong> and choose another one under <strong>Shortcut</strong>. If Windows refused the shortcut when Findee started, a notice says so, for example <strong>Alt+Space is in use by another app. Open Findee from its tray icon for now.</strong> The tray icon always opens the search box with a left-click.</dd>
+        <dd>Look for the Findee icon in the tray (under the <strong>^</strong> arrow too). If it is not there, start Findee from the Start menu. If it is there, another program may be using the same shortcut. Open <strong>Settings &rarr; General</strong> and choose another one under <strong>Shortcut</strong>. If Windows refused the shortcut when Findee started, a notice says so, for example <strong>Alt+Space does not work: used by another app. Open Findee from its tray icon for now.</strong> The tray icon always opens the search box with a left-click.</dd>
         <dt>&ldquo;Findee is building its index&hellip;&rdquo;</dt>
         <dd>The service is making the list of your files, which happens after the first install, after <strong>Rebuild index</strong>, and when you turn <strong>Include hidden and system files</strong> on or off. Wait a moment: a large drive takes a little longer. <strong>Settings &rarr; Index</strong> shows the state of each drive.</dd>
         <dt>&ldquo;The index is not being updated.&rdquo; or &ldquo;The Findee service is not running, so the index is not being updated.&rdquo;</dt>
@@ -879,7 +896,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Looking for more detail</dt>
         <dd>Go to <strong>Settings &rarr; About</strong> and click <strong>Open data folder</strong>. It opens <span class="path">%LocalAppData%\Findee</span>. The service writes what it is doing to <span class="path">%ProgramData%\Findee\logs\service.log</span>, which only administrators can open.</dd>
         <dt>Asking for help</dt>
-        <dd>Write to Markticulous through the <a href="https://markticulous.github.io/support/?app=findee">support page</a> and say which version of Findee you have (it is shown at the bottom of the Settings list) and what you were doing.</dd>
+        <dd>Write to Markticulous through the <a href="https://markticulous.github.io/support/?app=findee">support page</a> and say which version of Findee you have (it is shown at the bottom of the Settings list and at the end of the tray menu) and what you were doing.</dd>
       </dl>
     </section>
 
