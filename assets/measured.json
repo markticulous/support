@@ -133,7 +133,7 @@
       "rows": [
         {
           "row": "S1",
-          "value": "4.6 MB",
+          "value": "4.1 MB",
           "target": "10 MB or less",
           "pass": true
         },
