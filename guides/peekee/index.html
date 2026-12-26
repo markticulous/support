@@ -70,7 +70,7 @@ body {
   color: var(--mute);
 }
 .wordmark .logo { flex: none; width: 28px; height: 28px; margin-right: -2px; }
-.wordmark-mark { flex: none; height: 24px; margin-top: 7px; width: auto; color: var(--ink); overflow: visible; }
+.wordmark-mark { flex: none; height: 24px; width: auto; color: var(--ink); overflow: visible; }
 
 /* The Markticulous byline plate: hollow, hairline edge, two corners cropped square. */
 .byline {
@@ -378,8 +378,9 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
 <p class="wordmark">
   <img class="logo" src="images/peekee-64.png" alt="">
   <!-- The drawn Peekee wordmark (assets/logo/peekee-wordmark-*.svg), inline so "peek" follows the page's light or dark ink;
-       "ee" keeps the brand cyan. The viewBox keeps the tail of the p; the margin keeps the letters where Backee's sit. -->
-  <svg class="wordmark-mark" viewBox="0 15.9 129.5 44.2" role="img" aria-label="Peekee">
+       "ee" keeps the brand cyan. The viewBox is the letters' body (tops to baseline, as Backee's), so they come out at the family
+       scale and centre on the icon; the tail of the p hangs below it (overflow visible). -->
+  <svg class="wordmark-mark" viewBox="0 15.9 129.5 31.45" role="img" aria-label="Peekee">
     <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
       <g stroke="currentColor"><path d="M2.10 30.25 V57.50"/><circle cx="9.60" cy="37.75" r="7.5"/><path d="M24.5 37.75 H39.5 A7.5 7.5 0 1 0 37.31 43.05"/><path d="M46.9 37.75 H61.9 A7.5 7.5 0 1 0 59.71 43.05"/><path d="M70.70 18 V45.25"/><path d="M80.70 30.25 L70.70 39.75"/><path d="M74.90 35.75 L81.20 45.25"/></g>
       <g stroke="#06B6D4"><path d="M90 37.75 H105 A7.5 7.5 0 1 0 102.81 43.05"/><path d="M112.4 37.75 H127.4 A7.5 7.5 0 1 0 125.21 43.05"/></g>
@@ -454,7 +455,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Several files selected</dt>
         <dd>The preview shows the focused file, and the header says how many are selected.</dd>
         <dt>Dragging an edge</dt>
-        <dd>Drag any edge of the preview to resize it. Peekee remembers the size unless you turn that off in <a href="#settings">Settings</a>.</dd>
+        <dd>Drag any edge of the preview to resize it. Drag the bar at the top, where the file name is, to move the preview somewhere else. Peekee remembers the size and the position, and opens the next preview there, unless you turn that off in <a href="#settings">Settings</a>.</dd>
         <dt>Mouse wheel</dt>
         <dd>Scrolls text and tables. On an image it zooms. On a PDF drawn by Windows it scrolls the page, and at the end of a page it moves to the next one (Ctrl and the wheel zoom).</dd>
       </dl>
@@ -487,7 +488,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       </dl>
       <div class="note">
         <p class="lede">Some older programs use an old style of file dialog.</p>
-        <p>Peekee cannot see which file is selected in those, so it shows nothing there, and the key goes back to the dialog as usual. Most current programs use the standard dialog, which works.</p>
+        <p>Peekee cannot see which folder such a dialog is showing, so it shows nothing there, and the key goes back to the dialog as usual. This is a known limit: finding the folder would mean reading the other program's memory, which Peekee does not do, because security software treats that as suspect. Most current programs use the standard dialog, which works.</p>
       </div>
     </section>
 
@@ -506,13 +507,17 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Markdown</dt>
         <dd>Shown as a formatted document with headings, lists, tables, code, and the images that sit beside the file. Links are drawn as links but cannot be clicked.</dd>
         <dt>SVG</dt>
-        <dd>Drawn and fitted to the window. Turn the mouse wheel to zoom about the pointer, drag to move around when zoomed in, and double click or press 0 to fit the window again. A drawing that uses features Peekee does not support, such as CSS classes, may look different from the way a browser shows it.</dd>
+        <dd>Drawn and fitted to the window. Turn the mouse wheel to zoom about the pointer, drag to move around when zoomed in, and double click to fit the window again. A drawing that uses features Peekee does not support, such as text, filters, or complex style rules, may look different from the way a browser shows it.</dd>
+        <dt>Brother labels</dt>
+        <dd>Labels made in Brother P-touch Editor (<code>.lbx</code>) are drawn by Peekee on a label of the tape's real shape and <span data-sp="color">color</span>, printed in the ink <span data-sp="color">color</span>, with their text, pictures, frames, boxes, and lines, with a soft shadow like a piece of cut tape. Lines beside and below the label show its size in <span data-sp="millimeters">millimeters</span> and inches, the unit your Windows uses first, and the footer gives the tape width, the label length, and the ink and tape <span data-sp="color">color</span>. Zoom and pan work as for SVG. Barcodes, clip art, and dates are shown as a dashed box where they sit, and P-touch symbols need P-touch Editor's symbol fonts to be installed. Text is drawn in the label's fonts when they are installed, so it may sit a little differently from P-touch Editor. Older labels (<code>.lbl</code>) show the information card.</dd>
+        <dt>DYMO labels</dt>
+        <dd>Labels made in DYMO Connect (<code>.dymo</code>) are drawn by Peekee on a white label of their real size, with their pictures, and lines beside and below show its size in <span data-sp="millimeters">millimeters</span> and inches. Zoom and pan work as for SVG. Text, barcodes, and shapes are shown as a dashed box where they sit. Labels from the older DYMO Label software (<code>.label</code>) are not read.</dd>
         <dt>Fonts</dt>
         <dd>TTF, OTF, and TTC files show as a type specimen: the family and style name, the alphabet, the digits, and a sentence at three sizes. The font is not installed.</dd>
         <dt>Folders</dt>
         <dd>How many items are inside and how big they are in all (counted in the background), with the five newest items.</dd>
         <dt>Archives</dt>
-        <dd>The contents are listed without unpacking anything: zip, RAR, 7z, ISO, tar (also tar.gz, tgz, tar.bz2, tbz2, tar.xz, and txz), gz, bz2, xz, CAB, and LHA (lzh, lha). Folders inside show as a tree: click a folder row to open or close it. Name, Size, and Modified have their own columns. An archive with a password, or one that is damaged, shows the information card instead.</dd>
+        <dd>The contents are listed without unpacking anything: zip, RAR, 7z, ISO, tar (also tar.gz, tgz, tar.bz2, tbz2, tar.xz, and txz), gz, bz2, xz, CAB, and LHA (lzh, lha). Folders inside show as a tree: click a folder row to open or close it. Name, Size, and Modified have their own columns: click a header to sort by it, and click it again to turn the order around. Folders stay at the top. An archive with a password, or one that is damaged, shows the information card instead.</dd>
         <dt>WordPerfect</dt>
         <dd>WordPerfect documents (<code>.wpd</code>, <code>.wp</code>, <code>.wp5</code>, <code>.wp6</code>, and <code>.wp7</code>, from WordPerfect 5 and later) show their text only, in the same plain view as a text file, and the footer gives the word count. Fonts, layout, tables, pictures, and footnotes are not shown, and a few special characters may appear as a question mark. A file that is password protected, or from which no text can be read, shows the information card.</dd>
         <dt>Adobe Illustrator</dt>
@@ -531,11 +536,13 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <p>Open Settings from the tray menu. Changes apply at once. There is no Save button. The list on the left shows <strong>Peekee</strong> with the Markticulous plate and the version at the bottom, on every page. Click the plate to open the About page.</p>
       <dl class="defs">
         <dt>General</dt>
-        <dd><strong>Open the preview with</strong> is <strong>Space</strong>, <strong>Ctrl + Space</strong>, or <strong>Shift + Space</strong>. Space also closes the preview, and Esc always does. If another Markticulous app already uses the combination, a warning under the setting says so; you can still choose it. <strong>Work in Open and Save dialogs</strong> lets Peekee preview inside the file dialogs of other programs. <strong>Start with Windows</strong> opens Peekee in the tray when you sign in. It is on from the first run, and Peekee says so once in a Windows notification. <strong>Update automatically</strong> lets Peekee look for a newer version and download it (see <a href="#privacy">Your privacy</a>). One button sits under it: <strong>Check now</strong> looks straight away, and once an update has been downloaded the same button reads <strong>Restart to update</strong> and installs it. The button is <span data-sp="grayed">grayed</span> out while Peekee is checking or downloading, and a line beside it says what is happening. Under it, <strong>Last checked</strong> says when Peekee last reached the update server. An orange dot also shows beside <strong>General</strong> in the sidebar while an update is downloading or ready.</dd>
+        <dd><strong>Open the preview with</strong> is <strong>Space</strong>, <strong>Ctrl + Space</strong>, or <strong>Shift + Space</strong>. Space also closes the preview, and Esc always does. If another Markticulous app already uses the combination, a warning beside the setting says so; you can still choose it. <strong>Work when opening or saving files in other apps</strong> lets Peekee preview inside the file dialogs of other programs. <strong>Start with Windows</strong> opens Peekee in the tray when you sign in. It is on from the first run, and Peekee says so once in a Windows notification. <strong>Update automatically</strong> lets Peekee look for a newer version and download it (see <a href="#privacy">Your privacy</a>). One button sits under it: <strong>Check now</strong> looks straight away, and once an update has been downloaded the same button reads <strong>Restart to update</strong> and installs it. The button is <span data-sp="grayed">grayed</span> out while Peekee is checking or downloading, and a line beside it says what is happening. Under it, <strong>Last checked</strong> says when Peekee last reached the update server. An orange dot also shows beside <strong>General</strong> in the sidebar while an update is downloading or ready.</dd>
         <dt>Appearance</dt>
-        <dd><strong>Theme</strong> is <strong>Follow Windows</strong> (the default), <strong>Light</strong>, or <strong>Dark</strong>. It applies at once to the preview and to Settings, and Follow Windows changes with Windows while Peekee runs.</dd>
+        <dd><strong>Theme</strong> is <strong>Follow Windows</strong> (the default), <strong>Light</strong>, or <strong>Dark</strong>. It applies at once to the preview, Settings, and the tray menu, and Follow Windows changes with Windows while Peekee runs.</dd>
         <dt>Preview</dt>
-        <dd><strong>Window size</strong> sets how much of the screen a preview takes at first, from 30 to 90 percent. <strong>Remember the size I drag the window to</strong> keeps the size you chose by dragging an edge, and <strong>Forget the remembered size</strong> goes back to the setting above. <strong>Show the line at the bottom</strong> turns the footer (type, size, date) on or off. <strong>Images open</strong> is <strong>Fitted to the window</strong> or <strong>At 100 percent</strong>. <strong>Background behind pictures</strong> is the <span data-sp="color">color</span> that fills the preview behind pictures, SVG files, and the pages drawn by the Windows PDF renderer. Choose the window <span data-sp="color">color</span> (light or dark with the theme, and the default), white, light <span data-sp="gray">gray</span>, neutral <span data-sp="gray">gray</span> (18 percent), dark <span data-sp="gray">gray</span>, or black. <strong>Show a checkerboard behind transparent parts</strong> (on by default) puts a checkerboard under the picture itself, so transparent areas show; with it off they show the background <span data-sp="color">color</span>. An SVG with the checkerboard off and the window <span data-sp="color">color</span> chosen keeps an automatic light or dark card. <strong>PDF files</strong> is <strong>Interactive</strong> (Edge or an installed previewer first) or <strong>As images</strong> (pages drawn by Windows). Under <strong>Text</strong>, <strong>Font size</strong> and <strong>Largest file shown</strong> (1, 2, 5, 10, or 20 MB) control text and code files. Larger files show their first part only. <strong>Extra picture formats</strong> adds Peekee's own reader for JPEG XL and AVIF pictures, which Windows cannot open without an extension from the Microsoft Store. Click <strong>Add</strong> to download it (1.4 MB); nothing is downloaded until you do. <strong>Remove</strong> deletes it again. Peekee checks the download against a fingerprint it carries and does not use a file that does not match.</dd>
+        <dd><strong>Window size</strong> sets how much of the screen a preview takes at first, from 30 to 90 percent. <strong>Remember the size and position I drag the window to</strong> keeps the size you chose by dragging an edge and the place you dragged the preview to, and <strong>Forget the remembered size and position</strong> goes back to the setting above, in the middle of the screen. <strong>Show the line at the bottom</strong> turns the footer (type, size, date) on or off. <strong>Images open</strong> is <strong>Fitted to the window</strong> or <strong>At 100 percent</strong>. <strong>Background behind pictures</strong> is the <span data-sp="color">color</span> that fills the preview behind pictures, SVG files, and the pages drawn by the Windows PDF renderer. Choose the window <span data-sp="color">color</span> (light or dark with the theme, and the default), white, light <span data-sp="gray">gray</span>, neutral <span data-sp="gray">gray</span> (18 percent), dark <span data-sp="gray">gray</span>, or black. <strong>Show a checkerboard behind transparent parts</strong> (on by default) puts a checkerboard under the picture itself, so transparent areas show; with it off they show the background <span data-sp="color">color</span>. An SVG with the checkerboard off and the window <span data-sp="color">color</span> chosen keeps an automatic light or dark card.</dd>
+        <dt>File types</dt>
+        <dd><strong>PDF files</strong> is <strong>Interactive</strong> (Edge or an installed previewer first) or <strong>As images</strong> (pages drawn by Windows). Under <strong>Text</strong>, <strong>Font size</strong> and <strong>Largest file shown</strong> (1, 2, 5, 10, or 20 MB) control text and code files. Larger files show their first part only. <strong>Extra picture formats</strong> adds Peekee's own reader for JPEG XL and AVIF pictures, which Windows cannot open without an extension from the Microsoft Store. Click <strong>Add</strong> to download it (1.4 MB); nothing is downloaded until you do. <strong>Remove</strong> deletes it again. Peekee checks the download against a fingerprint it carries and does not use a file that does not match.</dd>
         <dt>About</dt>
         <dd>The Peekee name drawn as a wordmark beside the app icon, the version, <strong>Open data folder</strong> (where Peekee keeps its settings and downloaded extras, <code>%APPDATA%\Peekee</code>), the support section (see <a href="#support">Support Markticulous</a>) and the credits.</dd>
         <dt>User Guide</dt>
@@ -556,17 +563,17 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Quit</dt>
         <dd>Closes Peekee. Start it again from the Start menu.</dd>
       </dl>
-      <p>Peekee follows the Windows light or dark setting.</p>
+      <p>The last line of the menu is the version you have. The menu is light or dark as chosen under <strong>Theme</strong> in <a href="#settings">Settings</a>.</p>
     </section>
 
     <section id="others">
       <h2 class="sec"><span class="n">07</span>Other file managers</h2>
-      <p>Peekee can watch File Explorer and the Desktop by itself. A file manager it cannot watch can ask the running Peekee for a preview in one of two ways.</p>
+      <p>Peekee can watch File Explorer and the Desktop by itself. A file manager it cannot watch can ask Peekee for a preview in one of two ways.</p>
       <h3>From the command line</h3>
-      <p>Run <code>Peekee.exe</code> with the path of a file. The Peekee that is already running shows it:</p>
+      <p>Run <code>Peekee.exe</code> with the path of a file or folder. Peekee shows it, and starts first if it is not running yet. The preview stays on that file until you select another one in File Explorer:</p>
       <p><code>Peekee.exe "C:\Pictures\holiday.jpg"</code></p>
       <h3>Through the named pipe</h3>
-      <p>Write one line to the named pipe <code>\\.\pipe\Peekee</code>. The commands are:</p>
+      <p>While Peekee is running, write one line to the named pipe <code>\\.\pipe\Peekee</code>. The commands are:</p>
       <dl class="defs">
         <dt><code>preview &lt;path&gt;</code></dt>
         <dd>Shows the file.</dd>
@@ -590,7 +597,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <p>Peekee is made by one person who cares about the details. It will always be free. It has no ads and no tracking. If it saves you time, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>.</p>
       <p>You will always find the support button under <strong>Settings &rarr; About</strong>, next to a link that explains <a href="https://markticulous.github.io/support/?app=peekee">why these apps are made</a>. After you have used Peekee for a while, an extra item also appears in the tray menu.</p>
       <p>Peekee may ask you for support once in a while, after you have peeked at many files. It asks at most a few times, a long time apart, and never while a preview is open. If you ask it not to ask again, that is final. It will never ask again, and the tray item goes away.</p>
-      <p>If you have supported Markticulous, you can tell Peekee on the About page. You then get a small thank-you picture of your choice, called an adornment, shown beside the version number.</p>
+      <p>If you have supported Markticulous, you can tell Peekee on the About page. You then get a small thank-you picture of your choice, called an adornment, shown beside the version number. To change it, click the button that shows the one you have.</p>
       <p>When you tell Peekee you have supported, it asks for the email you used on Ko-fi. Peekee sends only a scrambled version of that email (a hash) to check it, and only when you click Check. Nothing else is sent. If you would rather not, click <em>Skip the check</em>: Peekee takes your word for it.</p>
     </section>
 
@@ -608,15 +615,15 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h2 class="sec"><span class="n">11</span>If something goes wrong</h2>
       <dl class="defs">
         <dt>Space does nothing</dt>
-        <dd>Check that a file, not empty space, is selected, and that the file list has the keyboard focus: click the file once. Check that Peekee is running (look for its icon in the tray) and that the key in Settings is the one you are pressing. In an Open or Save dialog, make sure <strong>Work in Open and Save dialogs</strong> is on, and see <a href="#where">Where Peekee works</a> about older dialogs.</dd>
+        <dd>Check that a file, not empty space, is selected, and that the file list has the keyboard focus: click the file once. Check that Peekee is running (look for its icon in the tray) and that the key in Settings is the one you are pressing. In an Open or Save dialog, make sure <strong>Work when opening or saving files in other apps</strong> is on, and see <a href="#where">Where Peekee works</a> about older dialogs.</dd>
         <dt>I see a card with the name, type, and size instead of the file</dt>
-        <dd>Peekee has no way to draw that kind of file. For Word, Excel, PowerPoint, and email files it means no preview component is installed for that type. Press the Open button in the header to open the file in its own program.</dd>
+        <dd>Peekee has no way to draw that kind of file. For Word, Excel, PowerPoint, and email files it means no preview component is installed for that type. Press the Open button in the header to open the file in its own program. If the card says that the file is online-only, Windows could not download it: check your internet connection and try again.</dd>
         <dt>A PDF looks different from one in Edge</dt>
         <dd>If neither the Edge previewer nor another PDF previewer is available, Peekee falls back to the renderer built into Windows. It shows the pages as pictures, one at a time.</dd>
         <dt>A text file is cut short</dt>
-        <dd>The file is larger than <strong>Largest file shown</strong> on the Preview page of Settings. The footer says so. Raise the limit if you want to see more.</dd>
+        <dd>The file is larger than <strong>Largest file shown</strong> on the File types page of Settings. The footer says so. Raise the limit if you want to see more.</dd>
         <dt>The preview is the wrong size</dt>
-        <dd>Drag an edge to resize it, or use <strong>Forget the remembered size</strong> on the Preview page to go back to the size set there.</dd>
+        <dd>Drag an edge to resize it, or use <strong>Forget the remembered size and position</strong> on the Preview page to go back to the size set there.</dd>
         <dt>Something else</dt>
         <dd>Quit Peekee from the tray menu and start it again. If the problem stays, tell Mark through the support page linked above.</dd>
       </dl>
@@ -630,11 +637,13 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <tbody>
           <tr><td>Pictures</td><td><code>.png .jpg .jpeg .jpe .jfif .gif .webp .bmp .dib .ico .cur .tif .tiff .jxr .wdp .dds</code></td><td>Drawn by Windows. GIFs play; TIFFs with several pages show one page at a time.</td></tr>
           <tr><td>Pictures with a codec</td><td>.heic .heif and others</td><td>Shown when Windows has the codec installed (for example the HEIF extension from the Microsoft Store).</td></tr>
-          <tr><td>JPEG XL and AVIF</td><td>.jxl .avif</td><td>Shown when Windows has the codec, or after you add <strong>Extra picture formats</strong> in Settings.</td></tr>
+          <tr><td>JPEG XL and AVIF</td><td>.jxl .avif</td><td>Shown when Windows has the codec, or after you add <strong>Extra picture formats</strong> on the File types page of Settings.</td></tr>
           <tr><td>Photoshop</td><td><code>.psd .psb</code></td><td>The flattened image Photoshop stores in the file; RGB, <span data-sp="gray">gray</span>, CMYK, indexed, and 1-bit, 8 and 16 bits. No layers.</td></tr>
           <tr><td>Illustrator</td><td><code>.ai .ait</code></td><td>Files saved with PDF compatibility (the default since Illustrator CS) open in the PDF view.</td></tr>
           <tr><td>Amiga and Atari pictures</td><td><code>.iff .ilbm .lbm .ham6 .ham8 .acbm .rgb8 .rgbn</code></td><td>Drawn by Peekee itself, including HAM, half-brite, and pictures that change palette line by line.</td></tr>
           <tr><td>SVG</td><td><code>.svg .svgz</code></td><td>Drawn by Peekee: shapes, paths, fills, strokes, and gradients. Text and filters are left out. Zoom with the wheel and drag to pan.</td></tr>
+          <tr><td>Brother labels</td><td><code>.lbx</code></td><td>Drawn by Peekee from the P-touch Editor layout: text, pictures, frames, boxes, and lines. Barcodes and clip art show as a dashed box. Zoom with the wheel and drag to pan.</td></tr>
+          <tr><td>DYMO labels</td><td><code>.dymo</code></td><td>Drawn by Peekee from the DYMO Connect layout: the label and its pictures. Text, barcodes, and shapes show as a dashed box.</td></tr>
           <tr><td>PDF</td><td><code>.pdf</code></td><td>Edge's previewer or your PDF previewer first, or the pages drawn by Windows, with zoom and page buttons.</td></tr>
           <tr><td>Office</td><td>.docx .xlsx .pptx and older Office files</td><td>Through the previewers Office installs. Without Office, the information card.</td></tr>
           <tr><td>Email</td><td><code>.eml .msg</code></td><td>Through the previewer Outlook or Windows installs, when there is one.</td></tr>
@@ -691,7 +700,8 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
     organize: ['organize', 'organise', 'organize'],
     customize: ['customize', 'customise', 'customize'],
     favorite: ['favorite', 'favourite', 'favourite'],
-    recognizes: ['recognizes', 'recognises', 'recognizes']
+    recognizes: ['recognizes', 'recognises', 'recognizes'],
+    millimeters: ['millimeters', 'millimetres', 'millimetres']
   };
   var m = /[?&]region=(CA|UK|US)/i.exec(location.search), region;
   if (m) region = m[1].toUpperCase();
