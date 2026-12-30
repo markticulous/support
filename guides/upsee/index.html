@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upsee — User Guide</title>
+<link rel="icon" href="images/upsee-64.png">
+<meta name="color-scheme" content="light dark">
+<style>
+/* One file plus its pictures. No fonts to fetch, nothing that needs a
+   connection: it opens from the Upsee install folder. Layout and behaviour
+   follow the Watchee guide; the colours are Midnight to Cyan. */
+
+:root {
+  --paper:  #f4f6f8;
+  --card:   #ffffff;
+  --ink:    #1f2328;
+  --mute:   #5d6570;
+  --line:   #dde1e6;
+  --rule:   #c5cbd3;
+  --accent: #0e7490;
+  --mark:   #06b6d4;
+  --code-bg:#eaedf1;
+  --warn:   #b45309;
+  --bar-h: 46px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:  #121417;
+    --card:   #1a1d21;
+    --ink:    #e6e8eb;
+    --mute:   #9aa1ab;
+    --line:   #2c3036;
+    --rule:   #3d434b;
+    --accent: #22d3ee;
+    --mark:   #67e8f9;
+    --code-bg:#22262b;
+    --warn:   #fbbf24;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.62;
+  font-variant-numeric: oldstyle-num;
+}
+
+/* ---- the bar that stays --------------------------------------------- */
+
+.wordmark {
+  position: sticky; top: 0; z-index: 10;
+  margin: 0;
+  min-height: var(--bar-h);
+  padding: 0 max(32px, calc((100% - 1180px) / 2));
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--mute);
+}
+.wordmark .logo { flex: none; width: 28px; height: 28px; margin-right: -2px; }
+.wordmark-mark { flex: none; height: 14.65px; width: auto; color: var(--ink); overflow: visible; }
+
+/* The Markticulous byline plate: hollow, hairline edge, two corners cropped square. */
+.byline {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 8px;
+  border-radius: 1px 6px 1px 6px;
+  box-shadow: inset 0 0 0 var(--hair) var(--rule);
+  font-family: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-size: 9px; font-weight: 500; letter-spacing: .12em; line-height: 1;
+  white-space: nowrap; text-transform: uppercase;
+}
+.byline-by, .byline-suffix { opacity: .6; }
+/* The plate's edge is one screen pixel at every display scale (rule B2.6). */
+:root { --hair: 1px; }
+@media (min-resolution: 1.25dppx) { :root { --hair: .8px; } }
+@media (min-resolution: 1.5dppx) { :root { --hair: calc(2px / 3); } }
+@media (min-resolution: 1.75dppx) { :root { --hair: calc(4px / 7); } }
+@media (min-resolution: 2dppx) { :root { --hair: .5px; } }
+
+.ver {
+  flex: none;
+  margin-left: 14px;
+  font-size: 11px; font-weight: 500; letter-spacing: .04em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: color-mix(in srgb, var(--mute) 72%, transparent);
+}
+
+/* ---- the plate at the top ------------------------------------------ */
+
+.masthead { border-bottom: 1px solid var(--rule); background: var(--card); }
+.masthead-in { max-width: 1180px; margin: 0 auto; padding: 34px 32px 30px; }
+.masthead h1 {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(30px, 5vw, 44px); font-weight: 300;
+  letter-spacing: -.015em; line-height: 1.1;
+}
+.standfirst { max-width: 32em; margin: 16px 0 0; font-size: 19px; line-height: 1.55; }
+.standfirst + .standfirst { margin-top: 12px; font-size: 17px; color: var(--mute); }
+
+/* ---- the two columns ------------------------------------------------ */
+
+.shell {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 32px 96px;
+  display: grid; gap: 56px;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-items: start;
+}
+
+.toc {
+  position: sticky; top: var(--bar-h);
+  padding: 44px 0 40px;
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+  max-height: calc(100vh - var(--bar-h));
+  overflow: auto;
+}
+.toc h2 {
+  margin: 0 0 14px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--mute);
+}
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 4px;
+  padding: 5px 0 5px 10px; margin-left: -12px;
+  color: var(--mute); text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 11px; color: var(--rule); padding-top: 2px;
+}
+.toc a:hover { color: var(--ink); }
+.toc a.is-here { color: var(--ink); font-weight: 600; border-left-color: var(--mark); }
+.toc a.is-here::before { color: var(--mark); }
+
+main { padding: 40px 0 0; max-width: 40em; }
+
+/* ---- sections ------------------------------------------------------- */
+
+section { padding-top: 26px; scroll-margin-top: calc(var(--bar-h) + 14px); }
+h3[id], dt[id] { scroll-margin-top: calc(var(--bar-h) + 14px); }
+section + section { margin-top: 44px; border-top: 1px solid var(--line); }
+
+h2.sec {
+  margin: 0 0 22px;
+  font-family: var(--sans); font-size: 25px; font-weight: 500;
+  letter-spacing: -.01em; line-height: 1.2;
+}
+h2.sec .n {
+  display: block; margin-bottom: 7px;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mark);
+}
+
+h3 {
+  margin: 34px 0 10px;
+  font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -.005em;
+}
+h3:first-of-type { margin-top: 26px; }
+
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+strong { font-weight: 700; }
+
+/* ---- the manual furniture ------------------------------------------- */
+
+code, .path, kbd { font-family: var(--mono); font-size: .86em; font-variant-numeric: normal; }
+code, .path { padding: 1px 5px; border-radius: 3px; background: var(--code-bg); word-break: break-word; }
+kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--card); font-size: .82em; white-space: nowrap;
+}
+
+ol.steps { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 18px; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 2px;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--mark); color: var(--card);
+  font-family: var(--sans); font-size: 13px; font-weight: 600; font-variant-numeric: lining-nums;
+}
+
+ul { margin: 0 0 16px; padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+
+dl.defs { margin: 0 0 18px; }
+dl.defs dt { margin-top: 16px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; }
+dl.defs dt:first-child { margin-top: 0; }
+dl.defs dd { margin: 3px 0 0; color: var(--mute); }
+
+.note {
+  margin: 0 0 20px; padding: 14px 18px;
+  border-left: 3px solid var(--mark);
+  background: var(--card);
+  border-radius: 0 5px 5px 0;
+}
+.note p { margin-bottom: 10px; }
+.note p:last-child { margin-bottom: 0; }
+.note .lede {
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--mark); margin-bottom: 6px;
+}
+.note.warn { border-left-color: #d97706; }
+.note.warn .lede { color: var(--warn); }
+
+table.ref { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15.5px; }
+table.ref th {
+  text-align: left;
+  font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mute);
+  padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+table.ref td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.ref td:first-child { font-family: var(--sans); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+table.wrap td:first-child { white-space: normal; }
+table.tiles td:first-child { width: 80px; }
+.tile { display: block; width: 28px; height: 28px; }
+
+/* The tray icons move as they do in the tray: the beats of ChargeBeat, UpdateDots, and LowBeat. No picture files, and never more than two flashes a second. */
+@keyframes off-last-quarter { 0%, 74.99% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes breathe { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes line { 0%, 59.99% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes dark-red { 0%, 59.99% { opacity: 0; } 60%, 100% { opacity: 1; } }
+.is-lit { animation: off-last-quarter 2s infinite; }
+.is-breathing { animation: breathe 2.4s ease-in-out infinite; }
+.is-dark { opacity: 0; animation: dark-red 2s infinite; }
+.is-dark.fast { animation-duration: .5s; }
+.is-line { animation: line 1s infinite; }
+.pairs { display: flex; gap: 10px; }
+
+/* An outage in 20 seconds: a drawn corner of the screen, not a recording. Each layer shows in its own part of the loop. */
+.scene { max-width: 420px; }
+.screen { position: relative; height: 296px; overflow: hidden; border-radius: 8px; background: linear-gradient(135deg, #1e3a5f, #4a6b8a); font-family: var(--sans); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.10); }
+.taskbar { position: absolute; inset: auto 0 0; height: 44px; background: #202020; }
+.taskbar .tile { position: absolute; right: 22px; top: 10px; width: 24px; height: 24px; }
+.toast { position: absolute; right: 12px; bottom: 56px; width: min(340px, calc(100% - 24px)); padding: 9px 14px 13px; border-radius: 8px; background: #2c2c2c; color: #fff; font-size: 13.5px; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,.35); display: grid; grid-template-columns: 48px 1fr; gap: 6px 14px; }
+.toast small { grid-column: 1 / -1; font-size: 12px; color: #c8c8c8; }
+.toast svg { width: 48px; height: 48px; }
+.toast span { color: #cfcfcf; }
+.toast b { display: block; color: #fff; font-weight: 600; }
+.lowwin { position: absolute; right: 12px; bottom: 56px; width: min(360px, calc(100% - 24px)); box-sizing: border-box; padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: #202020; color: #fff; font-size: 13px; line-height: 1.35; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.lowwin b, .lowwin span { display: block; font-weight: 600; }
+.lowwin b { font-size: 16px; }
+.lowwin span { font-size: 14px; color: #ff99a4; }
+.lowwin p { margin: 10px 0 0; font-size: 13px; line-height: 1.35; }
+.lowbrand { display: flex; align-items: center; gap: 7px; height: 16px; margin-bottom: 20px; color: #fff; }
+.lowbrand .lowword { height: 9.6px; width: 53.35px; overflow: visible; }
+.lowbrand img { border-radius: 0; box-shadow: none; }
+.lowtop { display: flex; align-items: center; gap: 14px; }
+.lowtop svg { width: 48px; height: 48px; flex: none; }
+.lowbar { height: 4px; margin-top: 12px; border-radius: 2px; background: #555; }
+.lowbar i { display: block; height: 100%; border-radius: 2px; background: #ef4444; }
+.lowbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.lowbtns i { font-style: normal; font-size: 13.5px; text-align: center; line-height: 30px; border: 1px solid rgba(255,255,255,.14); border-radius: 4px; background: #2d2d2d; }
+.scene .part { opacity: 0; animation: 20s infinite; }
+.scene .p3 { opacity: 1; }
+@keyframes p1 { 0%, 14.99% { opacity: 1; } 15%, 100% { opacity: 0; } }
+@keyframes p2 { 0%, 14.99% { opacity: 0; } 15%, 44.99% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes p3 { 0%, 44.99% { opacity: 0; } 45%, 79.99% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes p4 { 0%, 79.99% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes t2 { 0%, 15% { opacity: 0; transform: translateX(40px); } 17%, 43% { opacity: 1; transform: none; } 45%, 100% { opacity: 0; } }
+@keyframes w3 { 0%, 45% { opacity: 1; transform: translateY(calc(100% + 60px)); animation-timing-function: ease-out; } 47.25%, 78% { opacity: 1; transform: none; animation-timing-function: ease-in-out; } 80%, 100% { opacity: 1; transform: translateY(calc(100% + 60px)); } }
+@keyframes t4 { 0%, 80% { opacity: 0; transform: translateX(40px); } 82%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.scene .p1 { animation-name: p1; } .scene .p2 { animation-name: p2; } .scene .p3 { animation-name: p3; } .scene .p4 { animation-name: p4; }
+.scene .toast.p2 { animation-name: t2; } .scene .lowwin.p3 { animation-name: w3; } .scene .toast.p4 { animation-name: t4; }
+.scene.paused * { animation-play-state: paused !important; }
+.scene button { font: 600 13px var(--sans); color: var(--accent); background: none; border: 0; padding: 0; margin-left: 8px; cursor: pointer; text-decoration: underline; }
+table.ref td:last-child { color: var(--mute); padding-right: 0; }
+
+/* Screenshots: taken at 150% scaling, shown at their real on-screen size. */
+figure { margin: 6px 0 24px; }
+figure img {
+  display: block; max-width: 100%; height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.10);
+}
+figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color: var(--mute); }
+
+/* ---- the colophon --------------------------------------------------- */
+
+.colophon { border-top: 1px solid var(--rule); background: var(--card); font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+.colophon-in {
+  max-width: 1180px; margin: 0 auto; padding: 26px 32px 34px;
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline;
+}
+.colophon a { color: var(--accent); }
+.colophon .tm { flex-basis: 100%; font-size: 12px; }
+.totop { margin-left: auto; text-decoration: none; color: var(--mute); }
+.totop:hover { color: var(--ink); }
+
+/* ---- narrow ---------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  body { font-size: 16.5px; }
+  .wordmark { padding: 0 20px; gap: 10px; letter-spacing: .2em; font-size: 12px; }
+  .masthead-in { padding: 26px 20px 24px; }
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px 64px; }
+  .toc { position: static; max-height: none; padding: 28px 0 8px; border-bottom: 1px solid var(--line); }
+  .toc ol { columns: 2; column-gap: 24px; }
+}
+
+@media (max-width: 600px) {
+  .toc ol { columns: 1; }
+  .wordmark { letter-spacing: .1em; gap: 8px; }
+  .find-input { padding-right: 24px; }
+  .byline { display: none; }
+  .toc a { margin-left: 0; padding-left: 0; border-left: 0; }
+  .toc a.is-here { border-left: 0; }
+  main { padding-top: 12px; }
+  .colophon-in { padding: 22px 20px 28px; }
+  .totop { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .scene button { display: none; }
+}
+
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --mute: #333; --line: #ccc; --rule: #999; --code-bg: #f0f0f0; }
+  .toc, .totop, .uptop, .find, .scene button { display: none; }
+  .wordmark { position: static; padding: 0 0 10px; }
+  section, h3[id] { scroll-margin-top: 0; }
+  .shell { display: block; padding: 0; max-width: none; }
+  main { max-width: none; }
+  h2.sec, h3 { break-after: avoid; }
+  .note, ol.steps > li, table.ref tr, figure { break-inside: avoid; }
+  a { color: #000; }
+}
+
+/* ---- back to the top ------------------------------------------------- */
+
+.uptop {
+  position: fixed; right: 16px; bottom: 100px; z-index: 25;
+  width: 42px; height: 42px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  border-radius: 50%;
+  background: var(--card); color: var(--mark);
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  cursor: pointer;
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.uptop svg { width: 20px; height: 20px; }
+.uptop.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.uptop:hover { background: color-mix(in srgb, var(--mark) 12%, var(--card)); }
+.uptop:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+@media (max-width: 480px) { .uptop { right: 12px; bottom: 78px; } }
+
+/* ---- search the guide ----------------------------------------------- */
+
+.find { position: relative; margin-left: auto; display: inline-flex; align-items: center; min-width: 0; }
+.find-input {
+  width: clamp(116px, 32vw, 260px);
+  font-family: var(--sans); font-size: 13px; color: var(--ink);
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+  padding: 5px 26px 5px 10px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); -webkit-appearance: none; appearance: none;
+}
+.find-input::-webkit-search-cancel-button { display: none; }
+.find-input:focus { outline: 2px solid var(--mark); outline-offset: 1px; border-color: var(--mark); }
+.find-input::placeholder { color: var(--mute); }
+.find-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; padding: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--mark) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mark) 30%, transparent);
+  color: var(--mark); cursor: pointer;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-size: 10px; font-weight: 700; line-height: 1;
+}
+.find-clear[hidden] { display: none; }
+.find-clear:hover { background: color-mix(in srgb, var(--mark) 30%, transparent); }
+.find-list {
+  position: fixed; z-index: 30;
+  max-width: 360px;
+  margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+  max-height: 60vh; overflow-y: auto; text-align: left;
+  letter-spacing: normal; text-transform: none; font-weight: 400;
+}
+.find-list[hidden] { display: none; }
+.find-list li { margin: 0; }
+.find-list button {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+  padding: 7px 10px; border: 0; border-radius: 5px; background: none;
+}
+.find-list button:hover, .find-list button:focus,
+.find-list li.is-on button { background: color-mix(in srgb, var(--mark) 9%, transparent); outline: none; }
+.find-list .hits { float: right; margin-left: 10px; font-size: 11.5px; color: var(--mute); }
+.find-none { padding: 8px 10px; font-family: var(--sans); font-size: 13.5px; color: var(--mute); }
+
+::highlight(upsee-find) { background: #ffe08a; color: #1f2328; }
+</style>
+<script>
+/* The installed copy has no pictures (they are online, so the download stays small): a picture that is not there goes with its caption,
+   and a line at the top says where the guide with pictures is. */
+document.addEventListener('error', function (e) {
+  var figure = e.target.tagName === 'IMG' && e.target.closest('figure');
+  if (!figure) return;
+  figure.hidden = true;
+  document.getElementById('noPictures').hidden = false;
+}, true);
+</script>
+</head>
+<body id="top">
+
+<p class="wordmark">
+  <img class="logo" src="images/upsee-64.png" alt="">
+  <!-- The drawn Upsee wordmark (assets/logo/upsee-wordmark-*.svg), inline so "ups" follows the page's light or dark ink;
+       "ee" keeps the brand cyan. The viewBox is the letters' body, tops to baseline, so it centres on the icon; the p hangs below it. -->
+  <svg class="wordmark-mark" viewBox="0 28.15 110.7 19.2" role="img" aria-label="Upsee">
+    <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="currentColor"><path d="M4.10 30.25 V37.75 A7.5 7.5 0 0 0 19.10 37.75 V30.25"/><path d="M27.90 30.25 V57.50"/><circle cx="35.40" cy="37.75" r="7.5"/><path d="M61.50 33.15 C60.00 31.25 58.25 30.25 56.05 30.25 C52.65 30.25 50.30 31.60 50.30 34.15 C50.30 36.85 52.85 37.00 56.05 37.75 C59.25 38.50 61.80 38.65 61.80 41.35 C61.80 43.90 59.45 45.25 56.05 45.25 C53.85 45.25 52.10 44.25 50.60 42.35"/></g>
+      <g stroke="#06B6D4"><path d="M69.20 37.75 H84.20 A7.5 7.5 0 1 0 82.01 43.05"/><path d="M91.60 37.75 H106.60 A7.5 7.5 0 1 0 104.41 43.05"/></g>
+    </g>
+  </svg>
+  <span class="byline">
+    <span class="byline-by">A</span><span class="byline-name">Markticulous</span><span class="byline-suffix">build</span>
+  </span>
+  <span class="ver" id="verChip"></span>
+  <span class="find">
+    <input type="search" id="findInput" class="find-input" autocomplete="off" spellcheck="false"
+           placeholder="Search the guide…" aria-label="Search the guide"
+           aria-controls="findList" aria-expanded="false">
+    <button type="button" class="find-clear" id="findClear" aria-label="Clear the search" hidden>&#10005;</button>
+    <ul class="find-list" id="findList" role="listbox" hidden></ul>
+  </span>
+</p>
+
+<!-- The tray tiles, drawn from assets/logo/upsee-small.svg and the colours of UpseeLogo.cs, so they need no picture files. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-own" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+    <linearGradient id="g-battery" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2410C"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="g-low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#991B1B"/><stop offset="1" stop-color="#EF4444"/></linearGradient>
+    <linearGradient id="g-none" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#9CA3AF"/></linearGradient>
+    <linearGradient id="g-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F0D0D"/><stop offset="1" stop-color="#5B1717"/></linearGradient>
+    <linearGradient id="g-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4D7C0F"/><stop offset="1" stop-color="#84CC16"/></linearGradient>
+    <mask id="gap-bottom"><rect width="64" height="64" fill="#fff"/><circle cx="52" cy="52" r="16" fill="#000"/></mask>
+    <mask id="gap-slash"><rect width="64" height="64" fill="#fff"/><path d="M16 16 L48 48" stroke="#000" stroke-width="13" stroke-linecap="round"/></mask>
+    <mask id="gap-top"><rect width="64" height="64" fill="#fff"/><circle cx="52" cy="12" r="16" fill="#000"/></mask>
+    <path id="plate" d="M3,0 H52 A12,12 0 0 1 64,12 V61 A3,3 0 0 1 61,64 H12 A12,12 0 0 1 0,52 V3 A3,3 0 0 1 3,0 Z"/>
+    <path id="glyph" d="M9 14 H55 V58 H9 Z M18.6 14 V6 H23.4 V14 M40.6 14 V6 H45.4 V14 M22.5 25 V37 A9.5 9.5 0 0 0 41.5 37 V25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <h1>User Guide</h1>
+    <p class="standfirst">Upsee watches the UPS (the battery backup) that your PC is plugged into. It shows what the UPS is doing, tells you when the power fails, keeps a history of outages and energy, and can turn the PC off safely before the battery is empty.</p>
+    <p class="standfirst">To find something in here, use the search box in the bar at the top: four letters or more. It lists the sections your word appears in and marks each place on the page; the &#10005; clears it. Once you are well down the page, an arrow at the bottom right takes you back to the top.</p>
+    <p class="standfirst" id="noPictures" hidden>To keep the download small, this copy has no pictures. The <a href="https://markticulous.com/support/guides/upsee/">guide with pictures</a> is online.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#what">What Upsee does</a></li>
+      <li><a href="#ups">Which UPSes work</a></li>
+      <li><a href="#install">Installing and the first start</a></li>
+      <li><a href="#tray">The tray icon and the notices</a></li>
+      <li><a href="#window">The main window</a></li>
+      <li><a href="#low">The low battery warning</a></li>
+      <li><a href="#actions">Outage actions</a></li>
+      <li><a href="#upspage">The UPS page: devices and price</a></li>
+      <li><a href="#icon">Hiding the Windows battery icon</a></li>
+      <li><a href="#settings">Other settings</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#uninstall">Uninstalling</a></li>
+      <li><a href="#privacy">Your privacy</a></li>
+      <li><a href="#support">Support Markticulous</a></li>
+      <li><a href="#wrong">If something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="what">
+      <h2 class="sec"><span class="n">01</span>What Upsee does</h2>
+      <p>Upsee sits in the tray, next to the clock, and reads the UPS over its USB cable. It:</p>
+      <ul>
+        <li><strong>shows</strong> whether you are on wall power or on the battery, how much power your equipment draws, how full the battery is, and how long it would last;</li>
+        <li><strong>tells you</strong> when the power fails, when it is back, and when the battery is low;</li>
+        <li><strong>keeps a history</strong> of outages, of the load, and of the energy used;</li>
+        <li><strong>puts the PC to sleep, hibernates it, or shuts it down</strong> in an outage, if you turn that on.</li>
+      </ul>
+      <div class="note">
+        <p class="lede">What it cannot do</p>
+        <p><strong>Upsee works only while it is running and you are signed in to Windows.</strong> A locked screen counts as signed in. At the sign-in screen after a restart, or after you sign out, Upsee does nothing.</p>
+        <p><strong>Upsee never sends commands to the UPS.</strong> It only reads it. It cannot silence its alarm, start its self-test, or switch its outlets off.</p>
+        <p><strong>Upsee does not turn the PC back on</strong> when the power returns.</p>
+      </div>
+      <p>Until you turn on the <a href="#actions">outage actions</a>, Upsee only watches and tells. What Windows does by itself on a low battery stays as it is, unless you <a href="#icon">hide the Windows battery icon</a>.</p>
+    </section>
+
+    <section id="ups">
+      <h2 class="sec"><span class="n">02</span>Which UPSes work</h2>
+      <p>Upsee reads any UPS that has a USB cable to the PC and follows the USB standard for power devices. If Windows shows a battery icon in the tray of a desktop PC when the UPS is plugged in by USB, the UPS follows it.</p>
+      <p><strong>It has been tried on one model only, a CyberPower CP850PFCLCD.</strong> For other makes, Upsee follows rules that the Network UPS Tools project worked out on real units, but nobody has checked them with Upsee yet. Compare the first readings with the display of your UPS before you rely on them.</p>
+      <p>Not every UPS reports everything. What yours does not report is left out; Upsee does not show it as zero.</p>
+      <p>With two UPSes connected, Upsee uses the first one it finds, and names it on the <strong>UPS</strong> page in Settings.</p>
+    </section>
+
+    <section id="install">
+      <h2 class="sec"><span class="n">03</span>Installing and the first start</h2>
+      <ol class="steps">
+        <li>Connect the UPS to the PC with its USB cable.</li>
+        <li>Run <strong>Upsee-win-Setup.exe</strong>. It installs Upsee for your Windows account only. If your PC does not have the .NET 10 Desktop Runtime from Microsoft yet, the setup fetches it, and Windows may ask for permission to install it.</li>
+        <li>If Windows says <em>Windows protected your PC</em>, choose <strong>More info</strong>, then <strong>Run anyway</strong>. Upsee is new and is not signed yet.</li>
+        <li>Click the Upsee icon in the tray to open the window. If you cannot see the icon, look under the <strong>^</strong> arrow with the other hidden icons. You can drag it from there onto the taskbar.</li>
+      </ol>
+      <p>From the first start, Upsee also starts with Windows, and a notice says so once. You can turn <strong>Start with Windows</strong> off in Settings, but then nothing watches the UPS after a restart until you open Upsee.</p>
+      <p>When you start Upsee yourself, a notice says that it is running and which UPS it is connected to. When it starts with Windows, it says nothing.</p>
+      <p>Two things are worth doing on the first day: turn on the <a href="#actions">outage actions</a> if you want the PC to look after itself, and enter the day the battery was fitted on the <a href="#battery">Battery</a> page.</p>
+    </section>
+
+    <section id="tray">
+      <h2 class="sec"><span class="n">04</span>The tray icon and the notices</h2>
+      <p>The icon shows the state of the UPS. Point at it to read the load, the time the battery would last, and, while the battery charges, the charge.</p>
+      <table class="ref tiles">
+        <thead><tr><th>Icon</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Blue icon"><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></svg></td><td><strong>On wall power.</strong> All is well.</td></tr>
+          <tr><td><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Blue icon with a green dot at the bottom right"><g><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></g><g class="is-lit"><circle cx="52" cy="52" r="16" fill="var(--paper)"/><circle cx="52" cy="52" r="12" fill="#22E53B"/></g></svg></td><td><strong>On wall power, and the battery is charging.</strong> The green dot blinks until the battery is full.</td></tr>
+          <tr><td><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Orange icon"><use href="#plate" fill="url(#g-battery)"/><use href="#glyph"/></svg></td><td><strong>On battery,</strong> or, on wall power, the UPS says that its battery is worn out.</td></tr>
+          <tr><td><div class="pairs"><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Red icon that blinks slowly"><use href="#plate" fill="url(#g-low)"/><use class="is-dark" href="#plate" fill="url(#g-dark)"/><use href="#glyph"/></svg><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Red icon that blinks fast"><use href="#plate" fill="url(#g-low)"/><use class="is-dark fast" href="#plate" fill="url(#g-dark)"/><use href="#glyph"/></svg></div></td><td><strong>Blinking: the battery is low.</strong> Slow at first, faster as the charge falls. See <a href="#low">The low battery warning</a>.</td></tr>
+          <tr><td><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Red icon that does not blink"><use href="#plate" fill="url(#g-low)"/><use href="#glyph"/></svg></td><td><strong>Still red: something is wrong with the UPS.</strong> It carries more than it is rated for, is too hot, or reports a fault.</td></tr>
+          <tr><td><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Pale icon"><use href="#plate" fill="url(#g-none)"/><use href="#glyph"/></svg></td><td><strong>No UPS found.</strong> See <a href="#wrong">If something goes wrong</a>.</td></tr>
+          <tr><td><div class="pairs"><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Blue icon with an orange dot that fades in and out"><g><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></g><g class="is-breathing"><circle cx="52" cy="12" r="16" fill="var(--paper)"/><circle cx="52" cy="12" r="12" fill="#FF9800"/></g></svg><svg class="tile" viewBox="0 0 64 64" role="img" aria-label="Blue icon with an orange dot that blinks"><g><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></g><g class="is-lit"><circle cx="52" cy="12" r="16" fill="var(--paper)"/><circle cx="52" cy="12" r="12" fill="#FF9800"/></g></svg></div></td><td><strong>An update.</strong> The orange dot fades in and out while the update downloads, and blinks once it is ready. It can show on any of the icons above.</td></tr>
+        </tbody>
+      </table>
+      <p>With animations turned off in Windows, nothing blinks; the dots stay lit.</p>
+      <p>A click opens the window. A right-click opens the menu: <strong>Open Upsee</strong>, <strong>Settings…</strong>, <strong>Quit</strong>, and <strong>Restart to update</strong> when an update is ready. With the keyboard, press <kbd>Win</kbd>+<kbd>B</kbd>, go to the icon with the arrow keys, and press <kbd>Enter</kbd>.</p>
+      <h3>Notices</h3>
+      <p>Upsee shows a Windows notice when something happens. A click on it opens the page that says more. A low battery has <a href="#lowwindow">a window of its own</a> instead.</p>
+      <figure class="scene" id="scene">
+        <div class="screen" role="img" aria-label="A drawing of an outage. The icon turns orange and a notice says: Power failed. Then the icon blinks red and the battery low window opens: Battery is low. Then the icon is blue with a green dot and a notice says: Power is back.">
+          <div class="toast part p2"><small>Upsee</small><svg viewBox="0 0 64 64"><use href="#plate" fill="url(#g-low)" transform="translate(4 4) scale(.875)"/><path mask="url(#gap-slash)" d="M26 12.5 V21 M38 12.5 V21 M20 21 H44 V28 A12 12 0 0 1 20 28 Z M32 40 V51.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16 L48 48" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Power failed</b>Running on battery, about 16 minutes left.</span></div>
+          <div class="lowwin part p3">
+            <div class="lowbrand"><img src="images/upsee-64.png" width="16" height="16" alt=""><svg class="lowword" viewBox="0 28.15 110.7 19.2"> <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"> <g stroke="currentColor"><path d="M4.10 30.25 V37.75 A7.5 7.5 0 0 0 19.10 37.75 V30.25"/><path d="M27.90 30.25 V57.50"/><circle cx="35.40" cy="37.75" r="7.5"/><path d="M61.50 33.15 C60.00 31.25 58.25 30.25 56.05 30.25 C52.65 30.25 50.30 31.60 50.30 34.15 C50.30 36.85 52.85 37.00 56.05 37.75 C59.25 38.50 61.80 38.65 61.80 41.35 C61.80 43.90 59.45 45.25 56.05 45.25 C53.85 45.25 52.10 44.25 50.60 42.35"/></g> <g stroke="#06B6D4"><path d="M69.20 37.75 H84.20 A7.5 7.5 0 1 0 82.01 43.05"/><path d="M91.60 37.75 H106.60 A7.5 7.5 0 1 0 104.41 43.05"/></g> </g> </svg></div>
+            <div class="lowtop"><svg viewBox="0 0 64 64"><use href="#plate" fill="url(#g-low)" transform="translate(4 4) scale(.875)"/><g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17 H49 V53 H15 Z M22.2 17 V11 H25.8 V17 M38.2 17 V11 H41.8 V17"/><path class="is-line" d="M22.5 45.5 H41.5"/></g></svg><div><b>Battery is low</b><span>40%, about 8 minutes left</span></div></div>
+            <div class="lowbar"><i style="width:40%"></i></div>
+            <p>Save your work. The outage actions are off, so Upsee does not turn the PC off.</p>
+            <div class="lowbtns"><i>Snooze 2 minutes</i><i>Mute voice</i></div>
+          </div>
+          <div class="toast part p4"><small>Upsee</small><svg viewBox="0 0 64 64"><use href="#plate" fill="url(#g-back)" transform="translate(4 4) scale(.875)"/><path d="M26 12.5 V21 M38 12.5 V21 M20 21 H44 V28 A12 12 0 0 1 20 28 Z M32 40 V51.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Power is back</b>It was out for 9m:20s.</span></div>
+          <div class="taskbar">
+            <svg class="tile part p1" viewBox="0 0 64 64"><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></svg>
+            <svg class="tile part p2" viewBox="0 0 64 64"><use href="#plate" fill="url(#g-battery)"/><use href="#glyph"/></svg>
+            <svg class="tile part p3" viewBox="0 0 64 64"><use href="#plate" fill="url(#g-low)"/><use class="is-dark" style="animation-duration:1s" href="#plate" fill="url(#g-dark)"/><use href="#glyph"/></svg>
+            <svg class="tile part p4" viewBox="0 0 64 64"><g><use href="#plate" fill="url(#g-own)"/><use href="#glyph"/></g><g class="is-lit"><circle cx="52" cy="52" r="16" fill="#202020"/><circle cx="52" cy="52" r="12" fill="#22E53B"/></g></svg>
+          </div>
+        </div>
+        <figcaption>An outage in 20 seconds, as a drawing. <button type="button" id="scenePause">Pause</button></figcaption>
+      </figure>
+      <dl class="defs">
+        <dt>Power failed</dt>
+        <dd>The UPS runs on its battery. The notice says about how long the battery lasts.</dd>
+        <dt>Power is back</dt>
+        <dd>How long it was out.</dd>
+        <dt>Overload</dt>
+        <dd>The UPS carries more than it is rated for. Move something to an outlet without battery, or to the wall.</dd>
+        <dt>UPS disconnected</dt>
+        <dd>Upsee has not seen the UPS over USB for 10 seconds.</dd>
+        <dt>The UPS reports a fault, The UPS is too hot, Replace the UPS battery</dt>
+        <dd>Warnings of the UPS itself. Not every UPS sends them.</dd>
+      </dl>
+      <p>Windows hides notices while <strong>Do not disturb</strong> is on.</p>
+    </section>
+
+    <section id="window">
+      <h2 class="sec"><span class="n">05</span>The main window</h2>
+      <p>Four pages are at the left. <strong>Settings</strong> and <strong>User Guide</strong> are below them. Closing the window does not stop Upsee; it stays in the tray.</p>
+
+      <h3 id="overview">Overview</h3>
+      <figure>
+        <picture>
+          <source srcset="images/overview-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/overview.webp" width="948" height="888" alt="The Overview page on wall power: a card with a green plug and the words On mains, cards for the load in watts, the runtime, the battery charge, and the input and output voltage, a graph of the load over the last 15 minutes, and the last outage">
+        </picture>
+        <figcaption>Overview on wall power, with made-up equipment.</figcaption>
+      </figure>
+      <p>The card at the top says <strong>On mains</strong> (wall power), <strong>On battery</strong>, <strong>Battery is low</strong>, <strong>Overload</strong>, or <strong>No UPS found</strong>. The small <strong>i</strong> beside the name of the UPS lists what the UPS says about itself, such as its rated power and the voltages at which it switches to its battery.</p>
+      <dl class="defs">
+        <dt>Load</dt>
+        <dd>What your equipment on the battery outlets draws now, and how much that is of what the UPS can carry.</dd>
+        <dt>Runtime</dt>
+        <dd>How long the battery would last at this load. The UPS works this out itself, and it jumps when the load changes, so take it as a rough figure.</dd>
+        <dt>Battery charge</dt>
+        <dd>How full the battery is. While it charges, the card at the top says when it will be full, once Upsee has seen how fast the charge rises. That can take a while the first time.</dd>
+        <dt>Input voltage and Output voltage</dt>
+        <dd>What comes from the wall, and what the UPS gives to your equipment.</dd>
+      </dl>
+      <figure>
+        <picture>
+          <source srcset="images/overview-battery-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/overview-battery.webp" width="948" height="888" alt="The Overview page during an outage: a card with a crossed-out plug and the words On battery, with the time since the power failed, and cards that show the runtime left and the battery charge at 74 percent">
+        </picture>
+        <figcaption>In an outage, the card says since when.</figcaption>
+      </figure>
+
+      <h3 id="outages">Outages</h3>
+      <p>One line for each event, the newest first: when it started, how long it lasted, the lowest charge, and how it ended. Click a column header to sort.</p>
+      <figure>
+        <picture>
+          <source srcset="images/outages-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/outages.webp" width="948" height="888" alt="The Outages page: a list of outages, a boost, and an overload, each with its start, duration, lowest charge, and how it ended">
+        </picture>
+        <figcaption>The outage history.</figcaption>
+      </figure>
+      <dl class="defs">
+        <dt>Outage</dt>
+        <dd>The UPS ran on its battery. This also happens when the lights stay on: the UPS switches over when the voltage from the wall is too low or too high.</dd>
+        <dt>Boost</dt>
+        <dd>The voltage from the wall was low, and the UPS raised it without using its battery.</dd>
+        <dt>Overload</dt>
+        <dd>The UPS carried more than it is rated for.</dd>
+      </dl>
+      <p>A duration that begins with <em>at least</em> means that the PC was off or asleep when the power came back, so Upsee did not see the end.</p>
+
+      <h3 id="power">Power</h3>
+      <p>Graphs of the load and of the input voltage for a day, a week, a month, or a year. Move with the arrows, or click the date for a calendar. Point at a graph to read a value.</p>
+      <figure>
+        <picture>
+          <source srcset="images/power-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/power.webp" width="948" height="888" alt="The Power page for one day: cards for the energy, its cost, the average load, and the highest load, and below them a graph of the load and a graph of the input voltage, with a gap where the PC slept">
+        </picture>
+        <figcaption>A day of made-up readings. The gap is where the PC slept.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Energy</strong> is what your equipment used in the time shown beside it. It is an estimate, so it says <em>about</em>. It counts only what is on the battery outlets, and only while the PC is on; it is not the energy of your whole home.</li>
+        <li><strong>Cost</strong> appears once you enter your <a href="#price">electricity price</a>. The price you have now is used for every period, past ones too.</li>
+      </ul>
+      <p>Upsee keeps one reading a minute for 30 days, and a summary of every hour for good.</p>
+
+      <h3 id="battery">Battery</h3>
+      <p>The battery of a UPS wears out; the lead-acid batteries in most of them usually last three to five years. The UPS does not say how old its battery is, so click <strong>Set date…</strong> and enter the day it was fitted. After three years a line reminds you to plan for a new one. Click <strong>Change date…</strong> after you replace the battery.</p>
+      <figure>
+        <picture>
+          <source srcset="images/battery-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/battery.webp" width="948" height="888" alt="The Battery page: the day the battery was installed and its age, and a list of longer outages with the load, how long the battery ran, and the charge it used">
+        </picture>
+        <figcaption>The age of the battery, and what longer outages used of it.</figcaption>
+      </figure>
+      <p>Below it are the outages of 5 minutes or more since that day. As a battery ages, an outage of the same length and load uses more of its charge.</p>
+    </section>
+
+    <section id="low">
+      <h2 class="sec"><span class="n">06</span>The low battery warning</h2>
+      <p>While the PC is on battery, Upsee warns you when the battery is low. It then does three things: the tray icon turns red and blinks, <a href="#lowwindow">a window opens</a> at the lower right of the screen, and a voice says <em>Battery low</em>. In English it adds about how many minutes are left.</p>
+      <p>The warning begins at whichever of these comes first:</p>
+      <table class="ref wrap">
+        <thead><tr><th>Outage actions</th><th>The warning begins at</th></tr></thead>
+        <tbody>
+          <tr><td>On</td><td>10 points above the charge at which Upsee acts: 40 percent, unless you change that charge. Or about 8 minutes left; earlier if you let Upsee act at more than 5 minutes left.</td></tr>
+          <tr><td>Off</td><td>30 percent, or about 8 minutes left.</td></tr>
+        </tbody>
+      </table>
+      <p>If you turned on the actions without <strong>The battery is at</strong>, the charge is 30 percent too. A low reading must last 30 seconds, because a single one can be wrong. When the UPS itself says that its charge is low, the warning begins at once.</p>
+      <p><strong>The icon blinks faster as the charge falls:</strong> about once every two seconds at first, and twice a second at 5 percent or less.</p>
+      <h3 id="lowwindow">The battery low window</h3>
+      <figure>
+        <picture>
+          <source srcset="images/low-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/low.webp" width="357" height="223" alt="The battery low window: the charge and the minutes left, a bar with a mark at the charge where Upsee acts, what Upsee does, and the buttons Snooze 2 minutes and Mute voice">
+        </picture>
+        <figcaption>The battery low window, with the outage actions on.</figcaption>
+      </figure>
+      <p>It stands above other windows and never takes the keyboard, so what you type still goes to your program. It is not a Windows notice, so <strong>Do not disturb</strong> does not hide it. It shows the charge, about how many minutes are left, and what Upsee does. With the <a href="#actions">outage actions</a> on, it says when Upsee puts the PC to sleep, hibernates it, or shuts it down, and the mark on the bar is the charge at which Upsee acts.</p>
+      <dl class="defs">
+        <dt>Snooze 2 minutes</dt>
+        <dd>Hides the window for 2 minutes. The icon keeps blinking. At 10 percent the window comes back once, also from a snooze.</dd>
+        <dt>Mute voice</dt>
+        <dd>Silences the voice for the rest of this outage, also in the middle of a sentence. The next outage has it again. <strong>Unmute voice</strong> undoes it. When <strong>Say when the battery is low</strong> is not ticked, the button says <strong>Voice is off</strong>.</dd>
+      </dl>
+      <p>The window goes by itself when the power is back. It makes way for the countdown of an outage action, and returns if you cancel the countdown.</p>
+      <p><strong>The voice speaks twice at most in an outage:</strong> as the warning begins, and again at 10 percent. It also speaks while the PC is locked. It does not change the volume, so you do not hear it when the sound is off.</p>
+      <h3 id="voice">The voice</h3>
+      <p>In <strong>Settings</strong>, <strong>General</strong>, <strong>Say when the battery is low</strong> is ticked from the start. Untick it, and Upsee makes no sound for a low battery; the icon and the window stay. <strong>Play</strong> lets you hear the voice.</p>
+      <p>Upsee uses a voice that Windows has, in the language of Windows where Upsee knows the words and your PC has a voice for it. Otherwise it speaks English. The words in other languages have not been checked by native speakers. On a PC without such a voice, a warning sound plays instead. You can add voices in the settings of Windows, under <strong>Time &amp; language</strong>, <strong>Speech</strong>.</p>
+    </section>
+
+    <section id="actions">
+      <h2 class="sec"><span class="n">07</span>Outage actions</h2>
+      <p>Upsee can turn the PC off for you in an outage, before the battery is empty. This is off until you turn it on: open <strong>Settings</strong>, <strong>Outage actions</strong>, and tick <strong>Act when the power is out</strong>.</p>
+      <figure>
+        <picture>
+          <source srcset="images/settings-actions-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-actions.webp" width="848" height="897" alt="The Outage actions page in Settings: Act when the power is out is ticked, and under it are cards named When, Action, Run first, Test, and Windows">
+        </picture>
+        <figcaption>The page after it is turned on, as it comes.</figcaption>
+      </figure>
+      <h3>When</h3>
+      <p>Tick what should count. Upsee acts on whichever comes first.</p>
+      <dl class="defs">
+        <dt>The battery is at 30% or less</dt>
+        <dd>Ticked from the start.</dd>
+        <dt>The battery lasts 5 minutes or less</dt>
+        <dd>Ticked from the start. <span data-sp="grayed">Grayed</span> when your UPS does not report a runtime.</dd>
+        <dt>The PC has been on battery for 5 minutes</dt>
+        <dd>Not ticked from the start. Use it to save the battery for a second outage.</dd>
+      </dl>
+      <p>A low reading must last 30 seconds. The low battery warning of the UPS itself always counts, whatever is ticked. Do not set the numbers too low: the countdown takes a minute, your program may take another, and turning the PC off takes time too.</p>
+      <h3>Action</h3>
+      <table class="ref">
+        <thead><tr><th>Action</th><th>What happens to your work</th></tr></thead>
+        <tbody>
+          <tr><td>Hibernate</td><td>Your open programs are saved to the disk and the PC turns off. They come back when you turn it on again. This is chosen from the start, and is the safest choice for a long outage.</td></tr>
+          <tr><td>Sleep</td><td>Your work stays in memory, which needs a little power all the time. <strong>If the outage lasts longer than the battery, unsaved work is lost.</strong> Good for short outages only. Upsee cannot do anything more while the PC sleeps.</td></tr>
+          <tr><td>Shut down</td><td>Programs are closed, <strong>and unsaved work in them is lost.</strong></td></tr>
+        </tbody>
+      </table>
+      <p>An action that your PC cannot do is <span data-sp="grayed">grayed</span>.</p>
+      <h3>Run first</h3>
+      <p>You can name a program or a script that runs before the countdown, for example one that saves something. Upsee waits for it up to 60 seconds, or the time you set. Then it goes on, whether the program has finished or not.</p>
+      <h3 id="countdown">The countdown, and how to cancel</h3>
+      <p>Before Upsee acts, a window counts down from 60 seconds.</p>
+      <figure>
+        <picture>
+          <source srcset="images/countdown-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/countdown.webp" width="428" height="197" alt="The countdown window: Upsee will hibernate the PC in 58 seconds, the reason below it, and the buttons Hibernate now and Cancel">
+        </picture>
+        <figcaption>The countdown. The button at the left does not wait.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>If the power returns,</strong> the countdown closes by itself and nothing happens.</li>
+        <li><strong>Cancel,</strong> <kbd>Esc</kbd>, or closing the window stops Upsee <strong>for the rest of this outage</strong>. It does not ask again, so save your work and turn the PC off yourself in time.</li>
+        <li><strong>If you do nothing,</strong> Upsee acts at zero.</li>
+      </ul>
+      <p>If you turn the PC on again while the power is still out, Upsee can act again, with a new countdown.</p>
+      <h3>Trying it</h3>
+      <p><strong>Test</strong> runs your program and shows the countdown, but the PC stays on. Do this once after you change something. No need to pull a plug.</p>
+      <h3>Windows</h3>
+      <p>The last card says what Windows does by itself when the battery is nearly empty. It is your safety net while Upsee is not running. Do not turn it off.</p>
+    </section>
+
+    <section id="upspage">
+      <h2 class="sec"><span class="n">08</span>The UPS page: devices and price</h2>
+      <p>Open <strong>Settings</strong>, <strong>UPS</strong>. At the top is the UPS that Upsee found.</p>
+      <figure>
+        <picture>
+          <source srcset="images/settings-ups-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-ups.webp" width="848" height="897" alt="The UPS page in Settings: the name of the UPS, the card Electricity price, the card On the battery outlets with a list of devices and their watts, and the card Windows system tray">
+        </picture>
+        <figcaption>The UPS page, with made-up devices and a made-up price.</figcaption>
+      </figure>
+      <h3>Rated watts</h3>
+      <p>This box shows only when the UPS does not say how many watts it can carry. Enter the number from its label (watts, not VA), and Upsee shows the load in watts, the energy, and the cost.</p>
+      <h3 id="price">Electricity price</h3>
+      <p>Optional. With a price, the <a href="#power">Power</a> page also shows what the energy cost.</p>
+      <p>Where bills print a small unit, such as cents or pence, there are two boxes: one for the small unit, and one for the whole one. Type in either, and the other follows: 14.2 cents is the same as 0.142 dollars. In countries whose bills use the main unit only, there is one box. The currency is the one in the region settings of Windows.</p>
+      <p>If a price looks as if it was typed in the wrong box, a line says so and offers the right one, such as <em>Use 14.2¢</em>. It only warns; you can keep your price. If you change to another currency in Windows, Upsee asks for the price again.</p>
+      <p><strong>Not sure what you pay?</strong> There are two ways to find out:</p>
+      <ul>
+        <li><strong>Work it out from my bill…</strong> asks for the total and the kWh on your bill, which is quickest, or for each price on it, with tax and rebates. It shows the price for a kWh and how it got there. <strong>Use this price</strong> puts it in the box.</li>
+        <li><strong>Find my price</strong> opens a page in your browser with the prices of your electricity company, if you typed its name, or of your country.</li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="images/price-bill-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/price-bill.webp" width="468" height="510" alt="The window Price from your bill, filled in with a total, the electricity used, and the fixed charges, and the price for a kWh worked out below them">
+        </picture>
+        <figcaption>A price from a made-up bill.</figcaption>
+      </figure>
+      <p>The price is an average. Prices that change with the time of day are not followed.</p>
+      <h3>On the battery outlets</h3>
+      <p>A list for your own overview of what is plugged into the outlets with battery. <strong>Add</strong> a device; pick it from the list, which also has what Windows found on this PC, or type your own. <strong>Search the web</strong> looks for its watts in your browser. The line beside the buttons compares what all of it can draw with what the UPS can carry. The list also shows on <strong>Overview</strong>.</p>
+      <p>If only one device is left without watts, Upsee works them out: the average load of the last 24 hours less the watts of all the others. The figure stands in the list with a ≈ in front. It is right only when everything on the battery outlets is listed, and best when the watts are what the devices really draw, from a plug-in meter, not the most they can draw, from a label.</p>
+      <p>The list changes nothing in the figures: the load, the energy, and the cost come from what the UPS measures.</p>
+    </section>
+
+    <section id="icon">
+      <h2 class="sec"><span class="n">09</span>Hiding the Windows battery icon</h2>
+      <p>Windows treats a UPS on USB as a battery and shows its own battery icon in the tray. If you do not want two icons, Upsee can hide that one: tick <strong>Hide the Windows battery icon</strong> at the bottom of <strong>Settings</strong>, <strong>UPS</strong>.</p>
+      <div class="note warn">
+        <p class="lede">What it costs</p>
+        <p><strong>Windows then sees no battery and does nothing when the battery runs low.</strong> Upsee is the only thing left that protects the PC, and only while it is running and you are signed in.</p>
+        <p>If you are not sure, leave the icon where it is. Nothing else in Upsee depends on it.</p>
+      </div>
+      <h3>How to hide it</h3>
+      <ol class="steps">
+        <li>Turn on the <a href="#actions">outage actions</a> first. Until then the box is <span data-sp="grayed">grayed</span>, and a line under it has a link that opens them.</li>
+        <li>Tick the box while the power is on. Windows asks for an administrator, because Upsee gives the UPS another Windows driver.</li>
+        <li>The icon goes after a few seconds. If Windows needs a restart to finish, a line says so.</li>
+      </ol>
+      <p>The box is also <span data-sp="grayed">grayed</span> when your UPS does not report an outage by itself, because Upsee would then notice it too late. Hiding the icon has been tried on Windows 11 only.</p>
+      <p>The tick shows what Windows has, not what you chose once. If Windows ever brings its battery driver back, the tick is gone, and you can set it again.</p>
+      <p><strong>Keep Start with Windows on.</strong> With the icon hidden and Upsee not started, nothing protects the PC.</p>
+      <h3 id="showicon">How to bring it back</h3>
+      <p>Untick the box, and say yes to Windows. If you turned the outage actions off while the icon was hidden, an amber bar on the <strong>Outage actions</strong> page warns you; <strong>Show it again</strong> in that bar does the same.</p>
+      <h3 id="quit">When you quit</h3>
+      <p>If you choose <strong>Quit</strong> while the icon is hidden, Upsee asks first, in front of everything else on the screen:</p>
+      <ul>
+        <li><strong>Show icon and quit</strong> brings the icon and the low battery action of Windows back, then quits. Windows asks for an administrator. The UPS must be connected.</li>
+        <li><strong>Quit anyway</strong> leaves the PC without protection until you start Upsee again.</li>
+        <li><strong>Cancel</strong> or <kbd>Esc</kbd> keeps Upsee running.</li>
+      </ul>
+      <p><strong>Nothing can warn you when Upsee is ended in Task Manager.</strong> It is gone at once, and with the icon hidden the PC is then without protection.</p>
+      <h3 id="devmgr">Do not use Device Manager for this</h3>
+      <p>Turning the UPS off in Device Manager also makes the icon go, but it is no way to hide it: Windows and Upsee then both lose the UPS, and nothing sees an outage. If you did this, turn the device on again there.</p>
+    </section>
+
+    <section id="settings">
+      <h2 class="sec"><span class="n">10</span>Other settings</h2>
+      <p>Every change in Settings applies at once. There is no Save button. A typed number or price applies when you press <kbd>Enter</kbd> or leave the box.</p>
+      <figure>
+        <picture>
+          <source srcset="images/settings-general-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-general.webp" width="848" height="897" alt="The General page in Settings with the cards Startup, Battery low, and Updates">
+        </picture>
+        <figcaption>The General page.</figcaption>
+      </figure>
+      <dl class="defs">
+        <dt>General</dt>
+        <dd><strong>Start with Windows</strong>, <a href="#voice">the voice</a>, and <a href="#updates">updates</a>.</dd>
+        <dt>Appearance</dt>
+        <dd><strong>Follow Windows</strong> (as it comes), <strong>Light</strong>, or <strong>Dark</strong>.</dd>
+        <dt>About</dt>
+        <dd>The version, <strong>Open data folder</strong>, the release notes, and the support section.</dd>
+      </dl>
+      <figure>
+        <picture>
+          <source srcset="images/settings-about-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/settings-about.webp" width="848" height="897" alt="The About page in Settings: the Upsee icon and name, the button Open data folder, the Support section, and the Credits">
+        </picture>
+        <figcaption>The About page.</figcaption>
+      </figure>
+      <p>The square button at the top right of the main window gives the window its best size; a right-click only <span data-sp="centers">centers</span> it. Times and dates in Upsee follow the format of Windows, with 12 or 24 hours.</p>
+    </section>
+
+    <section id="updates">
+      <h2 class="sec"><span class="n">11</span>Updates</h2>
+      <p>Upsee looks for an update once a day, downloads it, and installs it when none of its windows are open. It restarts by itself, which takes a few seconds, and a notice says which version you now have. Your settings and history are kept.</p>
+      <p><strong>An update never goes in during an outage,</strong> during a countdown, or during a test. If one is ready, it waits until the power is back.</p>
+      <p>All of this is on the <strong>General</strong> page in Settings:</p>
+      <ul>
+        <li><strong>Check now</strong> looks at once. When an update is ready, the same button reads <strong>Restart to update</strong>, and the tray menu has the same item. It is <span data-sp="grayed">grayed</span> in an outage.</li>
+        <li>Untick <strong>Update automatically</strong>, and Upsee looks only when you press <strong>Check now</strong> and installs only when you press <strong>Restart to update</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="uninstall">
+      <h2 class="sec"><span class="n">12</span>Uninstalling</h2>
+      <p>Uninstall Upsee in the settings of Windows, under <strong>Apps</strong>.</p>
+      <p><strong>If you hid the Windows battery icon, Windows asks one question. Say yes.</strong> It gives the UPS its battery driver back, so that Windows sees the battery again and acts when it runs low. If the icon was not hidden, there is no question.</p>
+      <h3 id="saidno">If you said no</h3>
+      <p>Then Windows still sees no battery, and nothing protects the PC. To put it right:</p>
+      <ol class="steps">
+        <li>Install Upsee again. Your settings are still there.</li>
+        <li>Open <strong>Settings</strong>, <strong>UPS</strong>, and untick <strong>Hide the Windows battery icon</strong>. If the outage actions are off, you can also click <strong>Show it again</strong> on the <strong>Outage actions</strong> page. Say yes to Windows.</li>
+        <li>When the battery icon is back, uninstall Upsee.</li>
+      </ol>
+      <h3>What stays</h3>
+      <p>Your settings and history stay in <code>%APPDATA%\Upsee</code>, so that a later install has them. If you do not want them, open that folder from <strong>About</strong>, <strong>Open data folder</strong> before you uninstall, and delete it afterwards.</p>
+      <p><strong>The copy without an installer:</strong> show the battery icon again and turn <strong>Start with Windows</strong> off before you delete its folder. Nothing can do it afterwards.</p>
+    </section>
+
+    <section id="privacy">
+      <h2 class="sec"><span class="n">13</span>Your privacy</h2>
+      <p>Your readings, history, and settings stay on your PC. Upsee has no account, no ads, and no tracking. It goes online for these things only:</p>
+      <ul>
+        <li><strong>Updates.</strong> It asks GitHub whether there is a newer version, and downloads it.</li>
+        <li><strong>Pages you open with a button or a link.</strong> They open in your browser. <strong>Find my price</strong> sends the name of your electricity company, if you typed one, and your country to Google; for some countries it opens an official page instead. <strong>Search the web</strong> sends the maker, the model, and the kind of the device to Google.</li>
+        <li><strong>The Ko-fi check,</strong> only if you ask for it. It sends a scrambled form (a hash) of your email address, and nothing else.</li>
+      </ul>
+      <p>If the Ko-fi check finds you, Upsee also writes a small file that the other Markticulous apps on your PC can read, so that they do not ask you again. It does not hold your email address.</p>
+    </section>
+
+    <section id="support">
+      <h2 class="sec"><span class="n">14</span>Support Markticulous</h2>
+      <p>Upsee is made by one person who cares about the details. It will always be free. If it gives you peace of mind, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>. Here is <a href="https://markticulous.github.io/support/?app=upsee">why these apps are made</a>.</p>
+      <p>After three outages Upsee may show a card that asks for your support. It comes at most a few times, a long time apart, and never in an outage. The tray menu then has the item <strong>Support Markticulous</strong> too.</p>
+      <p>If you have already supported, say so on the <strong>About</strong> page. Upsee can check the email address you used on Ko-fi, or you can skip the check. As a thank you, you can pick a small picture that sits beside the version number.</p>
+    </section>
+
+    <section id="wrong">
+      <h2 class="sec"><span class="n">15</span>If something goes wrong</h2>
+      <dl class="defs">
+        <dt id="noups">Upsee says "No UPS found"</dt>
+        <dd>Check that the USB cable of the UPS is in the PC; the power cable alone is not enough. Try another USB port, without a hub. Upsee finds the UPS by itself once Windows does. If it does not, check in Device Manager that the UPS is not turned off (see <a href="#devmgr">Do not use Device Manager for this</a>). Some UPSes have a USB port that only charges phones, or do not follow the standard that Upsee reads.</dd>
+        <dt id="noruntime">There is no runtime</dt>
+        <dd>Your UPS does not report one. In <a href="#actions">Outage actions</a>, use the charge or the time on battery instead.</dd>
+        <dt>The load shows a percentage but no watts</dt>
+        <dd>Your UPS does not say how many watts it can carry. Enter them in <strong>Settings</strong>, <strong>UPS</strong>, <strong>Rated watts</strong>.</dd>
+        <dt id="noicon">The Windows battery icon is missing, though it is no longer hidden</dt>
+        <dd>The taskbar can miss that the battery is back. Sign out of Windows and in again.</dd>
+        <dt>"Hide the Windows battery icon" is <span data-sp="grayed">grayed</span></dt>
+        <dd>Point at it: a tooltip says why. Most often the outage actions are off.</dd>
+        <dt>Upsee did not act in an outage</dt>
+        <dd>Check that <strong>Act when the power is out</strong> is ticked, that Upsee was running, and that you were signed in. After <strong>Cancel</strong>, Upsee does nothing more in that outage.</dd>
+        <dt>The voice says nothing</dt>
+        <dd>Press <strong>Play</strong> in <strong>Settings</strong>, <strong>General</strong>. If you hear nothing, turn up the volume. If <strong>Play</strong> is <span data-sp="grayed">grayed</span>, Windows has no voice that Upsee can use.</dd>
+        <dt>I cannot find the tray icon</dt>
+        <dd>Look under the <strong>^</strong> arrow next to the clock. If it is not there, start Upsee from the Start menu.</dd>
+        <dt>Upsee cannot save its history</dt>
+        <dd>The disk is full, or something has locked the data folder. Upsee keeps the readings in memory and tries again every 15 minutes.</dd>
+        <dt>Something else</dt>
+        <dd>Tell us in an <a href="https://github.com/markticulous/Upsee/issues">issue on GitHub</a>. Name the model of the UPS, but leave out its serial number. The file <code>error.log</code> in the data folder can help. Read it before you share it: it can hold the names of folders on your PC.</dd>
+      </dl>
+    </section>
+  </main>
+
+</div>
+
+<footer class="colophon">
+  <div class="colophon-in">
+    <span>Upsee, a UPS monitor for Windows.</span>
+    <span class="tm">Microsoft and Windows are trademarks of the Microsoft group of companies. CyberPower and other names are trademarks of their owners. Upsee is not made, endorsed, or supported by them.</span>
+    <a href="https://markticulous.github.io/support/?app=upsee" target="_blank" rel="noopener">Support Markticulous</a>
+    <a class="totop" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<button type="button" class="uptop" id="upTop" aria-label="Back to the top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V6"/><path d="M5.5 12.5 12 6l6.5 6.5"/>
+  </svg>
+</button>
+
+<script>
+/* Regional spelling (brand bible rule B5.3). Upsee opens this page with ?region=CA, UK or US; the words marked data-sp are
+   swapped to that region's spelling. Opened without a region (the copy on the web), the browser language chooses with the
+   same rule as the app's Spelling.RegionOf: -CA is Canada, any other en- except en-US is UK, anything else is US. */
+(function () {
+  var words = { /* key (the US spelling): US, UK, Canada */
+    grayed: ['grayed', 'greyed', 'greyed'],
+    centers: ['centers', 'centres', 'centres']
+  };
+  var m = /[?&]region=(CA|UK|US)/i.exec(location.search), region;
+  if (m) region = m[1].toUpperCase();
+  else {
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    region = /-CA$/i.test(lang) ? 'CA' : (/^en-/i.test(lang) && !/-US$/i.test(lang)) ? 'UK' : 'US';
+  }
+  var col = region === 'UK' ? 1 : region === 'CA' ? 2 : 0;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sp]'), function (el) {
+    var row = words[el.getAttribute('data-sp')];
+    if (!row) return;
+    var w = row[col];
+    el.textContent = /^[A-Z]/.test(el.textContent) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  });
+})();
+</script>
+<script src="version.js"></script>
+<script>
+/* The version chip. The app build writes version.js beside this page (it is committed, so the
+   source copy shows it too); if it is missing, the chip stays empty. */
+(function () {
+  var v = window.UPSEE_VERSION;
+  if (v) document.getElementById('verChip').textContent = 'v' + v + (v.indexOf('0.') === 0 ? ' beta' : '');
+})();
+</script>
+
+<script>
+/* Keep the contents list showing where you are. */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  var targets = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    map[el.id] = a;
+    targets.push(el);
+  });
+  if (!targets.length || !window.IntersectionObserver) return;
+
+  var here = null;
+  function mark(el) {
+    if (here === el) return;
+    if (here) map[here.id].classList.remove('is-here');
+    here = el;
+    if (here) map[here.id].classList.add('is-here');
+  }
+
+  var seen = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var at = seen.indexOf(e.target);
+      if (e.isIntersecting && at === -1) seen.push(e.target);
+      else if (!e.isIntersecting && at !== -1) seen.splice(at, 1);
+    });
+    if (!seen.length) {
+      if ((window.scrollY || document.documentElement.scrollTop) < 8) mark(targets[0]);
+      return;
+    }
+    mark(seen.slice().sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    })[0]);
+  }, { rootMargin: '-10% 0px -70% 0px' });
+
+  mark(targets[0]);
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+
+<script>
+(function () {
+  var button = document.getElementById('scenePause'), scene = document.getElementById('scene');
+  button.addEventListener('click', function () {
+    var paused = scene.classList.toggle('paused');
+    button.textContent = paused ? 'Play' : 'Pause';
+  });
+}());
+</script>
+
+<script>
+/* Search the guide: the whole text, four characters or more. Every match is
+   marked in place with the Custom Highlight API; where that is missing the
+   search still lists sections and simply does not mark. */
+(function () {
+  var box = document.getElementById('findInput');
+  var list = document.getElementById('findList');
+  var clear = document.getElementById('findClear');
+  if (!box || !list) return;
+
+  var MIN = 4, MAX = 14;
+  var canMark = typeof Highlight === 'function' && window.CSS && CSS.highlights;
+
+  var parts = [];
+  Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function (sec) {
+    var h = sec.querySelector('h2.sec');
+    if (!h) return;
+    var n = h.querySelector('.n');
+    var name = (n ? h.textContent.slice(n.textContent.length) : h.textContent).trim();
+    parts.push({ el: sec, head: h, name: name, hay: sec.textContent.toLowerCase() });
+  });
+
+  var shown = [], at = -1;
+
+  function unmark() {
+    if (!canMark) return;
+    try { CSS.highlights.delete('upsee-find'); } catch (e) { /* nothing to clear */ }
+  }
+
+  function mark(q) {
+    if (!canMark) return;
+    var root = document.querySelector('.shell') || document.body;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest('script, style, .find, .screen')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var ranges = [], node;
+    while ((node = walk.nextNode())) {
+      var hay = node.nodeValue.toLowerCase();
+      var from = 0, hit;
+      while ((hit = hay.indexOf(q, from)) !== -1) {
+        var r = document.createRange();
+        r.setStart(node, hit);
+        r.setEnd(node, hit + q.length);
+        ranges.push(r);
+        from = hit + q.length;
+      }
+    }
+    if (!ranges.length) { unmark(); return; }
+    var hl = new Highlight();
+    ranges.forEach(function (r) { hl.add(r); });
+    CSS.highlights.set('upsee-find', hl);
+  }
+
+  /* Under the box, wherever the sticky bar has put it. */
+  function placeList() {
+    if (list.hidden) return;
+    var r = box.getBoundingClientRect();
+    var w = Math.max(200, Math.min(360, window.innerWidth - 16));
+    var left = Math.min(r.right - w, window.innerWidth - w - 8);
+    list.style.left = Math.round(Math.max(8, left)) + 'px';
+    list.style.top = Math.round(r.bottom + 6) + 'px';
+    list.style.width = w + 'px';
+    list.style.maxHeight = Math.max(120, window.innerHeight - r.bottom - 20) + 'px';
+  }
+
+  function close() {
+    list.hidden = true;
+    list.innerHTML = '';
+    box.setAttribute('aria-expanded', 'false');
+    shown = []; at = -1;
+  }
+
+  function go(part) {
+    close();
+    box.blur();
+    part.head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + part.el.id);
+  }
+
+  function pick(i) {
+    var was = list.querySelector('li.is-on');
+    if (was) was.className = '';
+    at = i;
+    if (at < 0) return;
+    var li = list.children[at];
+    if (li) { li.className = 'is-on'; li.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  function count(hay, q) {
+    var n = 0, from = 0, hit;
+    while ((hit = hay.indexOf(q, from)) !== -1) { n++; from = hit + q.length; }
+    return n;
+  }
+
+  function draw() {
+    var raw = box.value.trim();
+    if (clear) clear.hidden = raw.length === 0;
+
+    var q = raw.toLowerCase();
+    if (q.length < MIN) { close(); unmark(); return; }
+
+    mark(q);
+
+    shown = [];
+    parts.forEach(function (p) {
+      var n = count(p.hay, q);
+      if (n) shown.push({ part: p, n: n });
+    });
+    shown.sort(function (a, b) { return b.n - a.n; });
+    shown = shown.slice(0, MAX);
+
+    list.innerHTML = '';
+    if (!shown.length) {
+      var none = document.createElement('li');
+      none.className = 'find-none';
+      none.textContent = 'Nothing in the guide says ' + raw;
+      list.appendChild(none);
+      list.hidden = false;
+      box.setAttribute('aria-expanded', 'true');
+      placeList();
+      at = -1;
+      return;
+    }
+
+    shown.forEach(function (row) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var hits = document.createElement('span');
+      hits.className = 'hits';
+      hits.textContent = row.n === 1 ? 'once' : row.n + ' times';
+      b.appendChild(hits);
+      b.appendChild(document.createTextNode(row.part.name));
+      b.addEventListener('click', function () { go(row.part); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    box.setAttribute('aria-expanded', 'true');
+    placeList();
+    pick(0);
+  }
+
+  function wipe() {
+    box.value = '';
+    if (clear) clear.hidden = true;
+    close();
+    unmark();
+    box.focus();
+  }
+
+  box.addEventListener('input', draw);
+  box.addEventListener('focus', draw);
+  if (clear) clear.addEventListener('click', wipe);
+
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { wipe(); return; }
+    if (!shown.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); pick((at + 1) % shown.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pick((at - 1 + shown.length) % shown.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[at]) go(shown[at].part); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.find')) close();
+  });
+
+  window.addEventListener('scroll', placeList, { passive: true });
+  window.addEventListener('resize', placeList);
+}());
+</script>
+
+<script>
+/* Back to the top: a fixed, eased-out trip however far down you are.
+   Reduced-motion users get the jump. */
+(function () {
+  var btn = document.getElementById('upTop');
+  if (!btn) return;
+
+  // The trip takes longer the further it goes (700 ms to 1.4 s), so the slow-down into the top is always seen (Mark, 2026-10-27).
+  var duration = function (from) { return Math.min(1400, Math.max(700, 500 + from / 10)); };
+  var SHOW_AT = function () { return window.innerHeight * 1.5; };
+  var still = function () {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  // The button never enters the footer: once the footer scrolls into view it rides 24px above it (Mark, 2026-10-27).
+  var footer = document.querySelector('footer.colophon');
+  var GAP = 24, base = null;
+  function measure() { btn.style.bottom = ''; base = parseFloat(getComputedStyle(btn).bottom) || 0; }
+  function sync() {
+    btn.classList.toggle('is-on', window.scrollY > SHOW_AT());
+    if (!footer) return;
+    if (base === null) measure();
+    var above = window.innerHeight - footer.getBoundingClientRect().top + GAP;
+    btn.style.bottom = Math.max(base, above) + 'px';
+  }
+
+  var run = null;
+  function toTop() {
+    if (run) cancelAnimationFrame(run);
+    var from = window.scrollY, MS = duration(from);
+    if (from <= 0) return;
+    if (still()) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    var t0 = (window.performance && performance.now) ? performance.now() : null;
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / MS);
+      var e = 1 - Math.pow(1 - k, 5);   // quintic ease-out: fast away, a long soft glide to a stop at the top
+      window.scrollTo({ top: Math.round(from * (1 - e)), behavior: 'instant' });
+      if (k < 1) { run = requestAnimationFrame(step); return; }
+      run = null;
+      if (history.replaceState) history.replaceState(null, '', '#top');
+    };
+    run = requestAnimationFrame(step);
+  }
+
+  btn.addEventListener('click', toTop);
+  var foot = document.querySelector('.totop');
+  if (foot) foot.addEventListener('click', function (e) { e.preventDefault(); toTop(); });
+
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', function () { measure(); sync(); });
+  sync();
+}());
+</script>
+</body>
+</html>

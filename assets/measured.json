@@ -394,6 +394,72 @@
         "U3": "Watchee watching the camera with its windows closed: processor time per minute, and memory reserved.",
         "T1": "Once a day Watchee makes a timelapse of the day from 1,440 pictures: processor time and peak memory."
       }
+    },
+    {
+      "id": "upsee",
+      "name": "Upsee",
+      "version": "0.9.0",
+      "measuredUtc": "2026-12-30T00:20:45Z",
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "os": "Windows 11 (build 26300)",
+      "testing": {
+        "automatedHours": 9,
+        "byHandHours": 3,
+        "until": "2026-12-30"
+      },
+      "rows": [
+        {
+          "row": "S1",
+          "value": "2.56 MB (2,685,007 bytes, 7,800,753 spare)",
+          "target": "10 MB or less",
+          "pass": true
+        },
+        {
+          "row": "R1",
+          "value": "2.5 ms (runs: 2.5, 2.4, 2.5)",
+          "target": "10 ms or less",
+          "pass": true
+        },
+        {
+          "row": "R3",
+          "value": "62.9 MB (runs: 62.9, 60.7, 63.1)",
+          "target": "80 MB or less",
+          "pass": true
+        },
+        {
+          "row": "U1",
+          "value": "51.9 ms (runs: 51.9, 61.3, 50.6)",
+          "target": "150 ms or less (large window)",
+          "pass": true
+        },
+        {
+          "row": "U2",
+          "value": "45.8 ms (runs: 43.3, 35.9, 46.3, 45.8, 46.1)",
+          "target": "50 ms or less",
+          "pass": true
+        },
+        {
+          "row": "G2",
+          "value": "55.2 MB",
+          "target": "110 MB or less",
+          "pass": true
+        },
+        {
+          "row": "G3",
+          "value": "1.9 MB (runs: 2.7, 1.8, 1.9)",
+          "target": "2 MB or less",
+          "pass": true
+        },
+        {
+          "row": "U3",
+          "value": "0.21 ms (worst 0.40; 19.4 ms by the clock)",
+          "target": "1 ms or less",
+          "pass": true
+        }
+      ],
+      "rowNotes": {
+        "U3": "Upsee asks the UPS for its readings while it runs. This is the processor time of one reading."
+      }
     }
   ]
 }
