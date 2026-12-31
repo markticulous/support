@@ -64,10 +64,10 @@
 
   <main>
     <h1>Upsee Privacy Policy</h1>
-    <p class="updated">Last updated: December 30, 2026</p>
+    <p class="updated">Last updated: January 1, 2027</p>
 
     <div class="short">
-      <p><strong>In short:</strong> Upsee collects nothing about you. It has no telemetry, no ads, no account, and no cloud. Your settings and the history of your UPS stay on your PC. The only things it sends over the internet are a once-a-day check for new versions of Upsee and, if you choose it, the supporter check.</p>
+      <p><strong>In short:</strong> Upsee collects nothing about you. It has no telemetry, no ads, no account, and no cloud. Your settings and the history of your UPS stay on your PC. The only things it sends over the internet are a once-a-day check for new versions of Upsee, a request for the list of known electricity plans if you use prices by time of day, and, if you choose it, the supporter check.</p>
     </div>
 
     <div class="card">
@@ -82,7 +82,7 @@
 
     <div class="card">
       <h2>What Upsee keeps on your PC</h2>
-      <p>Your settings, your list of devices, your price of electricity, and the history of load, voltage, and outages are in <code>%AppData%\Upsee</code>. They are never shared. Uninstalling Upsee leaves this folder in place, so you can delete it yourself or keep it.</p>
+      <p>Your settings, your list of devices, your prices of electricity, and the history of load, voltage, and outages are in <code>%AppData%\Upsee</code>. They are never shared. Uninstalling Upsee leaves this folder in place, so you can delete it yourself or keep it.</p>
       <p>Upsee reads your UPS over its USB cable, including its model and serial number, to show them to you. When you add a device to your list, Upsee can suggest the name of this PC, its monitors, and its printers, which it reads from Windows. All of that stays on your PC.</p>
       <p>When the supporter check finds your email, Upsee also writes a small shared file, <code>%LocalAppData%\Markticulous\supporter.json</code>, that holds only that you are a supporter, the date of the check, and the supporter mark you chose (never your email), so that the other Markticulous apps on your PC can thank you without asking again. Uninstalling Upsee leaves this file, because the other apps use it.</p>
     </div>
@@ -91,6 +91,7 @@
       <h2>What goes over the network</h2>
       <ul>
         <li><strong>The update check.</strong> Once a day, Upsee asks GitHub whether a newer Upsee is available, and downloads it if there is one. It sends nothing about you, your UPS, or your energy use. With <strong>Update automatically</strong> turned off, it asks only when you click <strong>Check now</strong>.</li>
+        <li><strong>The list of electricity plans,</strong> only if you use prices by time of day. When you open the plan window, and every 30 days while your plan is one from the list, Upsee gets the newest list from its page on GitHub. It is always the whole list for all countries, so it says nothing about where you live or which plan you have. Your prices are never sent.</li>
         <li><strong>The supporter check,</strong> only if you choose it. Upsee sends a scrambled version (a SHA-256 hash) of the email you typed to support.markticulous.com and receives a yes or no. It never sends the email itself.</li>
         <li><strong>Pages you open with a button or a link</strong> open in your web browser. <strong>Find my price</strong> searches Google with the name of your electricity company, if you typed one, and your country; for some countries it opens an official page instead. <strong>Search the web</strong> searches Google for the maker, model, and kind of the device you are adding.</li>
       </ul>
