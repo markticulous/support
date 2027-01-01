@@ -501,6 +501,7 @@ document.addEventListener('error', function (e) {
       <li><a href="#low">The low battery warning</a></li>
       <li><a href="#actions">Outage actions</a></li>
       <li><a href="#upspage">The UPS page: devices and price</a></li>
+      <li><a href="#timeprices">Prices by time of day</a></li>
       <li><a href="#icon">Hiding the Windows battery icon</a></li>
       <li><a href="#settings">Other settings</a></li>
       <li><a href="#updates">Updates</a></li>
@@ -543,7 +544,7 @@ document.addEventListener('error', function (e) {
       <h2 class="sec"><span class="n">03</span>Installing and the first start</h2>
       <ol class="steps">
         <li>Connect the UPS to the PC with its USB cable.</li>
-        <li>Run <strong>Upsee-win-Setup.exe</strong>. It installs Upsee for your Windows account only. If your PC does not have the .NET 10 Desktop Runtime from Microsoft yet, the setup fetches it, and Windows may ask for permission to install it.</li>
+        <li>Run <strong>Upsee-win-Setup.exe</strong>. It installs Upsee for your Windows account only. If your PC does not have the .NET 10 Desktop Runtime from Microsoft yet, the setup asks to fetch it: click <strong>Install</strong>. Pressing <kbd>Enter</kbd> there cancels the setup. Windows may ask for permission, and this step can take a few minutes.</li>
         <li>If Windows says <em>Windows protected your PC</em>, choose <strong>More info</strong>, then <strong>Run anyway</strong>. Upsee is new and is not signed yet.</li>
         <li>Click the Upsee icon in the tray to open the window. If you cannot see the icon, look under the <strong>^</strong> arrow with the other hidden icons. You can drag it from there onto the taskbar.</li>
       </ol>
@@ -667,7 +668,7 @@ document.addEventListener('error', function (e) {
       </figure>
       <ul>
         <li><strong>Energy</strong> is what your equipment used in the time shown beside it. It is an estimate, so it says <em>about</em>. It counts only what is on the battery outlets, and only while the PC is on; it is not the energy of your whole home.</li>
-        <li><strong>Cost</strong> appears once you enter your <a href="#price">electricity price</a>. The price you have now is used for every period, past ones too.</li>
+        <li><strong>Cost</strong> appears once you enter your <a href="#price">electricity price</a>. With one price, the price you have now is used for every period, past ones too. With <a href="#timeprices">prices by time of day</a>, past days keep the prices and hours they had, and a card <strong>Cost by price</strong> shows what each price came to.</li>
       </ul>
       <p>Upsee keeps one reading a minute for 30 days, and a summary of every hour for good.</p>
 
@@ -724,7 +725,7 @@ document.addEventListener('error', function (e) {
       <figure>
         <picture>
           <source srcset="images/settings-actions-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-actions.webp" width="848" height="897" alt="The Outage actions page in Settings: Act when the power is out is ticked, and under it are cards named When, Action, Run first, Test, and Windows">
+          <img src="images/settings-actions.webp" width="848" height="982" alt="The Outage actions page in Settings: Act when the power is out is ticked, and under it are cards named When, Action, Run first, Test, and Windows">
         </picture>
         <figcaption>The page after it is turned on, as it comes.</figcaption>
       </figure>
@@ -778,14 +779,14 @@ document.addEventListener('error', function (e) {
       <figure>
         <picture>
           <source srcset="images/settings-ups-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-ups.webp" width="848" height="897" alt="The UPS page in Settings: the name of the UPS, the card Electricity price, the card On the battery outlets with a list of devices and their watts, and the card Windows system tray">
+          <img src="images/settings-ups.webp" width="848" height="982" alt="The UPS page in Settings: the name of the UPS, the card Electricity price, the card On the battery outlets with a list of devices and their watts, and the card Windows system tray">
         </picture>
         <figcaption>The UPS page, with made-up devices and a made-up price.</figcaption>
       </figure>
       <h3>Rated watts</h3>
       <p>This box shows only when the UPS does not say how many watts it can carry. Enter the number from its label (watts, not VA), and Upsee shows the load in watts, the energy, and the cost.</p>
       <h3 id="price">Electricity price</h3>
-      <p>Optional. With a price, the <a href="#power">Power</a> page also shows what the energy cost.</p>
+      <p>Optional. With a price, the <a href="#power">Power</a> page also shows what the energy cost. There are two choices: <strong>One price</strong>, described here, or <strong>Prices by time of day</strong>, for a plan whose price changes with the hour, the day, or the season (see <a href="#timeprices">Prices by time of day</a>). Upsee keeps your one price while you use the other choice.</p>
       <p>Where bills print a small unit, such as cents or pence, there are two boxes: one for the small unit, and one for the whole one. Type in either, and the other follows: 14.2 cents is the same as 0.142 dollars. In countries whose bills use the main unit only, there is one box. The currency is the one in the region settings of Windows.</p>
       <p>If a price looks as if it was typed in the wrong box, a line says so and offers the right one, such as <em>Use 14.2¢</em>. It only warns; you can keep your price. If you change to another currency in Windows, Upsee asks for the price again.</p>
       <p><strong>Not sure what you pay?</strong> There are two ways to find out:</p>
@@ -800,15 +801,97 @@ document.addEventListener('error', function (e) {
         </picture>
         <figcaption>A price from a made-up bill.</figcaption>
       </figure>
-      <p>The price is an average. Prices that change with the time of day are not followed.</p>
+      <p>With <strong>One price</strong>, the price is an average over the whole day.</p>
       <h3>On the battery outlets</h3>
       <p>A list for your own overview of what is plugged into the outlets with battery. <strong>Add</strong> a device; pick it from the list, which also has what Windows found on this PC, or type your own. <strong>Search the web</strong> looks for its watts in your browser. The line beside the buttons compares what all of it can draw with what the UPS can carry. The list also shows on <strong>Overview</strong>.</p>
       <p>If only one device is left without watts, Upsee works them out: the average load of the last 24 hours less the watts of all the others. The figure stands in the list with a ≈ in front. It is right only when everything on the battery outlets is listed, and best when the watts are what the devices really draw, from a plug-in meter, not the most they can draw, from a label.</p>
       <p>The list changes nothing in the figures: the load, the energy, and the cost come from what the UPS measures.</p>
     </section>
 
+    <section id="timeprices">
+      <h2 class="sec"><span class="n">09</span>Prices by time of day</h2>
+      <p>If your electricity plan charges more at some hours than at others, open <strong>Settings</strong>, <strong>UPS</strong>, and pick <strong>Prices by time of day</strong> on the card <strong>Electricity price</strong>. The first time, a window for your plan opens. <strong>Cancel</strong> there brings you back to <strong>One price</strong>.</p>
+
+      <h3 id="pricecard">The price card</h3>
+      <figure>
+        <picture>
+          <source srcset="images/price-card-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/price-card.webp" width="848" height="982" alt="The UPS page in Settings with Prices by time of day chosen: the name of the plan, the line that starts with Now, a strip of the 24 hours of today in three shades, and a legend with the names of the prices">
+        </picture>
+        <figcaption>The price card, with a made-up plan and made-up prices.</figcaption>
+      </figure>
+      <ul>
+        <li>At the top is the name of your plan, or <strong>My own hours</strong>. <strong>Change electricity plan…</strong> opens the plan window again. Where Upsee has ready-made plans for your country, a small <strong>i</strong> in a circle beside <strong>Prices by time of day</strong> says so. While you use one price, a line under it, and one on the <strong>Power</strong> page, lead to the plans: <strong>Choose a plan</strong>.</li>
+        <li>The line under it starts with <strong>Now:</strong> and gives the price of this moment for a kWh, and until when it holds. It ends the price with <em>with everything</em> when other charges, tax, or a rebate are part of it.</li>
+        <li>The strip shows the 24 hours of today, each in the <span data-sp="color">color</span> of its price. Point at it to read the hours and the name. The legend under it names every price of your plan, also one that no hour of today has.</li>
+      </ul>
+
+      <h3 id="planwindow">The plan window</h3>
+      <figure>
+        <picture>
+          <source srcset="images/price-plan-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/price-plan.webp" width="628" height="908" alt="The window Prices by time of day, filled in for Ontario time-of-use: the province, the plan to start from, the date the prices count from, three prices with other charges and tax, the hours of weekdays and weekends as strips, and the holidays">
+        </picture>
+        <figcaption>The plan window. The prices here are made up.</figcaption>
+      </figure>
+      <p><strong>Upsee knows hours, never prices.</strong> Its list holds some plans with fixed hours in Canada, the United States, Australia, the United Kingdom, and New Zealand. Choosing one fills in the price names, the seasons, the hours, and the holidays. You type the prices, from your bill.</p>
+      <ol class="steps">
+        <li>If the list has plans for your country, choose your <strong>Province</strong> or <strong>State</strong>, and your <strong>Company</strong> (in Australia, your <strong>Network</strong>). Not every country needs both.</li>
+        <li>Under <strong>Start from</strong>, pick your plan. If it is not there, pick <strong>My own hours</strong>. If you already typed prices or changed hours, Upsee asks before it replaces them.</li>
+        <li>Type each price for a kWh under <strong>Prices for a kWh</strong>, with two decimals at most. A price of 0 is fine, for free hours. <strong>Add a price</strong> makes room for up to six, and the cross removes a price that no hour uses.</li>
+        <li>Fill in <strong>Other charges</strong> (added to every price for each kWh, such as delivery), <strong>Tax</strong>, and <strong>Rebate</strong>. Leave empty what your bill does not have. Beside each price, Upsee shows what it comes to <em>with everything</em>.</li>
+        <li>Look over the hours, and press <strong>Save and use this plan</strong>. The button is <span data-sp="grayed">grayed</span> while nothing was changed, and until every price that an hour uses is typed; point at it to read why.</li>
+        <li>If you close the window with changes that are not saved, Upsee asks first: <strong>Save</strong>, <strong>Do not save</strong>, or <strong>Keep editing</strong>.</li>
+      </ol>
+
+      <h3 id="since">Prices since</h3>
+      <p>The date your prices count from. Days before the first date have no price, so their cost cannot be worked out; <strong>Change this date…</strong> in the list moves it. When your company changes its prices, choose <strong>New prices from a date…</strong>: the prices and hours are copied to that date, you change what is new, and earlier days keep the old ones. <strong>Remove these prices</strong> takes one of the dates out again.</p>
+
+      <h3 id="hours">Seasons and hours</h3>
+      <p><strong>Weekdays</strong> and <strong>Weekends</strong> each have their own 24 hours. A plan with seasons has a tab for each; <strong>Add a season</strong> or <strong>Change the dates</strong> sets the day each one begins.</p>
+      <ul>
+        <li><strong>By mouse:</strong> press a price above, then drag over its hours. The row of the price you are setting has a light tint and a thin frame, the same frame as the hours under the pointer.</li>
+        <li><strong>By keyboard:</strong> <kbd>Tab</kbd> to a row of hours. The arrows, <kbd>Home</kbd>, and <kbd>End</kbd> move, <kbd>Shift</kbd> with the arrows selects, and <kbd>1</kbd> to <kbd>6</kbd> set the price.</li>
+        <li>Tick <strong>Half hours</strong> for a plan that changes at half past the hour. It is ticked by itself, and <span data-sp="grayed">grayed</span>, when an hour has two prices. Upsee keeps energy by the hour, so such an hour is charged half at each.</li>
+        <li><strong>Holidays</strong> have the weekend hours. The row shows when weekends differ from weekdays. <strong>Add a date</strong> adds one, and a click on a date removes it. Only dates from today on are shown; earlier ones are kept for past days.</li>
+      </ul>
+
+      <h3 id="costbyprice">Cost by price</h3>
+      <p>On the <a href="#power">Power</a> page, the card <strong>Cost by price</strong> shows a bar and a table with, for each price: its price for a kWh, the energy used at it, and the cost. The word <em>changed</em> beside a price means that some of the energy in the period was at another price.</p>
+      <figure>
+        <picture>
+          <source srcset="images/price-power-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/price-power.webp" width="948" height="888" alt="The Power page for one day with prices by time of day: under the cards for energy, cost, and load, the card Cost by price with a bar in three shades and a table of the three prices with their energy and cost">
+        </picture>
+        <figcaption>Made-up readings and made-up prices.</figcaption>
+      </figure>
+      <p>If a part of the period has no price, for example days before your first date, the page says <strong>No price for a part of this period.</strong> with a link <strong>Change electricity plan…</strong></p>
+
+      <h3 id="newhours">When a plan changes</h3>
+      <p>Upsee keeps its list of plans up to date. When there is something new for your plan, a line appears on the price card:</p>
+      <ul>
+        <li><strong>… has new hours from</strong> a date, with the link <strong>Use the new hours</strong>. It opens the plan window with new prices from that date and the new hours; your prices are carried over by their names. There is no such line if you changed the seasons or hours yourself.</li>
+        <li><strong>… has holidays for</strong> a year, with the link <strong>Add them</strong>. It adds them to your dates.</li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="images/price-offer-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/price-offer.webp" width="848" height="982" alt="The UPS page in Settings with a line on the price card: Ontario time-of-use has new hours from a date, and the link Use the new hours">
+        </picture>
+        <figcaption>The offer of new hours, made up for this picture.</figcaption>
+      </figure>
+      <p>Nothing counts until you press <strong>Save and use this plan</strong>.</p>
+
+      <h3 id="nottimeprices">What Upsee does not do</h3>
+      <ul>
+        <li><strong>It does not get any prices.</strong> You type them, and you change them when your bill does.</li>
+        <li><strong>Nothing changes by itself.</strong> New hours and holidays are only offered.</li>
+        <li>Plans with a price that follows the market by the hour, or with a price that depends on how much you use in a month, are not followed. Upsee sees only what is plugged into the UPS.</li>
+      </ul>
+    </section>
+
     <section id="icon">
-      <h2 class="sec"><span class="n">09</span>Hiding the Windows battery icon</h2>
+      <h2 class="sec"><span class="n">10</span>Hiding the Windows battery icon</h2>
       <p>Windows treats a UPS on USB as a battery and shows its own battery icon in the tray. If you do not want two icons, Upsee can hide that one: tick <strong>Hide the Windows battery icon</strong> at the bottom of <strong>Settings</strong>, <strong>UPS</strong>.</p>
       <div class="note warn">
         <p class="lede">What it costs</p>
@@ -829,7 +912,7 @@ document.addEventListener('error', function (e) {
       <h3 id="quit">When you quit</h3>
       <p>If you choose <strong>Quit</strong> while the icon is hidden, Upsee asks first, in front of everything else on the screen:</p>
       <ul>
-        <li><strong>Show icon and quit</strong> brings the icon and the low battery action of Windows back, then quits. Windows asks for an administrator. The UPS must be connected.</li>
+        <li><strong>Restore icon and quit</strong> brings the icon and the low battery action of Windows back, then quits. Windows asks for an administrator. The UPS must be connected.</li>
         <li><strong>Quit anyway</strong> leaves the PC without protection until you start Upsee again.</li>
         <li><strong>Cancel</strong> or <kbd>Esc</kbd> keeps Upsee running.</li>
       </ul>
@@ -839,12 +922,12 @@ document.addEventListener('error', function (e) {
     </section>
 
     <section id="settings">
-      <h2 class="sec"><span class="n">10</span>Other settings</h2>
+      <h2 class="sec"><span class="n">11</span>Other settings</h2>
       <p>Every change in Settings applies at once. There is no Save button. A typed number or price applies when you press <kbd>Enter</kbd> or leave the box.</p>
       <figure>
         <picture>
           <source srcset="images/settings-general-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-general.webp" width="848" height="897" alt="The General page in Settings with the cards Startup, Battery low, and Updates">
+          <img src="images/settings-general.webp" width="848" height="982" alt="The General page in Settings with the cards Startup, Battery low, and Updates">
         </picture>
         <figcaption>The General page.</figcaption>
       </figure>
@@ -859,7 +942,7 @@ document.addEventListener('error', function (e) {
       <figure>
         <picture>
           <source srcset="images/settings-about-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-about.webp" width="848" height="897" alt="The About page in Settings: the Upsee icon and name, the button Open data folder, the Support section, and the Credits">
+          <img src="images/settings-about.webp" width="848" height="982" alt="The About page in Settings: the Upsee icon and name, the button Open data folder, the Support section, and the Credits">
         </picture>
         <figcaption>The About page.</figcaption>
       </figure>
@@ -867,7 +950,7 @@ document.addEventListener('error', function (e) {
     </section>
 
     <section id="updates">
-      <h2 class="sec"><span class="n">11</span>Updates</h2>
+      <h2 class="sec"><span class="n">12</span>Updates</h2>
       <p>Upsee looks for an update once a day, downloads it, and installs it when none of its windows are open. It restarts by itself, which takes a few seconds, and a notice says which version you now have. Your settings and history are kept.</p>
       <p><strong>An update never goes in during an outage,</strong> during a countdown, or during a test. If one is ready, it waits until the power is back.</p>
       <p>All of this is on the <strong>General</strong> page in Settings:</p>
@@ -878,7 +961,7 @@ document.addEventListener('error', function (e) {
     </section>
 
     <section id="uninstall">
-      <h2 class="sec"><span class="n">12</span>Uninstalling</h2>
+      <h2 class="sec"><span class="n">13</span>Uninstalling</h2>
       <p>Uninstall Upsee in the settings of Windows, under <strong>Apps</strong>.</p>
       <p><strong>If you hid the Windows battery icon, Windows asks one question. Say yes.</strong> It gives the UPS its battery driver back, so that Windows sees the battery again and acts when it runs low. If the icon was not hidden, there is no question.</p>
       <h3 id="saidno">If you said no</h3>
@@ -894,10 +977,11 @@ document.addEventListener('error', function (e) {
     </section>
 
     <section id="privacy">
-      <h2 class="sec"><span class="n">13</span>Your privacy</h2>
+      <h2 class="sec"><span class="n">14</span>Your privacy</h2>
       <p>Your readings, history, and settings stay on your PC. Upsee has no account, no ads, and no tracking. It goes online for these things only:</p>
       <ul>
         <li><strong>Updates.</strong> It asks GitHub whether there is a newer version, and downloads it.</li>
+        <li><strong>The list of electricity plans.</strong> If you use <a href="#timeprices">prices by time of day</a>, Upsee gets the newest list of known plans from its page on GitHub when you open the plan window, and once in 30 days while you use a plan from the list. It always gets the whole list, so nothing says where you live or which plan you have.</li>
         <li><strong>Pages you open with a button or a link.</strong> They open in your browser. <strong>Find my price</strong> sends the name of your electricity company, if you typed one, and your country to Google; for some countries it opens an official page instead. <strong>Search the web</strong> sends the maker, the model, and the kind of the device to Google.</li>
         <li><strong>The Ko-fi check,</strong> only if you ask for it. It sends a scrambled form (a hash) of your email address, and nothing else.</li>
       </ul>
@@ -905,14 +989,14 @@ document.addEventListener('error', function (e) {
     </section>
 
     <section id="support">
-      <h2 class="sec"><span class="n">14</span>Support Markticulous</h2>
+      <h2 class="sec"><span class="n">15</span>Support Markticulous</h2>
       <p>Upsee is made by one person who cares about the details. It will always be free. If it gives you peace of mind, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>. Here is <a href="https://markticulous.github.io/support/?app=upsee">why these apps are made</a>.</p>
       <p>After three outages Upsee may show a card that asks for your support. It comes at most a few times, a long time apart, and never in an outage. The tray menu then has the item <strong>Support Markticulous</strong> too.</p>
       <p>If you have already supported, say so on the <strong>About</strong> page. Upsee can check the email address you used on Ko-fi, or you can skip the check. As a thank you, you can pick a small picture that sits beside the version number.</p>
     </section>
 
     <section id="wrong">
-      <h2 class="sec"><span class="n">15</span>If something goes wrong</h2>
+      <h2 class="sec"><span class="n">16</span>If something goes wrong</h2>
       <dl class="defs">
         <dt id="noups">Upsee says "No UPS found"</dt>
         <dd>Check that the USB cable of the UPS is in the PC; the power cable alone is not enough. Try another USB port, without a hub. Upsee finds the UPS by itself once Windows does. If it does not, check in Device Manager that the UPS is not turned off (see <a href="#devmgr">Do not use Device Manager for this</a>). Some UPSes have a USB port that only charges phones, or do not follow the standard that Upsee reads.</dd>
@@ -963,7 +1047,8 @@ document.addEventListener('error', function (e) {
 (function () {
   var words = { /* key (the US spelling): US, UK, Canada */
     grayed: ['grayed', 'greyed', 'greyed'],
-    centers: ['centers', 'centres', 'centres']
+    centers: ['centers', 'centres', 'centres'],
+    color: ['color', 'colour', 'colour']
   };
   var m = /[?&]region=(CA|UK|US)/i.exec(location.search), region;
   if (m) region = m[1].toUpperCase();
