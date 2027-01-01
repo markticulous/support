@@ -66,7 +66,7 @@
 
   <main>
     <h1>Backee Privacy Policy</h1>
-    <p class="updated">Last updated: October 29, 2026</p>
+    <p class="updated">Last updated: January 1, 2027</p>
 
     <div class="short">
       <p><strong>In short:</strong> Backee collects nothing about you. It has no servers, no accounts, no analytics, and no ads. Your files go only to the places you choose to back them up, and the sign-ins and passwords you give Backee stay on your PC.</p>
@@ -87,6 +87,7 @@
       <p>Backee keeps the following on your own computer, so that it can do its job:</p>
       <ul>
         <li>Your backup settings, the history of backups and restores, and a log, in <code>C:\ProgramData\Backee</code>.</li>
+        <li>For backups to OneDrive, Google Drive, or S3-compatible storage: a copy of the backup's folder lists (the names, sizes, and dates of the files in it), also in <code>C:\ProgramData\Backee</code>, so that Backee does not ask the cloud for them on every run. For an encrypted backup, this copy is encrypted too. It is deleted when no backup uses that place any more.</li>
         <li>Your personal settings, such as the theme, in <code>%LocalAppData%\Backee</code>.</li>
         <li>The encryption passwords, cloud access keys, and cloud sign-ins you enter. These are protected by Windows (DPAPI) and can be read only by the Backee service on that PC. They are never shown again and never leave your computer, except when they are used to sign in to the service you chose.</li>
       </ul>
