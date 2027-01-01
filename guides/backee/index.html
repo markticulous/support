@@ -485,7 +485,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <tbody>
           <tr><td>OK</td><td>The last backup worked. Green.</td></tr>
           <tr><td>Running or a percentage</td><td>A backup is running now. A bar shows how far it has got.</td></tr>
-          <tr><td>Finishing</td><td>Every file has been read. Backee is saving the new version, then cleaning up old versions; the tile says which. On a cloud destination this can take a few minutes, and the bar keeps moving until it is done.</td></tr>
+          <tr><td>Finishing</td><td>Every file has been read. Backee is saving the new version, then cleaning up old versions; the tile says which. On a cloud destination this can take a few minutes the first time and about once a week, when Backee reads its folder lists back from the backup: the tile then counts them, such as “Checking folders: 120 of 322”.</td></tr>
           <tr><td>New</td><td>The backup has never run. <span data-sp="gray">Grey</span>.</td></tr>
           <tr><td>Waiting</td><td>It cannot start yet, for example because the backup drive is unplugged or the battery is low. The tile says why. Amber. Click the label to open the details in Activity.</td></tr>
           <tr><td>Warnings</td><td>It finished, but some files were skipped. Amber. Click the label to open the details in Activity.</td></tr>
@@ -512,26 +512,30 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h2 class="sec"><span class="n">03</span>The tray icon</h2>
       <p>The Backee icon sits in the tray, next to the clock. <strong>Left-click</strong> it to open the main window. <strong>Right-click</strong> it to open its menu.</p>
       <figure>
-        <img src="images/tray-menu.webp" alt="The tray menu with Back up all now, Open Backee, Pause all backups, Settings and Close tray icon">
+        <img src="images/tray-menu.webp" alt="The tray menu with a status line, Open Backee, Back up all now, Pause all backups, Settings, and Close tray icon">
         <figcaption>The tray menu. The first line says what Backee is doing.</figcaption>
       </figure>
       <dl class="defs">
         <dt>The first line</dt>
         <dd>A short status, such as <strong>Your files are protected</strong> or <strong>Backing up Documents</strong>. It is only a label. You cannot click it.</dd>
-        <dt>Back up all now</dt>
-        <dd>Starts every backup that is not already running.</dd>
+        <dt>Restart to update</dt>
+        <dd>Shown only while an update is ready. It installs the update at once (see <a href="#install">Installing and updating</a>).</dd>
         <dt>Open Backee</dt>
         <dd>Opens the main window.</dd>
+        <dt>Back up all now</dt>
+        <dd>Starts every backup that is not already running.</dd>
         <dt>Pause all backups</dt>
         <dd>Opens a small list: <strong>For 1 hour</strong>, <strong>Until tomorrow</strong>, or <strong>Until I resume</strong>. Pausing needs an administrator, so Windows asks once for permission.</dd>
         <dt>Resume backups</dt>
         <dd>Replaces <strong>Pause all backups</strong> while backups are paused.</dd>
         <dt>Settings&hellip;</dt>
         <dd>Opens the Settings window.</dd>
-        <dt>&hearts; Support Markticulous&hellip;</dt>
+        <dt>&hearts; Support Markticulous</dt>
         <dd>Appears only after Backee has been useful for a while (see <a href="#support">Support Markticulous</a>).</dd>
         <dt>Close tray icon</dt>
         <dd>Closes the icon and the window. Backee asks first. The service keeps running, so your backups still run as scheduled. Start Backee again whenever you want to look at them.</dd>
+        <dt>The version</dt>
+        <dd>The last line, in small <span data-sp="gray">grey</span> letters, is the version of Backee on this PC. It is only a label.</dd>
       </dl>
       <h3>What the <span data-sp="colors">colours</span> mean</h3>
       <p>The icon is a tile that changes <span data-sp="color">colour</span> with the state of your backups. Hover over it to see a short sentence.</p>
@@ -539,13 +543,14 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <thead><tr><th>Icon</th><th>Meaning</th></tr></thead>
         <tbody>
           <tr><td>Dark blue and cyan, steady</td><td>Idle. Your files are protected, or there are no backups yet.</td></tr>
-          <tr><td>Lime green, pulsing</td><td>A backup is running.</td></tr>
+          <tr><td>Green, pulsing</td><td>A backup is running.</td></tr>
           <tr><td>Amber, pulsing</td><td>Something needs attention: a backup is waiting, finished with warnings or was stopped. Also shown when the service is not running.</td></tr>
           <tr><td>Red, pulsing</td><td>A backup failed.</td></tr>
           <tr><td><span data-sp="gray">Grey</span>, blinking</td><td>Backups are paused.</td></tr>
         </tbody>
       </table>
-      <p>Amber and red alerts stop pulsing once you have seen them, that is, once you open the menu or the window. They pulse again if something new goes wrong. Green and <span data-sp="gray">grey</span> keep moving for as long as they last. If you turned off animation effects in Windows, every state shows as a steady <span data-sp="color">colour</span> instead.</p>
+      <p>When there is an update, the icon also has an orange dot at its top right. The dot breathes while the update downloads, and blinks once it is ready.</p>
+      <p>Amber and red alerts stop pulsing once you have seen them, that is, once you open the menu or the window. They pulse again if something new goes wrong. Green and <span data-sp="gray">grey</span> keep moving for as long as they last. If you turned off animation effects in Windows, every state shows as a steady <span data-sp="color">colour</span> instead, and the orange dot stays lit. The menu is light or dark like the rest of Backee.</p>
     </section>
 
     <section id="making">
@@ -596,7 +601,6 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <p><strong>OneDrive account.</strong></p>
       <div class="note">
         <p class="lede">OneDrive support is in beta</p>
-        <p>It may stop working after November 13, 2026, if Backee&rsquo;s Microsoft sign-in needs to move to a different registration.</p>
       </div>
       <p>Click <strong>Sign in with Microsoft</strong>. Your browser opens; sign in with your Microsoft account and accept. Backee then shows <strong>Signed in as &hellip;</strong>. Personal Microsoft accounts are what Backee supports; a work or school account is tried, but some <span data-sp="organizations">organisations</span> turn off the app folder Backee needs (see <a href="#wrong">If something goes wrong</a>). If another OneDrive backup already uses an account, Backee offers <strong>Use</strong> followed by that account, so you do not sign in again; it copies that backup&rsquo;s saved sign-in inside the Backee service, and the app never sees it.</p>
       <p>Backee sees only its own folder in your OneDrive, inside the <strong>Apps</strong> folder (its name depends on your language), under a folder named after the backup. It cannot see or change anything else in your OneDrive.</p>
@@ -637,7 +641,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <li><strong>Monthly on day</strong> a day of the month. This is the starting choice for a partition or a whole disk, because those backups are large and every run reads all the used space again.</li>
         <li><strong>Only when I click Back up now</strong>. Nothing runs by itself.</li>
       </ul>
-      <p>Times use the 24-hour clock. Point at the <strong>i</strong> beside <strong>Schedule</strong> to read what happens when the PC is off at the chosen time: the backup catches up as soon as it can. You can change this in Settings (see <a href="#settings">Settings</a>).</p>
+      <p>Times show the way Windows shows them, with a 12-hour or a 24-hour clock, everywhere in Backee except on the recovery USB, which always uses the 24-hour clock. You pick the hour and the minute from two lists. The examples in this guide use the 24-hour clock. Point at the <strong>i</strong> beside <strong>Schedule</strong> to read what happens when the PC is off at the chosen time: the backup catches up as soon as it can. You can change this in Settings (see <a href="#settings">Settings</a>).</p>
       <h3>Versions to keep</h3>
       <p>Every backup adds a new <strong>version</strong>, a snapshot of your folders at that moment. Old versions are removed so the backup does not grow for ever. You choose how many to keep:</p>
       <ul>
@@ -713,8 +717,8 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <ol class="steps">
         <li>Pick the backup in the list down the left. Each backup shows a <span data-sp="colored">coloured</span> dot for how it is doing, where it is kept (OneDrive, Google Drive, a provider such as Backblaze B2, a synced folder, or a folder or drive on this PC) and when its latest version was made. Drag the divider beside the list to make it wider or narrower. The card at the top of the page then names the backup, says exactly where it lives, and counts its files and versions (and says <strong>encrypted</strong> if it is).</li>
         <li>Pick the <strong>version</strong> in the box under the card. Each version shows its date and how many files it holds. Below it, a timeline has one dot for each version, with the oldest at the left and the newest at the right. Click a dot to pick that version.</li>
-        <li>Pick folders in the tree on the left. The list on the right shows what is inside, with its size and date. Double-click a folder to open it. The up arrow goes back one level. Drag the divider to give either side more room.</li>
-        <li>Tick the files and folders you want. A ticked folder includes everything inside it. A line below the lists says how many items, files, and bytes you picked.</li>
+        <li>Pick folders in the tree on the left. The list on the right shows what is inside, with its size and date. Double-click a folder to open it. The up arrow goes back one level. Drag the divider to give either side more room. Click a column header, <strong>Name</strong>, <strong>Size</strong>, or <strong>Modified</strong>, to sort by it, and click it again for the other way round. The list starts sorted by name, and folders stay at the top.</li>
+        <li>Tick the files and folders you want. A ticked folder includes everything inside it. The row you are on has an amber band with a golden bar. With the keyboard, <span class="path">Right</span> ticks it, <span class="path">Left</span> unticks it, and <span class="path">Space</span> changes it either way. A line below the lists says how many items, files, and bytes you picked.</li>
         <li>Choose where they go: <strong>Original location</strong>, or <strong>Another folder</strong> (type a path or click <strong>Browse&hellip;</strong>). Choosing another folder is the safest, because nothing of yours is touched. Each folder you backed up becomes a folder inside the one you pick.</li>
         <li>Choose what happens if a file already exists, then click <strong>Restore</strong>.</li>
       </ol>
@@ -772,8 +776,18 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h3>BitLocker</h3>
       <p>If an image includes a drive that uses BitLocker, Backee asks for a password for the image in Step 4, because the files in the image would otherwise be readable by anyone who can reach the backup. If you do not want a password, tick <strong>Store this image unencrypted. Anyone who can reach the backup can read these files.</strong> A line then repeats what that means. Choose this only for a backup in a place that only you can reach.</p>
 
+      <h3>Cleaning up Windows first</h3>
+      <p>For a <strong>Windows system</strong> backup, Step 4 has a <strong>Windows clean-up</strong> section. Tick <strong>Clean up Windows before each backup</strong>, and before each backup Backee deletes files Windows no longer needs: temporary files, old Windows Update files, update downloads, error reports, and the Recycle Bin. Windows is lighter and the backup is smaller. This cannot be undone. It is off unless you tick it.</p>
+      <p>Temporary files made, changed, or moved in the last day are kept, and so are folders made in the last day and files a program is using. Old Windows Update files are cleaned the way Windows does it, so installed updates can still be removed; this can add several minutes to each backup. While it runs, the backup&rsquo;s tile says <strong>Cleaning up Windows</strong>. The run on the <strong>Activity</strong> page says how much space was freed, and anything that could not be cleaned is listed as a warning. The backup still runs.</p>
+      <p>The clean-up happens once for each backup run. If a backup fails and Backee tries it again, Windows is not cleaned a second time. If Backee refuses the backup, for example because a BitLocker drive needs a password, nothing is deleted.</p>
+      <div class="note">
+        <p class="lede">It empties everyone&rsquo;s Recycle Bin</p>
+        <p>Anyone who uses this PC can start a backup that is already set up, with <strong>Back up now</strong>. If an administrator ticked the clean-up for it, starting it also empties the Recycle Bin of everyone who uses the PC.</p>
+      </div>
+      <p>Files from a previous Windows upgrade (the <code>Windows.old</code> folder) are kept, because removing them takes away the option to go back to that version. When you tick the box, a line under it says how much space they take, or that none were found.</p>
+
       <h3>Three ways back</h3>
-      <p>Open <strong>Restore</strong> and pick the image backup and a version. The page lists the partitions or disks in that version. A <strong>Windows system</strong> backup is one row, with the parts it holds named under it, because it is only ever put back as a whole. Pick a row and choose one of these.</p>
+      <p>Open <strong>Restore</strong> and pick the image backup and a version. The page lists the partitions or disks in that version. A <strong>Windows system</strong> backup is one row, with the parts it holds named under it, because it is only ever put back as a whole. The rows start in the order they have on the disk. The headers <strong>Name</strong>, <strong>Label</strong>, <strong>File system</strong>, and <strong>Size</strong> sort them. Pick a row and choose one of these.</p>
       <figure>
         <picture>
           <source srcset="images/restore-image-dark.webp" media="(prefers-color-scheme: dark)">
@@ -928,7 +942,8 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         </picture>
         <figcaption>The Activity page. Click a run to see its details.</figcaption>
       </figure>
-      <p>Activity lists every backup that has run and every restore, newest first, with the backup name, when it started, how long it took, and the result. A restore has a small <strong>Restore</strong> tag after its name. A box at the top limits the list to one backup. The <strong>Warnings</strong> and <strong>Waiting</strong> labels on a Home tile, and <strong>Show details</strong> in its <strong>&#8943;</strong> menu, jump here with that backup chosen. If nothing has run yet, the page says <strong>No backups or restores have run yet.</strong></p>
+      <p>Activity lists every backup that has run and every restore, newest first, with the backup name, the destination, when it started, how long it took, and the result. A restore has a small <strong>Restore</strong> tag after its name. A box at the top limits the list to one backup. The <strong>Warnings</strong> and <strong>Waiting</strong> labels on a Home tile, and <strong>Show details</strong> in its <strong>&#8943;</strong> menu, jump here with that backup chosen. If nothing has run yet, the page says <strong>No backups or restores have run yet.</strong></p>
+      <p>Click a column header, <strong>Job</strong>, <strong>Destination</strong>, <strong>Started</strong>, <strong>Took</strong>, or <strong>Result</strong>, to sort by it, and click it again for the other way round. With the keyboard, Tab to a header and press <span class="path">Enter</span> or <span class="path">Space</span>. The run you are on has an amber band with a golden bar, and it stays chosen when you sort.</p>
       <p>Click a run to see its details on the right:</p>
       <dl class="defs">
         <dt>Files</dt>
@@ -973,7 +988,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
 
     <section id="settings">
       <h2 class="sec"><span class="n">09</span>Settings</h2>
-      <p>Open Settings from the main window or the tray menu. Changes apply at once. There is no Save button. The list on the left also shows <strong>Backee</strong> with the Markticulous plate and the version at the bottom, on every page. Click the plate to open About.</p>
+      <p>Open Settings from the main window or the tray menu. It opens in the middle of the screen, and you can make it larger or smaller. Changes apply at once. There is no Save button. The list on the left also shows <strong>Backee</strong> with the Markticulous plate and the version at the bottom, on every page. Click the name or the plate to open About.</p>
       <figure>
         <picture>
           <source srcset="images/settings-general-dark.webp" media="(prefers-color-scheme: dark)">
@@ -983,7 +998,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       </figure>
       <dl class="defs">
         <dt>General</dt>
-        <dd><strong>Start with Windows</strong> opens the tray icon when you sign in to Windows. It is on from the first time Backee starts. Backups run whether or not Backee is open. <strong>Missed backups</strong> decides what happens when the PC was off at the scheduled time: run it once soon after the PC is back on (recommended), or skip it and wait for the next time. <strong>Battery</strong> lets a backup wait while the battery is below a level you pick, and start as soon as the PC is plugged in. <strong>Default compression</strong> is the starting choice for new backups. <strong>Update automatically</strong> installs a ready update by itself only when no backup or restore is running and no Backee window is open, and your backups and settings are kept; turning it on or off needs administrator rights. Under it, <strong>Updates</strong> has one button with what Backee is doing beside it. <strong>Check now</strong> looks for a newer Backee at once, and anyone who uses the PC can press it. When an update is ready, the button reads <strong>Restart to update</strong>, and an orange dot shows on it, beside <strong>General</strong>, and on the tray icon. <strong>Restart to update</strong> installs it now. It does not wait for Backee&rsquo;s windows: they close, the update installs, and Backee starts again. It waits only for a backup or restore that is running. With Update automatically on, anyone may press it; with it off, Windows asks for an administrator first. The first time Backee starts after an update, a notification says which version it was updated to.</dd>
+        <dd><strong>Start with Windows</strong> opens the tray icon when you sign in to Windows. It is on from the first time Backee starts. Backups run whether or not Backee is open. <strong>Missed backups</strong> decides what happens when the PC was off at the scheduled time: run it once soon after the PC is back on (recommended), or skip it and wait for the next time. <strong>Battery</strong> lets a backup wait while the battery is below a level you pick, and start as soon as the PC is plugged in. <strong>Default compression</strong> is the starting choice for new backups. <strong>Update automatically</strong> installs a ready update by itself only when no backup or restore is running and no Backee window is open, and your backups and settings are kept; turning it on or off needs administrator rights. Under it, <strong>Updates</strong> has one button with what Backee is doing beside it. <strong>Check now</strong> looks for a newer Backee at once, and anyone who uses the PC can press it. A line under the button says when Backee last checked. When an update is ready, the button reads <strong>Restart to update</strong>, and an orange dot shows on it, beside <strong>General</strong>, and on the tray icon. <strong>Restart to update</strong> installs it now. It does not wait for Backee&rsquo;s windows: they close, the update installs, and Backee starts again. It waits only for a backup or restore that is running. With Update automatically on, anyone may press it; with it off, Windows asks for an administrator first. The first time Backee starts after an update, a notification says which version it was updated to.</dd>
         <dt>Appearance</dt>
         <dd>Choose <strong>Follow Windows</strong>, <strong>Light</strong>, or <strong>Dark</strong>.</dd>
         <dt>Performance</dt>
@@ -993,7 +1008,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
         <dt>Security</dt>
         <dd>Explains who can manage Backee (see <a href="#who">Who can change what</a>) and lists the saved passwords of encrypted backups, each with a <strong>Remove</strong> button. A backup whose password you remove cannot run until its password is entered again.</dd>
         <dt>About</dt>
-        <dd>The Backee name drawn as a wordmark beside the app icon, the version, <strong>Releases on GitHub</strong>, <strong>Open data folder</strong>, <strong>Copy version info</strong>, the support section (see <a href="#support">Support Markticulous</a>), and <strong>Credits</strong>, which names the open-source libraries Backee includes.</dd>
+        <dd>At the top, the app icon, the Backee name drawn as a wordmark, and the version. Then one line with <strong>Open data folder</strong>, <strong>Copy version info</strong>, and <strong>Releases on GitHub</strong>, then <strong>Support</strong> (see <a href="#support">Support Markticulous</a>), and <strong>Credits</strong>, which names the open-source libraries Backee includes.</dd>
         <dt>User Guide</dt>
         <dd>Opens this guide in your web browser.</dd>
       </dl>
@@ -1064,14 +1079,14 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <figure>
         <picture>
           <source srcset="images/settings-about-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-about.webp" alt="The About page of Settings with the Backee logo, the data folder and version info buttons, and the support section with the supporter adornments">
+          <img src="images/settings-about.webp" alt="The About page of Settings with the Backee logo, the data folder and version info buttons, the Releases on GitHub link, the Support section, and Credits">
         </picture>
-        <figcaption>Settings, About page. The support section is at the bottom.</figcaption>
+        <figcaption>Settings, About page, with the Support section above Credits.</figcaption>
       </figure>
       <p>Backee is made by one person and is free. It has no ads and no tracking. It never sends anything about you anywhere. If it gives you peace of mind, you can help keep it going with a coffee on <a href="https://ko-fi.com/markticulous">Ko-fi</a>.</p>
       <p>You will always find the support button under <strong>Settings &rarr; About</strong>, next to a link that explains <a href="https://markticulous.com/support/?app=backee">why these apps are made</a>. After Backee has been useful for a while, an extra item also appears in the tray menu.</p>
       <p>Backee may ask you for support once in a while, after it has made many backups or after you have restored files. It asks at most a few times, a long time apart, and never while a backup or restore is running. If you ask it not to ask again, that is final. It will never ask again, and the tray item goes away.</p>
-      <p>If you have supported Markticulous, you can tell Backee on the About page. You then get a small thank-you picture of your choice, called an adornment, shown beside the version number.</p>
+      <p>If you have supported Markticulous, you can tell Backee on the About page. You then get a small thank-you picture of your choice, called an adornment, shown beside the version number. To change it, click the button under <strong>Support</strong> that shows the one you have, next to <strong>Supporter adornment</strong>, and pick from the twelve choices in the little window that opens. <span class="path">Esc</span> or a click elsewhere closes it and changes nothing.</p>
       <p>When you tell Backee you have supported, it asks for the email you used on Ko-fi. Backee sends only a scrambled version of that email (a hash) to markticulous.com to check it, and only when you click Check. Nothing else is sent. If you would rather not, click <em>Skip the check</em>: Backee takes your word for it, as it always has.</p>
       <p>When the check finds your email, Backee also writes a small shared file, <span class="path">%LocalAppData%\Markticulous\supporter.json</span>, that holds only that you are a supporter, the date of the check, and the supporter mark you chose (never your email), so that the other Markticulous apps on your PC can thank you without asking again. Skipping the check writes nothing to it, and uninstalling Backee leaves it in place for the other apps.</p>
     </section>
@@ -1087,9 +1102,9 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       </ol>
       <p>Backee installs for everyone on the PC, in <span class="path">Program Files\Backee</span>, with the Backee service that runs your backups even when nobody is signed in. Everything it needs comes with it, so there is nothing else to install. You will find Backee in the Start menu, and on your desktop if you kept the shortcut.</p>
       <h3>Updates</h3>
-      <p>Backee checks for a new version once a day. With <strong>Update automatically</strong> on, it installs the update when no backup or restore is running and no Backee window is open, then starts again. Your backups, jobs, and settings are kept, and your choice about the desktop shortcut stays as it was. To check yourself, or to install an update at once, go to <a href="#settings">Settings</a> &rarr; General &rarr; Updates.</p>
+      <p>Backee checks for a new version once a day. With <strong>Update automatically</strong> on, it installs the update when no backup or restore is running and no Backee window is open, then starts again. Your backups, jobs, and settings are kept, and your choice about the desktop shortcut stays as it was. If another program is being installed at that moment, Backee waits for it to finish and tries again, also when you asked for the update yourself. Updating closes Backee by itself. To check yourself, or to install an update at once, go to <a href="#settings">Settings</a> &rarr; General &rarr; Updates.</p>
       <h3>Uninstalling</h3>
-      <p>Open Windows <strong>Settings &rarr; Apps &rarr; Installed apps</strong>, find Backee and choose <strong>Uninstall</strong>. Your backups stay where they are, and the jobs, passwords, and logs stay in <span class="path">%ProgramData%\Backee</span> in case you reinstall. Delete that folder if you want them gone.</p>
+      <p>Open Windows <strong>Settings &rarr; Apps &rarr; Installed apps</strong>, find Backee and choose <strong>Uninstall</strong>. Backee closes by itself. Your backups stay where they are, and the jobs, passwords, logs, and folder lists of cloud backups stay in <span class="path">%ProgramData%\Backee</span> in case you reinstall. Delete that folder if you want them gone.</p>
     </section>
 
     <section id="wrong">
