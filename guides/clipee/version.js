@@ -1,1 +1,1 @@
-window.CLIPEE_VERSION = '1.6.0';
+window.CLIPEE_VERSION = '1.6.1';
