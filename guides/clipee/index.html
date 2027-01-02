@@ -559,11 +559,11 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
     <section id="pinned">
       <h2 class="sec"><span class="n">06</span>Pinned clips and snippets</h2>
       <p><strong>Pin</strong> a clip you use often and it stays at the top of the popup for good. Pinned clips are never removed by the history limits. Click the arrow beside the <strong>Pinned</strong> heading to fold them away.</p>
-      <p><strong>Snippets</strong> are text you write once and paste often: a signature, an address, a standard reply. Find them under the <strong>Snippets</strong> chip in the popup, and manage them in Settings &rarr; Snippets.</p>
+      <p><strong>Snippets</strong> are text you write once and paste often: a signature, an address, a standard reply. A snippet can also <a href="#commands">run commands</a> instead of pasting text. Find your snippets under the <strong>Snippets</strong> chip in the popup, and manage them in Settings &rarr; Snippets.</p>
       <figure class="window">
         <picture>
           <source srcset="images/settings-snippets-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="images/settings-snippets.webp" alt="Settings, Snippets page listing four snippets, two with shortcuts, with Add, Edit, and Delete buttons">
+          <img src="images/settings-snippets.webp" alt="Settings, Snippets page listing five snippets, three with shortcuts, one of them the command snippet Monitor off, marked runs, with Add, Edit, and Delete buttons">
         </picture>
         <figcaption>Settings &rarr; Snippets. Add, edit, or delete them here.</figcaption>
       </figure>
@@ -594,7 +594,63 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       <h3>Fill-ins</h3>
       <p>When a snippet has fill-ins, Clipee asks for them before pasting. Press <kbd>Enter</kbd> to paste, or <kbd>Esc</kbd> to cancel without pasting anything. A label used twice is asked once.</p>
       <h3>Snippet shortcuts</h3>
-      <p>Give a snippet its own shortcut and it pastes straight into the app you are using, without opening Clipee. In the snippet editor, click <strong>Shortcut</strong> and press the keys you want, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. A shortcut needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Win</kbd> in it. Keys that Clipee, another snippet, another app, or Windows already uses are refused with a short reason. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd> are free for snippets when <strong>Quick paste</strong> is off in Settings &rarr; General. Press <strong>Clear</strong> to remove a shortcut. Under <strong>When pressed</strong>, choose <strong>Paste it</strong> to paste the snippet, or <strong>Copy it to the clipboard</strong> to only copy it, ready for you to paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>; Settings &rarr; Snippets shows &ldquo;copies&rdquo; next to those shortcuts. If another app takes a shortcut, Settings &rarr; Snippets marks it &ldquo;unavailable&rdquo; so you can pick a new one.</p>
+      <p>Give a snippet its own shortcut and it pastes straight into the app you are using, without opening Clipee. In the snippet editor, click <strong>Shortcut</strong> and press the keys you want, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. A shortcut needs <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, or <kbd>Win</kbd> with a letter, digit, symbol, <kbd>Space</kbd>, or F-key. The symbol keys are <kbd>-</kbd> <kbd>=</kbd> <kbd>[</kbd> <kbd>]</kbd> <kbd>;</kbd> <kbd>'</kbd> <kbd>,</kbd> <kbd>.</kbd> <kbd>/</kbd> <kbd>\</kbd> and <kbd>`</kbd>, named here as on a US keyboard, and the extra key beside the left <kbd>Shift</kbd> that some keyboards have. Clipee shows a symbol key as your keyboard prints it. The number pad works too: <kbd>Num0</kbd> to <kbd>Num9</kbd>, <kbd>Num*</kbd>, <kbd>NumPlus</kbd>, <kbd>Num-</kbd>, <kbd>Num.</kbd>, and <kbd>Num/</kbd>, with the digits working while Num Lock is on. <kbd>Shift</kbd> cannot be used with a number pad digit or <kbd>Num.</kbd>, because Windows turns these into other keys. The <kbd>Menu</kbd> key (the one that opens the right-click menu) is the only key that can be a shortcut by itself; while it is, it does not open that menu. Keys that Clipee, another snippet, another app, or Windows already uses are refused with a short reason. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd> are free for snippets when <strong>Quick paste</strong> is off in Settings &rarr; General. Press <strong>Clear</strong> to remove a shortcut. Under <strong>When pressed</strong>, choose <strong>Paste it</strong> to paste the snippet, or <strong>Copy it to the clipboard</strong> to only copy it, ready for you to paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>; Settings &rarr; Snippets shows &ldquo;copies&rdquo; next to those shortcuts. If another app takes a shortcut, Settings &rarr; Snippets marks it &ldquo;unavailable&rdquo; so you can pick a new one.</p>
+      <h3 id="commands">Snippets that run commands</h3>
+      <p>A snippet can start programs and run commands instead of pasting text. In the snippet editor, beside <strong>This snippet:</strong>, choose <strong>Runs commands</strong> (<strong>Pastes text</strong> is the usual choice). The box is then headed <strong>Commands</strong>.</p>
+      <figure class="dialog">
+        <picture>
+          <source srcset="images/snippet-editor-commands-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/snippet-editor-commands.webp" alt="The snippet editor for the snippet Monitor off with Runs commands chosen, three command lines including wait 500, the Add pause and Add command… buttons, and the shortcut Ctrl+F12">
+        </picture>
+        <figcaption>A snippet that runs commands, one line for each command or pause.</figcaption>
+      </figure>
+      <p>Write one command per line, as you would type it at a command prompt. The lines start in order, without a window, and Clipee does not wait for one to finish before it starts the next. A line such as <code>wait 500</code> pauses for that many milliseconds, from 1 to 60000 (1000 is one second). If a wait line is wrong, a red line under the box says so, and that line is skipped when the snippet runs. Placeholders such as <code>{date}</code> are not filled in.</p>
+      <p>For example, this snippet opens Notepad, waits for one second, and then opens Calculator:</p>
+      <p><code>notepad</code><br><code>wait 1000</code><br><code>calc</code></p>
+      <p><strong>Add pause</strong> puts in a <code>wait 500</code> line, with the number selected so you can type your own. <strong>Add command&hellip;</strong> helps you build a line:</p>
+      <figure class="dialog">
+        <picture>
+          <source srcset="images/command-dialog-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/command-dialog.webp" alt="The Command dialog with nircmd as the program, monitor off as the options, the finished command line, and the Try it, Add, and Cancel buttons">
+        </picture>
+        <figcaption>Add command&hellip; builds a line from a program and its options.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>In <strong>Program</strong>, type a name Windows can find, such as <code>calc</code>, or click <strong>Browse&hellip;</strong> and pick a program or file.</li>
+        <li>In <strong>Options (optional)</strong>, type what comes after the program&rsquo;s name, as its own help describes.</li>
+        <li><strong>Command</strong> shows the finished line. Click <strong>Try it</strong> to run it once.</li>
+        <li>Click <strong>Add</strong>.</li>
+      </ol>
+      <p>To change a line, click in it and choose <strong>Add command&hellip;</strong> again; the <strong>Add</strong> button then reads <strong>Change</strong>.</p>
+      <p>Run the snippet with its shortcut, or pick it in the popup and press <kbd>Enter</kbd>. The popup marks it with a command prompt icon, and Settings &rarr; Snippets shows &ldquo;runs&rdquo; next to its shortcut. Your clipboard is not touched. If a command is not found, a notice by the clock names it.</p>
+      <div class="note">
+        <p class="lede">Good to know</p>
+        <p>Commands run as you, not as administrator. A program that needs administrator rights shows the usual Windows prompt first.</p>
+        <p>A command can do anything you can do on your PC. Add only commands you understand.</p>
+      </div>
+      <h3 id="autohotkey">Coming from AutoHotkey</h3>
+      <p>If your shortcuts live in an AutoHotkey script, Clipee can turn them into snippets. In Settings &rarr; Snippets, click <strong>Import&hellip;</strong> and pick the script. The file window opens where the script that Windows starts is, when Clipee finds it in your Startup folder or among the programs Windows starts. Otherwise it opens in Documents\AutoHotkey or Documents.</p>
+      <p>Clipee reads AutoHotkey version 1 scripts of up to 1 MB. A script that says it needs version 2 is not read.</p>
+      <ul>
+        <li>A shortcut that sends text becomes a snippet that pastes that text.</li>
+        <li>A shortcut that runs programs (<code>Run</code>, with <code>Sleep</code> between) becomes a snippet that runs commands, and each <code>Sleep</code> becomes a <code>wait</code> line. A web address in <code>Run</code> opens in your browser.</li>
+      </ul>
+      <p>Each one keeps its shortcut.</p>
+      <p>Before anything is added, the <strong>Import from AutoHotkey</strong> window lists the shortcuts Clipee can take over. The ticked ones are imported. <kbd>Space</kbd> ticks or unticks a row, <kbd>&rarr;</kbd> ticks it, and <kbd>&larr;</kbd> unticks it.</p>
+      <figure class="dialog">
+        <picture>
+          <source srcset="images/ahk-import-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="images/ahk-import.webp" alt="The Import from AutoHotkey window listing shortcuts with tick boxes, one of them unticked with a warning that Clipee already uses its keys, and below them two that cannot be imported, each with its reason">
+        </picture>
+        <figcaption>Choose what to import. Nothing is added until you click Import.</figcaption>
+      </figure>
+      <p>A row marked &#9888; has keys Clipee cannot give it, because they are already used or not allowed. It starts unticked. If you tick it, it comes in without a shortcut, and you can set one later with <strong>Edit&hellip;</strong>.</p>
+      <p>Under <strong>Cannot be imported</strong> are the shortcuts Clipee cannot take over, each with its reason: for example, one that presses keys, a hotstring (text you type to set it off), or one that works only in one program.</p>
+      <p>Nothing is added until you click <strong>Import</strong>, and importing does not run any command.</p>
+      <div class="note">
+        <p class="lede">After the import</p>
+        <p>Close AutoHotkey, or stop the script from starting with Windows. While the script runs, it holds the same keys, and Settings &rarr; Snippets marks those shortcuts &ldquo;unavailable&rdquo;. Clipee does not change or delete your script.</p>
+      </div>
     </section>
 
     <section id="settings">
@@ -730,6 +786,10 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
       </ol>
       <h3>Restoring</h3>
       <p>Click <strong>Restore&hellip;</strong>, pick a backup file (they end in <span class="path">.clipeebak</span>) and enter its password. Clipee replaces your current history with the one in the backup. Just in case, it keeps a copy of what you had before.</p>
+      <div class="note">
+        <p class="lede">Only restore backups you made yourself</p>
+        <p>A restored backup brings its snippets with it, including <a href="#commands">snippets that run commands</a> and their shortcuts. A backup made with this version of Clipee cannot be restored by an older one.</p>
+      </div>
     </section>
 
     <section id="updates">
@@ -766,7 +826,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: 13px; color:
           <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd></td><td>Open the popup (you can change this).</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd></td><td>Paste your 1st&ndash;9th newest clip.</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></td><td>Paste the next clip in the paste stack.</td></tr>
-          <tr><td>A snippet&rsquo;s own shortcut</td><td>Paste that snippet, or copy it if you chose that. You set both in the snippet editor.</td></tr>
+          <tr><td>A snippet&rsquo;s own shortcut</td><td>Paste that snippet, copy it if you chose that, or run its commands. You set this in the snippet editor.</td></tr>
         </tbody>
       </table>
       <h3>In the popup</h3>
